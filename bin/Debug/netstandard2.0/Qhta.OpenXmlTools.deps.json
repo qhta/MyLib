@@ -32,7 +32,8 @@
         "runtime": {
           "lib/netstandard2.0/DocumentFormat.OpenXml.dll": {
             "assemblyVersion": "3.5.1.0",
-            "fileVersion": "3.5.1.0"
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.dll"
           }
         }
       },
@@ -43,7 +44,8 @@
         "runtime": {
           "lib/netstandard2.0/DocumentFormat.OpenXml.Framework.dll": {
             "assemblyVersion": "3.5.1.0",
-            "fileVersion": "3.5.1.0"
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.Framework.dll"
           }
         }
       },
@@ -51,7 +53,8 @@
         "runtime": {
           "lib/netstandard2.0/NullableAttributes.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "NullableAttributes.dll"
           }
         }
       },
@@ -62,7 +65,8 @@
         "runtime": {
           "lib/netstandard2.0/Qhta.Collections.dll": {
             "assemblyVersion": "5.4.0.0",
-            "fileVersion": "5.4.0.0"
+            "fileVersion": "5.4.0.0",
+            "localPath": "Qhta.Collections.dll"
           }
         }
       },
@@ -70,7 +74,8 @@
         "runtime": {
           "lib/netstandard2.0/Qhta.DeepCopy.dll": {
             "assemblyVersion": "1.5.0.0",
-            "fileVersion": "1.5.0.0"
+            "fileVersion": "1.5.0.0",
+            "localPath": "Qhta.DeepCopy.dll"
           }
         }
       },
@@ -78,7 +83,8 @@
         "runtime": {
           "lib/netstandard2.0/Qhta.TextUtils.dll": {
             "assemblyVersion": "4.3.1.0",
-            "fileVersion": "4.3.1.0"
+            "fileVersion": "4.3.1.0",
+            "localPath": "Qhta.TextUtils.dll"
           }
         }
       },
@@ -90,7 +96,8 @@
         "runtime": {
           "lib/netstandard2.0/Qhta.TypeUtils.dll": {
             "assemblyVersion": "1.6.0.0",
-            "fileVersion": "1.6.0.0"
+            "fileVersion": "1.6.0.0",
+            "localPath": "Qhta.TypeUtils.dll"
           }
         }
       },
@@ -104,7 +111,8 @@
         "runtime": {
           "lib/netstandard2.0/Qhta.Unicode.dll": {
             "assemblyVersion": "1.2.2.0",
-            "fileVersion": "1.2.2.0"
+            "fileVersion": "1.2.2.0",
+            "localPath": "Qhta.Unicode.dll"
           }
         }
       },
@@ -142,7 +150,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Buffers.dll": {
             "assemblyVersion": "4.0.3.0",
-            "fileVersion": "4.6.28619.1"
+            "fileVersion": "4.6.28619.1",
+            "localPath": "System.Buffers.dll"
           }
         }
       },
@@ -153,7 +162,8 @@
         "runtime": {
           "lib/netstandard1.3/System.Collections.Concurrent.dll": {
             "assemblyVersion": "4.0.13.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Collections.Concurrent.dll"
           }
         }
       },
@@ -161,7 +171,8 @@
         "runtime": {
           "lib/netstandard2.0/System.ComponentModel.Annotations.dll": {
             "assemblyVersion": "4.2.1.0",
-            "fileVersion": "4.6.26515.6"
+            "fileVersion": "4.6.26515.6",
+            "localPath": "System.ComponentModel.Annotations.dll"
           }
         }
       },
@@ -172,7 +183,8 @@
         "runtime": {
           "lib/netstandard1.3/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "4.0.1.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Diagnostics.DiagnosticSource.dll"
           }
         }
       },
@@ -181,7 +193,8 @@
         "runtime": {
           "lib/netstandard1.3/System.IO.FileSystem.Primitives.dll": {
             "assemblyVersion": "4.0.2.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.IO.FileSystem.Primitives.dll"
           }
         }
       },
@@ -192,7 +205,8 @@
         "runtime": {
           "lib/netstandard2.0/System.IO.Packaging.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "System.IO.Packaging.dll"
           }
         }
       },
@@ -200,7 +214,8 @@
         "runtime": {
           "lib/netstandard1.6/System.Linq.dll": {
             "assemblyVersion": "4.1.1.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Linq.dll"
           }
         }
       },
@@ -213,7 +228,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Memory.dll": {
             "assemblyVersion": "4.0.1.2",
-            "fileVersion": "4.6.31308.1"
+            "fileVersion": "4.6.31308.1",
+            "localPath": "System.Memory.dll"
           }
         }
       },
@@ -234,7 +250,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Numerics.Vectors.dll": {
             "assemblyVersion": "4.1.3.0",
-            "fileVersion": "4.6.25519.3"
+            "fileVersion": "4.6.25519.3",
+            "localPath": "System.Numerics.Vectors.dll"
           }
         }
       },
@@ -242,7 +259,8 @@
         "runtime": {
           "lib/netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll": {
             "assemblyVersion": "4.0.4.1",
-            "fileVersion": "4.6.28619.1"
+            "fileVersion": "4.6.28619.1",
+            "localPath": "System.Runtime.CompilerServices.Unsafe.dll"
           }
         }
       },
@@ -250,7 +268,8 @@
         "runtime": {
           "lib/netstandard1.3/System.Runtime.Numerics.dll": {
             "assemblyVersion": "4.0.2.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Runtime.Numerics.dll"
           }
         }
       },
@@ -297,7 +316,8 @@
         "runtime": {
           "lib/netstandard1.6/System.Security.Cryptography.OpenSsl.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "1.0.24212.1"
+            "fileVersion": "1.0.24212.1",
+            "localPath": "System.Security.Cryptography.OpenSsl.dll"
           }
         }
       },
@@ -308,7 +328,8 @@
         "runtime": {
           "lib/netstandard1.3/System.Security.Cryptography.Primitives.dll": {
             "assemblyVersion": "4.0.1.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Security.Cryptography.Primitives.dll"
           }
         }
       },
@@ -330,7 +351,8 @@
         "runtime": {
           "lib/netstandard1.3/System.Threading.dll": {
             "assemblyVersion": "4.0.12.0",
-            "fileVersion": "4.6.24705.1"
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Threading.dll"
           }
         }
       },

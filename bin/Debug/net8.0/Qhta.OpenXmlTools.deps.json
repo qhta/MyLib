@@ -30,7 +30,8 @@
         "runtime": {
           "lib/net8.0/DocumentFormat.OpenXml.dll": {
             "assemblyVersion": "3.5.1.0",
-            "fileVersion": "3.5.1.0"
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.dll"
           }
         }
       },
@@ -41,7 +42,8 @@
         "runtime": {
           "lib/net8.0/DocumentFormat.OpenXml.Framework.dll": {
             "assemblyVersion": "3.5.1.0",
-            "fileVersion": "3.5.1.0"
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.Framework.dll"
           }
         }
       },
@@ -52,7 +54,8 @@
         "runtime": {
           "lib/net8.0/Qhta.Collections.dll": {
             "assemblyVersion": "5.4.0.0",
-            "fileVersion": "5.4.0.0"
+            "fileVersion": "5.4.0.0",
+            "localPath": "Qhta.Collections.dll"
           }
         }
       },
@@ -60,7 +63,8 @@
         "runtime": {
           "lib/net6.0/Qhta.DeepCopy.dll": {
             "assemblyVersion": "1.5.0.0",
-            "fileVersion": "1.5.0.0"
+            "fileVersion": "1.5.0.0",
+            "localPath": "Qhta.DeepCopy.dll"
           }
         }
       },
@@ -68,7 +72,8 @@
         "runtime": {
           "lib/net8.0/Qhta.TextUtils.dll": {
             "assemblyVersion": "4.3.1.0",
-            "fileVersion": "4.3.1.0"
+            "fileVersion": "4.3.1.0",
+            "localPath": "Qhta.TextUtils.dll"
           }
         }
       },
@@ -79,7 +84,8 @@
         "runtime": {
           "lib/net8.0/Qhta.TypeUtils.dll": {
             "assemblyVersion": "1.6.0.0",
-            "fileVersion": "1.6.0.0"
+            "fileVersion": "1.6.0.0",
+            "localPath": "Qhta.TypeUtils.dll"
           }
         }
       },
@@ -92,7 +98,8 @@
         "runtime": {
           "lib/net8.0/Qhta.Unicode.dll": {
             "assemblyVersion": "1.2.2.0",
-            "fileVersion": "1.2.2.0"
+            "fileVersion": "1.2.2.0",
+            "localPath": "Qhta.Unicode.dll"
           }
         }
       },
@@ -100,7 +107,8 @@
         "runtime": {
           "lib/net8.0/System.IO.Packaging.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "System.IO.Packaging.dll"
           }
         }
       },

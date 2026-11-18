@@ -10,7 +10,7 @@ public record DiagnosticCounterWithTimer()
   public int Count => SubCounters.Sum(item => item.Value.Count);
 
 
-  public double Time => SubCounters.Sum(item => item.Value.Time);
+  public Int64 Time => SubCounters.Sum(item => item.Value.Time);
 
-  public Dictionary<string, (int Count, double Time)> SubCounters { get; } = new ();
+  public Dictionary<string, (int Count, Int64 Time)> SubCounters { get; } = new ();
 }

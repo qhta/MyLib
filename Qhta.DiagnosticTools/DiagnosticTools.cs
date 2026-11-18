@@ -127,7 +127,7 @@ public static class DiagnosticTools
   /// <param name="methodName">The name of the calling method.</param>
   /// <param name="message">An optional message to differentiate between different call contexts.</param>
   /// <param name="time">The time taken by the method call.</param>
-  public static void CountDirectCall(Type callerType, string methodName = "", string message ="", double time = 0)
+  public static void CountDirectCall(Type callerType, string methodName = "", string message ="", Int64 time = 0)
   {
     string key = $"{callerType.Name}.{methodName}";
     if (DirectCallCounters.ContainsKey(key))
