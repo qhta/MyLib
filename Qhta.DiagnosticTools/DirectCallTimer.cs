@@ -32,6 +32,19 @@ public readonly struct DirectCallTimer : IDisposable
   }
 
   /// <summary>
+  /// Records the elapsed time so far under a different method name, without ending the measurement.
+  /// Use it to count a subset of calls (for example, calls that returned true) separately.
+  /// </summary>
+  /// <param name="counterName">The name of the separate counter, used instead of the timed method name.</param>
+  /// <param name="message">An optional label for a call context.</param>
+  public void Record(string counterName, string message = "")
+  {
+    long elapsed = Stopwatch.GetTimestamp() - startTimestamp;
+    lock (DiagnosticTools.DirectCallCounters)
+      DiagnosticTools.CountDirectCall(callerType, counterName, message, elapsed);
+  }
+
+  /// <summary>
   /// Records the elapsed high-resolution timestamp ticks in the direct call counter.
   /// </summary>
   public void Dispose()
