@@ -1467,7 +1467,7 @@
         </member>
         <member name="T:Qhta.OpenXmlTools.FormattedTextObjects">
             <summary>
-            A list of OpenXmlElements that represent formatted text objects.
+            A list of OpenXmlElement that represent formatted text objects.
             </summary>
         </member>
         <member name="M:Qhta.OpenXmlTools.FormattedTextObjects.#ctor">
@@ -1477,14 +1477,14 @@
         </member>
         <member name="M:Qhta.OpenXmlTools.FormattedTextObjects.#ctor(DocumentFormat.OpenXml.OpenXmlElement[])">
             <summary>
-            Constructor that takes a list of OpenXmlElements.
+            Constructor that takes a list of OpenXmlElement.
             </summary>
             <param name="elements"></param>
         </member>
         <member name="M:Qhta.OpenXmlTools.FormattedTextObjects.GetObject(System.Char,System.Int32)">
             <summary>
             Gets the OpenXmlElement that represents the specified character.
-            It searches the list of OpenXmlElements for an element that represents the specified character as defined in TextOptions PlainText.
+            It searches the list of OpenXmlElement for an element that represents the specified character as defined in TextOptions PlainText.
             </summary>
             <param name="ch"></param>
             <param name="index"></param>

@@ -1,7 +1,7 @@
 ﻿namespace Qhta.OpenXmlTools;
 
 /// <summary>
-/// A list of OpenXmlElements that represent formatted text objects.
+/// A list of OpenXmlElement that represent formatted text objects.
 /// </summary>
 public class FormattedTextObjects : List<DX.OpenXmlElement>
 {
@@ -11,7 +11,7 @@ public class FormattedTextObjects : List<DX.OpenXmlElement>
   public FormattedTextObjects() { }
 
   /// <summary>
-  /// Constructor that takes a list of OpenXmlElements.
+  /// Constructor that takes a list of OpenXmlElement.
   /// </summary>
   /// <param name="elements"></param>
   public FormattedTextObjects(params DX.OpenXmlElement[] elements)
@@ -21,7 +21,7 @@ public class FormattedTextObjects : List<DX.OpenXmlElement>
 
   /// <summary>
   /// Gets the OpenXmlElement that represents the specified character.
-  /// It searches the list of OpenXmlElements for an element that represents the specified character as defined in TextOptions PlainText.
+  /// It searches the list of OpenXmlElement for an element that represents the specified character as defined in TextOptions PlainText.
   /// </summary>
   /// <param name="ch"></param>
   /// <param name="index"></param>
