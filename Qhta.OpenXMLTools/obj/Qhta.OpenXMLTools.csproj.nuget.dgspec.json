@@ -63,7 +63,7 @@
         "net4.8": {
           "framework": "net48",
           "targetAlias": "net4.8",
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
         },
         "net8.0": {
           "framework": "net8.0",
@@ -84,7 +84,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
@@ -112,9 +112,7 @@
         ],
         "originalTargetFrameworks": [
           "net4.8",
-          "net8.0",
-          "netstandard2.0",
-          "netstandard2.1"
+          "net8.0"
         ],
         "sources": {
           "C:\\Program Files\\dotnet\\library-packs": {},
@@ -134,24 +132,6 @@
           "net8.0": {
             "framework": "net8.0",
             "targetAlias": "net8.0",
-            "projectReferences": {
-              "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj": {
-                "projectPath": "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj"
-              }
-            }
-          },
-          "netstandard2.0": {
-            "framework": "netstandard2.0",
-            "targetAlias": "netstandard2.0",
-            "projectReferences": {
-              "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj": {
-                "projectPath": "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj"
-              }
-            }
-          },
-          "netstandard2.1": {
-            "framework": "netstandard2.1",
-            "targetAlias": "netstandard2.1",
             "projectReferences": {
               "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj": {
                 "projectPath": "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.DiagnosticTools\\Qhta.DiagnosticTools.csproj"
@@ -197,7 +177,7 @@
               "version": "[5.0.0, )"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\RuntimeIdentifierGraph.json"
         },
         "net8.0": {
           "framework": "net8.0",
@@ -240,94 +220,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
-        },
-        "netstandard2.0": {
-          "framework": "netstandard2.0",
-          "targetAlias": "netstandard2.0",
-          "dependencies": {
-            "DocumentFormat.OpenXml": {
-              "target": "Package",
-              "version": "[3.5.1, )"
-            },
-            "NETStandard.Library": {
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[2.0.3, )",
-              "autoReferenced": true
-            },
-            "Qhta.TextUtils": {
-              "target": "Package",
-              "version": "[4.3.1, )"
-            },
-            "Qhta.TypeUtils": {
-              "target": "Package",
-              "version": "[1.6.0, )"
-            },
-            "Qhta.Unicode": {
-              "target": "Package",
-              "version": "[1.2.2, )"
-            },
-            "System.ComponentModel.Annotations": {
-              "target": "Package",
-              "version": "[5.0.0, )"
-            }
-          },
-          "imports": [
-            "net461",
-            "net462",
-            "net47",
-            "net471",
-            "net472",
-            "net48",
-            "net481"
-          ],
-          "assetTargetFallback": true,
-          "warn": true,
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
-        },
-        "netstandard2.1": {
-          "framework": "netstandard2.1",
-          "targetAlias": "netstandard2.1",
-          "dependencies": {
-            "DocumentFormat.OpenXml": {
-              "target": "Package",
-              "version": "[3.5.1, )"
-            },
-            "Qhta.TextUtils": {
-              "target": "Package",
-              "version": "[4.3.1, )"
-            },
-            "Qhta.TypeUtils": {
-              "target": "Package",
-              "version": "[1.6.0, )"
-            },
-            "Qhta.Unicode": {
-              "target": "Package",
-              "version": "[1.2.2, )"
-            },
-            "System.ComponentModel.Annotations": {
-              "target": "Package",
-              "version": "[5.0.0, )"
-            }
-          },
-          "imports": [
-            "net461",
-            "net462",
-            "net47",
-            "net471",
-            "net472",
-            "net48",
-            "net481"
-          ],
-          "assetTargetFallback": true,
-          "warn": true,
-          "frameworkReferences": {
-            "NETStandard.Library": {
-              "privateAssets": "all"
-            }
-          },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

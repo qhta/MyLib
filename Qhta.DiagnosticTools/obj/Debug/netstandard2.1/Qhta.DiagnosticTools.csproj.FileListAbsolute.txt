@@ -1,0 +1,8 @@
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\bin\Debug\netstandard2.1\Qhta.DiagnosticTools.deps.json
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\bin\Debug\netstandard2.1\Qhta.DiagnosticTools.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\bin\Debug\netstandard2.1\Qhta.DiagnosticTools.pdb
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\obj\Debug\netstandard2.1\Qhta.DiagnosticTools.GeneratedMSBuildEditorConfig.editorconfig
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\obj\Debug\netstandard2.1\Qhta.DiagnosticTools.csproj.CoreCompileInputs.cache
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\obj\Debug\netstandard2.1\Qhta.DiagnosticTools.sourcelink.json
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\obj\Debug\netstandard2.1\Qhta.DiagnosticTools.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.DiagnosticTools\obj\Debug\netstandard2.1\Qhta.DiagnosticTools.pdb
