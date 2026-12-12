@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:Qhta.WPF.PropertyGrid"
-                    xmlns:utils="clr-namespace:Qhta.WPF.Utils;assembly=Qhta.WPF.Utils"
+                    xmlns:converters="clr-namespace:Qhta.WPF.Converters;assembly=Qhta.WPF.Converters"
                     >
 
 
@@ -21,8 +21,8 @@
       VerticalAlignment="Center"/>
   </DataTemplate>
 
-  <utils:StringsWidthConverter x:Key="StringsWidthConverter"/>
-  
+  <converters:StringsWidthConverter x:Key="StringsWidthConverter"/>
+
   <DataTemplate x:Key="DataTemplate.Property.EnumValueTemplate">
     <ComboBox
       ItemsSource="{Binding Enums}"

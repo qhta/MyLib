@@ -9,15 +9,19 @@ namespace Qhta.WPF.PropertyGrid
 {
   public interface IPropertyViewModel
   {
-    string Name { get; }
-    string DisplayName { get; }
+    string? Name { get; }
+    string? DisplayName { get; }
 
-    object Value { get; }
+    object? Value { get; }
 
     bool Readonly { get; }
 
-    string TypeName { get; }
+    string? TypeName { get; }
 
-    string[] Enums { get; }
+    string[]? Enums { get; }
+
+    bool IsComposite { get; }
+
+    IPropertyViewModel[]? SubProperties { get; }
   }
 }

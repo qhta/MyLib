@@ -1,0 +1,1174 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Qhta.TextUtils</name>
+    </assembly>
+    <members>
+        <member name="T:Qhta.TextUtils.DuplicateAllowingComparer`1">
+            <summary>
+            List sort comparer allowing duplicates. Normal comparer returns 0 if compared values are equal. This comparer returns 1 in this case.
+            </summary>
+            <typeparam name="T">Any comparable type (string type preferred)</typeparam>
+        </member>
+        <member name="M:Qhta.TextUtils.DuplicateAllowingComparer`1.Compare(`0,`0)">
+            <summary>
+            Main comparison method
+            </summary>
+            <param name="x"></param>
+            <param name="y"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.DuplicateAllowingComparer`1.Equals(`0,`0)">
+            <summary>
+            Equality comparer newer shows true.
+            </summary>
+            <param name="x"></param>
+            <param name="y"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.DuplicateAllowingComparer`1.GetHashCode(`0)">
+            <summary>
+            GetHashCode metod. Required when Equals defined.
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="T:Qhta.TextUtils.StringAllowingDuplicateComparer">
+            <summary>
+            Static string comparer allowing duplicates. Can be used to avoid multiple instance creation.
+            </summary>
+        </member>
+        <member name="P:Qhta.TextUtils.StringAllowingDuplicateComparer.Instance">
+            <summary>
+            Singular instance.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.StringATergoComparer">
+            <summary>
+            Comparer for inverted strings.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringATergoComparer.Compare(System.String,System.String)">
+            <summary>
+            Main compare method
+            </summary>
+            <param name="str1">First string to compare</param>
+            <param name="str2">Second string to compare</param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringATergoComparer.Equals(System.String,System.String)">
+            <summary>
+            Equality comparer never shows true as Compare method returns 1 when strings are equal.
+            </summary>
+            <param name="str1">First string to compare</param>
+            <param name="str2">Second string to compare</param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:Qhta.TextUtils.StringATergoComparer.GetHashCode(System.String)">
+            <summary>
+            GetHashCode metod. Required when Equals defined.
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="T:Qhta.TextUtils.CSVUtils">
+            <summary>
+            Utilities to process CSV files
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.CSVUtils.SplitCSV(System.String,System.Char)">
+            <summary>
+            Split a line of CSV file into parts.
+            </summary>
+            <param name="str"></param>
+            <param name="sep"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Qhta.TextUtils.CharPair">
+            <summary>
+            A pair of characters. May be used to parse text.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.CharPair.#ctor(System.Char,System.Char)">
+            <summary>
+            Default constructor
+            </summary>
+            <param name="item1">first char</param>
+            <param name="item2">second char</param>
+        </member>
+        <member name="P:Qhta.TextUtils.CharPair.Item1">
+            <summary>
+            First char.
+            </summary>
+        </member>
+        <member name="P:Qhta.TextUtils.CharPair.Item2">
+            <summary>
+            Second char.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.PairedChars">
+            <summary>
+            A list of CharPairs
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.#ctor(System.Char[0:,0:])">
+            <summary>
+            Constructor based on 2-dimension array of chars.
+            </summary>
+            <param name="chars"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.op_Implicit(System.Char[0:,0:])~Qhta.TextUtils.PairedChars">
+            <summary>
+            Implicit conversion from a 2-dimension array of chars.
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.op_Implicit(Qhta.TextUtils.PairedChars)~System.Char[0:,0:]">
+            <summary>
+            Implicit conversion to a 2-dimension array of chars
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.Add(System.Char,System.Char)">
+            <summary>
+            Add a pair of chars
+            </summary>
+            <param name="item1"></param>
+            <param name="item2"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.Remove(System.Char,System.Char)">
+            <summary>
+            Remove a pair of chars.
+            </summary>
+            <param name="item1"></param>
+            <param name="item2"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.TryGetItem2(System.Char,System.Char@)">
+            <summary>
+            Try to get first char when second is known.
+            </summary>
+            <param name="item2"></param>
+            <param name="item1"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.PairedChars.TryGetItem1(System.Char,System.Char@)">
+            <summary>
+            Try to get second char when first is known.
+            </summary>
+            <param name="item2"></param>
+            <param name="item1"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Qhta.TextUtils.StringListUtils">
+            <summary>
+            A list of methods operating on list of strings.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.IndexOf(System.Collections.Generic.List{System.String},System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.IndexOf(System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.IsEqualOrMixed(System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.IsEqualOrMixed(System.Collections.Generic.List{System.String},System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.FindInclusions(System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.FindInclusions(System.Collections.Generic.List{System.String},System.StringComparison)"/>
+        </member>
+        <member name="T:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.&lt;M&gt;$43C56F5AD3CAE09B51F3F12162E1B656">
+            <param name="inputList"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.IndexOf(System.String,System.StringComparison)">
+            <summary>
+            Finds a string in a list.
+            </summary>
+            <param name="s"></param>
+            <param name="comparison"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.IsEqualOrMixed(System.Collections.Generic.List{System.String},System.StringComparison)">
+            <summary>
+            Checks whether both lists are equal or both contain the same elements in different order.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringListUtils.&lt;G&gt;$6B45A896A6C9F933DEE1DD9F18059158.FindInclusions(System.Collections.Generic.List{System.String},System.StringComparison)">
+            <summary>
+            Checks in which positions the first list contains elements not found in the second list.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.StringsEqualityComparer">
+            <summary>
+            A handy implementation of string equality comparer.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringsEqualityComparer.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringsEqualityComparer.#ctor(System.StringComparison)">
+            <summary>
+            Constructor with explicit comparison.
+            </summary>
+            <param name="comparison"></param>
+        </member>
+        <member name="M:Qhta.TextUtils.StringsEqualityComparer.Equals(System.String[],System.String[])">
+            <summary>
+            Maint compare method.
+            </summary>
+            <param name="x"></param>
+            <param name="y"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringsEqualityComparer.GetHashCode(System.String[])">
+            <summary>
+            GetHashCode metod. Required when Equals defined.
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Qhta.TextUtils.StringUtils">
+            <summary>
+            A bunch of string utility methods
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Truncate(System.String,System.Int32,System.Boolean,System.Boolean)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Truncate(System.Int32,System.Boolean,System.Boolean)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Acronym(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Acronym"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TitleCase(System.String,System.Boolean)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TitleCase(System.Boolean)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.CamelCase(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.CamelCase"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.SplitCamelCase(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitCamelCase"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.DeCamelCase(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DeCamelCase"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Precede(System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Precede(System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Attach(System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Attach(System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ContainsAt(System.String,System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsAt(System.String,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ContainsAt(System.String,System.String,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsAt(System.String,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ContainsBefore(System.String,System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsBefore(System.String,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ContainsBefore(System.String,System.String,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsBefore(System.String,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsUpper(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsUpper"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsAscii(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsAscii"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsUnicode(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsUnicode"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsLike(System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLike(System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsLike(System.String,System.String,System.String@,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLike(System.String,System.String@,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.MatchPatternParts_(System.String,System.Collections.Generic.List{System.String},System.Boolean,System.Boolean,System.Collections.Generic.List{System.String},System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.MatchPatternParts_(System.Collections.Generic.List{System.String},System.Boolean,System.Boolean,System.Collections.Generic.List{System.String},System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsLikeNumber(System.String,System.String,System.String@,System.Int32@)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLikeNumber(System.String,System.String@,System.Int32@)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.IsValidUrl(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsValidUrl"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ToUpperFirst(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ToUpperFirst"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ToLowerFirst(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ToLowerFirst"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TrimParens(System.String,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimParens(System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TrimEnclosings(System.String,System.Char,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimEnclosings(System.Char,System.Char,System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TrimDblQuotes(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimDblQuotes"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.SplitBy(System.String,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitBy(System.Char,System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Find(System.String,System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Find(System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.FindMatch(System.String,System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.FindMatch(System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.SubstringUntil(System.String,System.Char,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SubstringUntil(System.Char,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.SplitSpecial(System.String,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitSpecial(System.Char,System.ValueTuple{System.Char,System.Char}[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.SubstringUntil(System.String,System.Char,System.Int32,System.Int32@)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SubstringUntil(System.Char,System.Int32,System.Int32@)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.FindEndOfSentence(System.String,System.Int32,System.String[])">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.FindEndOfSentence(System.Int32,System.String[])"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceStart(System.String,System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceStart(System.String,System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceStart(System.String,System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceStart(System.String,System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceEnd(System.String,System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceEnd(System.String,System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceEnd(System.String,System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceEnd(System.String,System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceFirst(System.String,System.String,System.String,System.Int32,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.ReplaceLast(System.String,System.String,System.String,System.Int32,System.Int32,System.StringComparison)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.Int32,System.StringComparison)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Shorten(System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Shorten(System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Pluralize(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Pluralize"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Singularize(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Singularize"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.DecodeEscapeSeq(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DecodeEscapeSeq"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.DecodeEscapeSeq_(System.String,System.Int32@)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DecodeEscapeSeq_(System.Int32@)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.EncodeEscapeSeq(System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.EncodeEscapeSeq"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.EncodeEscapeSeq_(System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.EncodeEscapeSeq_(System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Duplicate(System.String,System.Int32)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Duplicate(System.Int32)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TrimEnd(System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimEnd(System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.TrimStart(System.String,System.String)">
+            <inheritdoc cref="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimStart(System.String)"/>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.Concat2(System.String,System.String,System.String)">
+            <summary>
+            Concatenates two strings with a separator between them.
+            If any of both is empty of null - the other is returned.
+            </summary>
+            <param name="str1">The first string to concatenate.</param>
+            <param name="separator">The string to use as a separator.</param>
+            <param name="str2">The second string to concatenate.</param>
+            <returns>The concatenated string if both strings are not null or empty; otherwise, the non-null string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.NumberToText(System.Double)">
+            <summary>
+            Changes a number to literal text using whole part and a rational fraction part.
+            </summary>
+            <param name="number">The number to convert to text.</param>
+            <returns>The textual representation of the number.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.NumberToText(System.Int32)">
+            <summary>
+            Changes a number to literal text.
+            </summary>
+            <param name="number">The number to convert to text.</param>
+            <returns>The textual representation of the number.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.NumberToText(System.Int64)">
+            <summary>
+            Changes a number to literal text.
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.&lt;M&gt;$83DCAEA4A49BE8CF63655AB4D80E7F93">
+            <summary>
+            Extension methods for string. All methods return empty string if the input string is null.
+            </summary>
+            <param name="inputString">String to process.</param>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Truncate(System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            Creates a string with a specified maximum length. If the input string is longer than the maximum length, it is truncated to fit the maximum length.
+            </summary>
+            <param name="maxLength">The maximum length of the resulting string.</param>
+            <param name="onSpace">Determines whether to truncate on the last space before the maximum length.</param>
+            <param name="addEllipsis">Determines whether to add an ellipsis ("...") to the truncated string.</param>
+            <returns>The truncated string if it exceeds the maximum length; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Acronym">
+            <summary>
+            Get a substring from the first characters of the string's words.
+            </summary>
+            <returns>The acronym of the string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TitleCase(System.Boolean)">
+            <summary>
+            Change string to title case. First letter tu upper, rest to lower case.
+            </summary>
+            <param name="allWords">Determines whether all words should be treated separately.</param>
+            <returns>The string in title case.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.CamelCase">
+            <summary>
+            Change first letter of each word to upper, rest to lower case.
+            </summary>
+            <returns>String with each word in camel case.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitCamelCase">
+            <summary>
+            Split camel-case string to array of words.
+            </summary>
+            <returns>Array of words from the camel-case string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DeCamelCase">
+            <summary>
+            Split camel-case string to words and return them as a string with words separated by spaces. Words in all upper-case are not changed, but other words are changed to title case.
+            </summary>
+            <returns>String with words separated by spaces.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Precede(System.String)">
+            <summary>
+            Precedes a string with a prefix when string is not null.
+            </summary>
+            <param name="prefix">Prefix to add to the string.</param>
+            <returns>String with the prefix added, or empty string if input is null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Attach(System.String)">
+            <summary>
+            Attach a suffix to a string if string is not null.
+            </summary>
+            <param name="suffix">Suffix to add to the string.</param>
+            <returns>String with the suffix added, or empty string if input is null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsAt(System.String,System.Int32)">
+            <summary>
+            Checks if a string contains a substring at a specified position.
+            </summary>
+            <param name="substring">Substring to check for.</param>
+            <param name="atIndex">Index at which to check for the substring.</param>
+            <returns>True if the substring is found at the specified index, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsAt(System.String,System.Int32,System.StringComparison)">
+            <summary>
+            Checks if a string contains a substring at a specified position using a specified comparison.
+            </summary>
+            <param name="substring">Substring to check for.</param>
+            <param name="atIndex">Index at which to check for the substring.</param>
+            <param name="comparison">String comparison type to use.</param>
+            <returns>True if the substring is found at the specified index using the specified comparison, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsBefore(System.String,System.Int32)">
+            <summary>
+            Checks if a string ends with a substring at a specified position
+            </summary>
+            <param name="substring">Substring to check for.</param>
+            <param name="atIndex">Index at which to check for the substring.</param>
+            <returns>True if the substring is found before the specified index, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ContainsBefore(System.String,System.Int32,System.StringComparison)">
+            <summary>
+            Checks if a string contains a substring at a specified position using explicit comparison using a specified comparison.
+            </summary>
+            <param name="substring">Substring to check for.</param>
+            <param name="atIndex">Index at which to check for the substring.</param>
+            <param name="comparison">String comparison type to use.</param>
+            <returns>True if the substring is found before the specified index using the specified comparison, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsUpper">
+            <summary>
+            Checks if a string contains only upper-case letters.
+            </summary>
+            <returns>True if the string contains only upper-case letters, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsAscii">
+            <summary>
+            Checks if a string contains characters from space to ~.
+            </summary>
+            <returns>True if the string contains only ASCII characters, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsUnicode">
+            <summary>
+            Checks if a string contains Unicode characters (i.e. with codes greater than 127)
+            </summary>
+            <returns>True if the string contains Unicode characters, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLike(System.String,System.StringComparison)">
+            <summary>
+              Checks the similarity of key to pattern. Pattern can contain '*' as wildcard replacing any sequence of remaining
+              characters.
+            </summary>
+            <param name="pattern">Pattern to match against.</param>
+            <param name="stringComparison">String comparison type to use.</param>
+            <returns>True if the key matches the pattern, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLike(System.String,System.String@,System.StringComparison)">
+            <summary>
+              Checks the similarity of key to pattern. Pattern can contain '*' as wildcard replacing any sequence of remaining
+              characters.
+              Output <paramref name="wildKey" /> is set to found wildcard replacement in the key.
+              If there are multiple wildcards in the pattern then returned <paramref name="wildKey" /> contains multiple
+              replacements joined with '*' separator.
+            </summary>
+            <param name="pattern">Pattern to match against.</param>
+            <param name="wildKey">Output parameter that will contain the found wildcard replacement(s) in the key.</param>
+            <param name="stringComparison">String comparison type to use.</param>
+            <returns>True if the key matches the pattern, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.MatchPatternParts_(System.Collections.Generic.List{System.String},System.Boolean,System.Boolean,System.Collections.Generic.List{System.String},System.StringComparison)">
+            <summary>
+            Helper method to match pattern parts with wildcards. Pattern parts are separated by wildcards. Wildcards can be at the beginning and end of the pattern. If there are wildcards then found wildcard replacements are added to the <paramref name="wildKeyParts" /> list.
+            </summary>
+            <param name="patternParts">List of pattern parts separated by wildcards.</param>
+            <param name="wildStart">Indicates if the pattern starts with a wildcard.</param>
+            <param name="wildEnd">Indicates if the pattern ends with a wildcard.</param>
+            <param name="wildKeyParts">List to store found wildcard replacements. </param>
+            <param name="stringComparison">String comparison type to use.</param>
+            <returns>True if the pattern parts match the input string, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsLikeNumber(System.String,System.String@,System.Int32@)">
+            <summary>
+            Checks if a key text starts or ends with a number..
+            </summary>
+            <param name="pattern">Pattern text containing '#' ad the beginning or end. The rest is a literal pattern</param>
+            <param name="wildKey">Literal text detected by pattern</param>
+            <param name="wildNum">Number parsed from the wildKey</param>
+            <returns>True if the key matches the pattern, false otherwise.  </returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsValidUrl">
+            <summary>
+            Check if URL is valid. Uses Regex.
+            </summary>
+            <returns>True if the URL is valid, false otherwise.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ToUpperFirst">
+            <summary>
+            Changes the first letter to uppercase. All others unchanged.
+            </summary>
+            <returns>String with the first letter in uppercase.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ToLowerFirst">
+            <summary>
+            Changes the first letter to lowercase. All others unchanged.
+            </summary>
+            <returns>String with the first letter in lowercase.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimParens(System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+            Trims parentheses enclosing the text.
+            </summary>
+            <param name="enclosings">Array of character pairs representing enclosings.</param>
+            <returns>String with parentheses trimmed.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimEnclosings(System.Char,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+            Changes enclosing parens. Omits included enclosings.
+            </summary>
+            <param name="openParen">The opening parenthesis character.</param>
+            <param name="closeParen">The closing parenthesis character.</param>
+            <param name="enclosings">Array of character pairs representing enclosings.</param>
+            <returns>String with specified enclosings trimmed.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimDblQuotes">
+            <summary>
+            Trim double quote characters enclosing the text.
+            </summary>
+            <returns>String with double quotes trimmed.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitBy(System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+              Splits a text by <paramref name="sep" /> character.
+              Fragments enclosed by <paramref name="enclosings" /> are not split.
+            </summary>
+            <param name="sep">The separator character.</param>
+            <param name="enclosings">Array of character pairs representing enclosings.</param>
+            <returns>Array of strings split by the separator, excluding enclosed fragments.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Find(System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+              Searches a text from <paramref name="startNdx" /> position for a <paramref name="sep" /> character.
+              If not found then length of text is returned;
+            </summary>
+            <param name="startNdx">The starting index for the search.</param>
+            <param name="sep">The separator character to search for.</param>
+            <param name="enclosings">Array of character pairs representing enclosings.</param>
+            <returns>The index of the separator character or the length of the text if not found.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.FindMatch(System.Int32,System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+              Searches a text from <paramref name="startNdx" /> position for a pair of <paramref name="openingSep" /> character.
+              If not found then length of text is returned;
+            </summary>
+            <param name="startNdx">The starting index for the search.</param>
+            <param name="openingSep">The opening separator character.</param>
+            <param name="enclosings">Array of character pairs representing enclosings.</param>
+            <returns>The index of the matching closing separator or the length of the text if not found.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SubstringUntil(System.Char,System.Int32)">
+            <summary>
+            Gets a substring at a specified position until a specified delimiter is found.
+            </summary>
+            <param name="ch">The delimiter character.</param>
+            <param name="index">The starting index for the search.</param>
+            <returns>The substring from the starting index until the delimiter is found.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SplitSpecial(System.Char,System.ValueTuple{System.Char,System.Char}[])">
+            <summary>
+              Split text with delimiter omitting quotes
+            </summary>
+            <param name="delimiter">The delimiter character.</param>
+            <param name="bracesTuples">Array of character pairs representing enclosings.</param>
+            <returns>Array of strings split by the delimiter, excluding enclosed fragments.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.SubstringUntil(System.Char,System.Int32,System.Int32@)">
+            <summary>
+            Gets a substring between start and end positions, but untils a specified delimiter is found.
+            </summary>
+            <param name="delimiter">The delimiter character.</param>
+            <param name="startPos">The starting position for the search.</param>
+            <param name="endPos">The ending position of the found substring.</param>
+            <returns>The substring from the starting position until the delimiter is found.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.FindEndOfSentence(System.Int32,System.String[])">
+            <summary>
+            Find a position of the end of the sentence using dot position which does not ends any known abbreviation.
+            </summary>
+            <param name="startPos">The starting position for the search.</param>
+            <param name="abbreviations">Array of known abbreviations.</param>
+            <returns>The position of the end of the sentence or -1 if not found.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceStart(System.String,System.String)">
+            <summary>
+            Replaces the beginning of the string when it starts with a specified text.
+            </summary>
+            <param name="startString">The string to be replaced at the start.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <returns>The modified string if the start matches; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceStart(System.String,System.String,System.StringComparison)">
+            <summary>
+            Replaces the beginning of the string when it starts with a specified text. Uses a specific string comparison.
+            </summary>
+            <param name="startString">The string to be replaced at the start.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the start matches; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceEnd(System.String,System.String)">
+            <summary>
+            Replaces the end of the string when it ends with a specified text.
+            </summary>
+            <param name="endString">The string to be replaced at the end.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <returns>The modified string if the end matches; otherwise, the original string.</returns>  
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceEnd(System.String,System.String,System.StringComparison)">
+            <summary>
+            Replaces the end of the string when it ends with a specified text. Uses a specified string comparison.
+            </summary>
+            <param name="endString">The string to be replaced at the end.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the end matches; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>   
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index for the specified characters count.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="count">The number of characters to search within.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.StringComparison)">
+            <summary>
+            Replaces the first occurence of the string in a specified text. Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.StringComparison)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index. Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceFirst(System.String,System.String,System.Int32,System.Int32,System.StringComparison)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index for the specified characters count.
+            Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="count">The number of characters to search within.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String)">
+            <summary>
+            Replaces the last occurence of the string searching in a specified text.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32)">
+            <summary>
+            Replaces the last occurence of the string searching in a specified text starting from the specified index
+            and continuing towards the begining of the text.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Replaces the last occurence of the string searching in a specified text starting from the specified index
+            and continuing towards the begining of the text for the specified characters count.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="count">The number of characters to search within.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.StringComparison)">
+            <summary>
+            Replaces the last occurence of the string in a specified text. Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.StringComparison)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index
+            and continuing towards the begining of the text. Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.ReplaceLast(System.String,System.String,System.Int32,System.Int32,System.StringComparison)">
+            <summary>
+            Replaces the first occurence of the string searching in a specified text starting from the specified index
+            and continuing towards the begining of the text for the specified characters count.
+            Uses a specific string comparison.
+            </summary>
+            <param name="searchString">The string to search for.</param>
+            <param name="replaceString">The string to replace with.</param>
+            <param name="index">The starting index for the search.</param>
+            <param name="count">The number of characters to search within.</param>
+            <param name="comparisonType">The string comparison type to use.</param>
+            <returns>The modified string if the search string is found; otherwise, the original string.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Shorten(System.Int32)">
+            <summary>
+            Returns a string shortened by a specified character count.
+            </summary>
+            <param name="charCount">The number of characters to remove from the end of the string.</param>
+            <returns>The shortened string if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Pluralize">
+            <summary>
+            Makes English plural form of the noun.
+            </summary>
+            <returns>The plural form of the noun if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Singularize">
+            <summary>
+            Makes English singular form of the noun.
+            </summary>
+            <returns>The singular form of the noun if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DecodeEscapeSeq">
+            <summary>
+            Decodes escape sequences: \\, \a, \t, \r, \n, \s, \u
+            </summary>
+            <returns>The decoded string if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.DecodeEscapeSeq_(System.Int32@)">
+            <summary>
+            Helper method for <see cref="M:Qhta.TextUtils.StringUtils.DecodeEscapeSeq(System.String)"/>. Decodes escape sequence at the specified position and moves the position to the end of the sequence.
+            </summary>
+            <param name="index">The current position in the string. This will be updated to the end of the escape sequence.</param>
+            <returns>The decoded escape sequence if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.EncodeEscapeSeq">
+            <summary>
+            Encodes escape sequences: \\, \a, \t, \r, \n, \s, \u
+            </summary>
+            <returns>The encoded string if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.EncodeEscapeSeq_(System.Int32)">
+            <summary>
+            Helper method for <see cref="M:Qhta.TextUtils.StringUtils.EncodeEscapeSeq(System.String)"/>. Encodes escape sequence at the specified position and moves the position to the end of the sequence.
+            </summary>
+            <param name="index">The current position in the string.</param>
+            <returns>The encoded escape sequence if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Duplicate(System.Int32)">
+            <summary>
+            Creates a string by repeating the original string a specified number of times.
+            </summary>
+            <param name="count">The number of times to repeat the string.</param>
+            <returns>The repeated string if the input string is not null; otherwise, null.</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimEnd(System.String)">
+            <summary>
+            Check if a string ends with a specified substring and if so - returns the string with this substring removed.
+            </summary>
+            <param name="trimString">Substring to remove from the end of the string</param>
+            <returns>Trimmed string if the substring is found at the end, otherwise the original string</returns>
+        </member>
+        <member name="M:Qhta.TextUtils.StringUtils.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.TrimStart(System.String)">
+            <summary>
+            Check if a string starts with a specified substring and if so - returns the string with this substring removed.
+            </summary>
+            <param name="trimString">Substring to remove from the start of the string</param>
+            <returns>Trimmed string if the substring is found at the start, otherwise the original string</returns>
+        </member>
+        <member name="T:Qhta.TextUtils.CharEquivalence">
+            <summary>
+            Equivalence of Unicode chars.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.CharEquivalence.Equivalence">
+            <summary>
+            Replacement of Unicode characters to Latin text.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.UnicodeBlock">
+            <summary>
+            Definitions of Unicode characters blocks (not categories).
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.UnicodeBlockDef">
+            <summary>
+            A definition of Unicode characters block.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeBlockDef.From">
+            <summary>
+            Lowest character code.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeBlockDef.To">
+            <summary>
+            Highest character code.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeBlockDef.Name">
+            <summary>
+            Name of the character block.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.UnicodeBlockSpan">
+            <summary>
+            Text span with recognized Unicode characters block.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeBlockSpan.Block">
+            <summary>
+            Recognized Unicode character block
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeBlockSpan.Text">
+            <summary>
+            Text within a block.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.UnicodeChars">
+            <summary>
+            A list of Unicode frequently used character constants.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.NoBreakSpace">
+            <summary>
+            Non-breaking space character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ThinSpace">
+            <summary>
+            Thin space character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ZeroWidthSpace">
+            <summary>
+            Zero-width space character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ZeroWidthNonJoiner">
+            <summary>
+            Zero-width non-joiner character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ZeroWidthJoiner">
+            <summary>
+            Zero-width joiner character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.EnDash">
+            <summary>
+            En dash character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.EmDash">
+            <summary>
+            Em dash character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.LeftSingleQuote">
+            <summary>
+            Left single quotation mark character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.RightSingleQuote">
+            <summary>
+            Right single quotation mark character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.LeftDoubleQuote">
+            <summary>
+            Left double quotation mark character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.RightDoubleQuote">
+            <summary>
+            Right double quotation mark character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.Bullet">
+            <summary>
+            Bullet character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.Ellipsis">
+            <summary>
+            Ellipsis character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.Prime">
+            <summary>
+            Prime character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.DoublePrime">
+            <summary>
+            Double prime character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.EuroSign">
+            <summary>
+            Euro sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.TradeMarkSign">
+            <summary>
+            Trade mark sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.MinusSign">
+            <summary>
+            Minus sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.MultiplicationSign">
+            <summary>
+            Multiplication sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.DivisionSign">
+            <summary>
+            Division sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.PlusMinusSign">
+            <summary>
+            Plus-minus sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.DegreeSign">
+            <summary>
+            Degree sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.MiddleDot">
+            <summary>
+            Middle dot character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.SectionSign">
+            <summary>
+            Section sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.PilcrowSign">
+            <summary>
+            Pilcrow sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.CopyrightSign">
+            <summary>
+            Copyright sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.RegisteredSign">
+            <summary>
+            Registered sign character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.GuillemetLeft">
+            <summary>
+            Left guillemet character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.GuillemetRight">
+            <summary>
+            Right guillemet character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.AngleBracketLeft">
+            <summary>
+            Left angle bracket character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.AngleBracketRight">
+            <summary>
+            Right angle bracket character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ArrowLeft">
+            <summary>
+            Left arrow character.
+            </summary>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeChars.ArrowRight">
+            <summary>
+            Right arrow character.
+            </summary>
+        </member>
+        <member name="T:Qhta.TextUtils.UnicodeUtils">
+            <summary>
+            A list of Unicode-based handy methods.
+            </summary>
+        </member>
+        <member name="M:Qhta.TextUtils.UnicodeUtils.SplitToScripts(System.String)">
+            <summary>
+            Splits text to blocks of same script substrings.
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.UnicodeUtils.GetUnicodeBlock(System.Char)">
+            <summary>
+            Gets a UnicodeBlock of a specified character.
+            </summary>
+            <param name="ch"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Qhta.TextUtils.UnicodeUtils.GetUnicodeBlock(System.Int32)">
+            <summary>
+            Gets a UnicodeBlock from UnicodeBlockDefinitions for a specific character code.
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Qhta.TextUtils.UnicodeUtils.UnicodeBlockDefinitions">
+            <summary>
+            Definitions of UnicodeBLocks with ranges of character codes.
+            </summary>
+        </member>
+    </members>
+</doc>

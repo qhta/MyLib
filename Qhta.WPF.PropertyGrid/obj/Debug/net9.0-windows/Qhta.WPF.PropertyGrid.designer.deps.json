@@ -1,0 +1,150 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "HtmlAgilityPack/1.8.9": {
+        "dependencies": {
+          "System.Xml.XPath.XmlDocument": "4.3.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/HtmlAgilityPack.dll": {
+            "assemblyVersion": "1.8.9.0",
+            "fileVersion": "1.8.9.0",
+            "localPath": "HtmlAgilityPack.dll"
+          }
+        }
+      },
+      "Qhta.Collections/2.0.0": {
+        "runtime": {
+          "lib/net7.0/Qhta.Collections.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0",
+            "localPath": "Qhta.Collections.dll"
+          }
+        }
+      },
+      "Qhta.HtmlUtils/2.1.0": {
+        "dependencies": {
+          "HtmlAgilityPack": "1.8.9"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Qhta.HtmlUtils.dll": {
+            "assemblyVersion": "2.1.0.0",
+            "fileVersion": "2.1.0.0",
+            "localPath": "Qhta.HtmlUtils.dll"
+          }
+        }
+      },
+      "Qhta.MVVM/4.18.0": {
+        "dependencies": {
+          "Qhta.ObservableObjects": "4.6.0"
+        },
+        "runtime": {
+          "lib/net9.0-windows7.0/Qhta.MVVM.dll": {
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Qhta.MVVM.dll"
+          }
+        }
+      },
+      "Qhta.ObservableObjects/4.6.0": {
+        "runtime": {
+          "lib/net9.0/Qhta.ObservableObjects.dll": {
+            "assemblyVersion": "4.6.0.0",
+            "fileVersion": "4.6.0.0",
+            "localPath": "Qhta.ObservableObjects.dll"
+          }
+        }
+      },
+      "Qhta.OrdNumbers/2.3.0": {
+        "runtime": {
+          "lib/netstandard2.0/Qhta.OrdNumbers.dll": {
+            "assemblyVersion": "2.3.0.0",
+            "fileVersion": "2.3.0.0",
+            "localPath": "Qhta.OrdNumbers.dll"
+          }
+        }
+      },
+      "Qhta.WPF.Converters/1.8.0": {
+        "runtime": {
+          "lib/net9.0-windows7.0/Qhta.WPF.Converters.dll": {
+            "assemblyVersion": "1.8.0.0",
+            "fileVersion": "1.8.0.0",
+            "localPath": "Qhta.WPF.Converters.dll"
+          }
+        }
+      },
+      "System.Xml.XPath.XmlDocument/4.3.0": {
+        "runtime": {
+          "lib/netstandard1.3/System.Xml.XPath.XmlDocument.dll": {
+            "assemblyVersion": "4.0.2.0",
+            "fileVersion": "4.6.24705.1",
+            "localPath": "System.Xml.XPath.XmlDocument.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HtmlAgilityPack/1.8.9": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qrgNgaJIuOSNxUGEHwRjDgR2yOdJ7UIU/C9mLg3y10IiCgXXFWacbC0+DBT5Je9NF4AdvuSRwFY5SLmhm3vUEQ==",
+      "path": "htmlagilitypack/1.8.9",
+      "hashPath": "htmlagilitypack.1.8.9.nupkg.sha512"
+    },
+    "Qhta.Collections/2.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-VMddBExgPXLQ6XEoSZu2uQzs/T0RyycOx8R9qOJeq+2DjphmRFbQJMU+8EyIu0a9iOmJJ3XZBXXSxSROxng3cw==",
+      "path": "qhta.collections/2.0.0",
+      "hashPath": "qhta.collections.2.0.0.nupkg.sha512"
+    },
+    "Qhta.HtmlUtils/2.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jN/EcMPo0Hut3Kh4K6pLkozSoTTy6P5Cdgb9nbAp8CUk20tipykCfQUbmtvNteUpGOk0ClE+iuCv39pwooO6Lg==",
+      "path": "qhta.htmlutils/2.1.0",
+      "hashPath": "qhta.htmlutils.2.1.0.nupkg.sha512"
+    },
+    "Qhta.MVVM/4.18.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6DZYsUEoBpohedWbQ4zPqoyYwKXMoFooLc8VdB/hDmcYWMzhdgkjez1sx3M0masxAQM6BsPFWyIu74TMZKrUuA==",
+      "path": "qhta.mvvm/4.18.0",
+      "hashPath": "qhta.mvvm.4.18.0.nupkg.sha512"
+    },
+    "Qhta.ObservableObjects/4.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-G0uIaO6Fybv/UwwODMsIsYVEa9ZIafPCE/fu1gWYPl9uhamx7LImRD8XUlGRgbg0MAlDg8l1g8J2yPtnoz98sA==",
+      "path": "qhta.observableobjects/4.6.0",
+      "hashPath": "qhta.observableobjects.4.6.0.nupkg.sha512"
+    },
+    "Qhta.OrdNumbers/2.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BSCWAelC/Edef+EUfphFgFWI7pHaPJYZWsCtbVRdZxSBgRqsn7z3oDbdGe3JjOS0qZsl3O54dZ6jeSmrti+kDg==",
+      "path": "qhta.ordnumbers/2.3.0",
+      "hashPath": "qhta.ordnumbers.2.3.0.nupkg.sha512"
+    },
+    "Qhta.WPF.Converters/1.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AjngkZKG3djoNrCw4hSyVHiT21tAG8sABEOZHaHePRwsvZqQqkrjGHEpoK1xd7LeuY2c0O/lYIKGbOAXC6wEvw==",
+      "path": "qhta.wpf.converters/1.8.0",
+      "hashPath": "qhta.wpf.converters.1.8.0.nupkg.sha512"
+    },
+    "System.Xml.XPath.XmlDocument/4.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-A/uxsWi/Ifzkmd4ArTLISMbfFs6XpRPsXZonrIqyTY70xi8t+mDtvSM5Os0RqyRDobjMBwIDHDL4NOIbkDwf7A==",
+      "path": "system.xml.xpath.xmldocument/4.3.0",
+      "hashPath": "system.xml.xpath.xmldocument.4.3.0.nupkg.sha512"
+    }
+  }
+}

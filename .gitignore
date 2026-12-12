@@ -1,3 +1,6 @@
+# Visual Studio workspace caches
+.vs/
+
 /Qhta.TextUtils/.vs
 /Qhta.TypeUtils/.vs
 /Qhta.Xml.Reflection/.vs

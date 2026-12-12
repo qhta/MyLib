@@ -18,7 +18,8 @@
         "runtime": {
           "lib/net7.0/Qhta.Collections.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Qhta.Collections.dll"
           }
         }
       }

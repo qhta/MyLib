@@ -16,13 +16,15 @@ namespace Qhta.WPF.PropertyGrid
     }
     FrameworkElement Host;
 
-    public override DataTemplate SelectTemplate(object item, DependencyObject container)
+    public override DataTemplate? SelectTemplate(object item, DependencyObject container)
     {
       if (item != null)
       {
         var propertyInfo = item as IPropertyViewModel;
-
-        DataTemplate template = null;
+        if (propertyInfo == null)
+          return base.SelectTemplate(item, container);
+  
+        DataTemplate? template = null;
         if (propertyInfo.Readonly)
           template = (DataTemplate)Host.TryFindResource("DataTemplate.Property.ReadonlyValueTemplate");
         if (template != null)

@@ -1,4 +1,4 @@
-﻿using Qhta.WPF.Utils;
+﻿using Qhta.WPF.Converters;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -10,17 +10,16 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using Qhta.TextUtils;
-using Qhta.WPF.Utils;
 
 namespace Qhta.WPF.PropertyGrid
 {
   public class PropertyGrid : DataGrid
   {
-    public DataGridTextColumn NameColumn { get; private set; }
+    public DataGridTextColumn? NameColumn { get; private set; }
 
-    public DataGridTemplateColumn ValueColumn { get; private set; }
+    public DataGridTemplateColumn? ValueColumn { get; private set; }
 
-    public PropertyTemplateSelector TemplateSelector
+    public PropertyTemplateSelector? TemplateSelector
     {
       get => _TemplateSelector;
       set
@@ -35,7 +34,7 @@ namespace Qhta.WPF.PropertyGrid
         }
       }
     }
-    public PropertyTemplateSelector _TemplateSelector;
+    public PropertyTemplateSelector? _TemplateSelector;
 
     public PropertyGrid()
     {
@@ -61,13 +60,13 @@ namespace Qhta.WPF.PropertyGrid
       Columns.Add(NameColumn);
       Columns.Add(ValueColumn);
     }
-    private IValueConverter DisplayNameConverter;
+    private IValueConverter? DisplayNameConverter;
 
     public override void OnApplyTemplate()
     {
       base.OnApplyTemplate();
       SetBinding(ItemsSourceProperty, new Binding());
-      if (NameColumn!=null)
+      if (NameColumn != null)
         NameColumn.CellStyle = FindResource("PropertyGrid.NameCellStyle") as Style;
       if (ValueColumn != null)
         ValueColumn.CellStyle = FindResource("PropertyGrid.ValueCellStyle") as Style;
@@ -78,15 +77,20 @@ namespace Qhta.WPF.PropertyGrid
     {
       base.OnLoadingRow(args);
       var viewModel = args.Row.DataContext as IPropertyViewModel;
-      if (viewModel!=null)
+      if (viewModel != null)
       {
         var name = viewModel.DisplayName;
-        name = (string)DisplayNameConverter.Convert(name, typeof(string), null, CultureInfo.InvariantCulture);
-        var width = name.TextWidth()+10;
-        if (width > nameColumnWidth)
+        if (DisplayNameConverter != null)
+          name = (string)DisplayNameConverter.Convert(name, typeof(string), null, CultureInfo.InvariantCulture);
+        if (name != null)
         {
-          nameColumnWidth = width;
-          NameColumn.Width = new DataGridLength(nameColumnWidth, DataGridLengthUnitType.Pixel);
+          var width = name.TextWidth() + 10;
+          if (width > nameColumnWidth)
+          {
+            nameColumnWidth = width;
+            if (NameColumn != null)
+              NameColumn.Width = new DataGridLength(nameColumnWidth, DataGridLengthUnitType.Pixel);
+          }
         }
       }
     }

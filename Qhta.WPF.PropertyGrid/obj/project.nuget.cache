@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "TIrRURTWqWk=",
+  "success": true,
+  "projectFilePath": "D:\\OneDrive\\VS\\Projects\\MyLib\\Qhta.WPF.PropertyGrid\\Qhta.WPF.PropertyGrid.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\qhta1\\.nuget\\packages\\htmlagilitypack\\1.8.9\\htmlagilitypack.1.8.9.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.collections\\2.0.0\\qhta.collections.2.0.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.htmlutils\\2.1.0\\qhta.htmlutils.2.1.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.mvvm\\4.18.0\\qhta.mvvm.4.18.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.observableobjects\\4.6.0\\qhta.observableobjects.4.6.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.ordnumbers\\2.3.0\\qhta.ordnumbers.2.3.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.wpf.converters\\1.8.0\\qhta.wpf.converters.1.8.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\system.collections.immutable\\9.0.10\\system.collections.immutable.9.0.10.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\system.xml.xpath.xmldocument\\4.3.0\\system.xml.xpath.xmldocument.4.3.0.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.textutils\\4.3.1\\qhta.textutils.4.3.1.nupkg.sha512",
+    "C:\\Users\\qhta1\\.nuget\\packages\\qhta.typeutils\\1.6.0\\qhta.typeutils.1.6.0.nupkg.sha512"
+  ],
+  "logs": []
+}

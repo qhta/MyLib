@@ -10,3 +10,5 @@ D:\Dane\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\GeneratedInternalTypeH
 D:\Dane\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\Qhta.WPF.PropertyGrid_MarkupCompile.lref
 D:\Dane\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\PropertyGrid.baml
 D:\Dane\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\Qhta.WPF.PropertyGrid.g.resources
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\Qhta.WPF.PropertyGrid.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\Qhta.WPF.PropertyGrid.pdb

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Qhta.WPF.PropertyGrid.TestApp/Qhta.WPF.PropertyGrid.TestApp.csproj" />
+  <Project Path="Qhta.WPF.PropertyGrid.csproj" Id="f67ebbe0-e5b9-434b-9284-d380136151c3" />
+</Solution>
