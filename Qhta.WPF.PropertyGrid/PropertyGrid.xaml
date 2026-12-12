@@ -7,7 +7,28 @@
   <local:DetailsVisibilityConverter x:Key="PropertyGrid.DetailsVisibilityConverter" />
   <local:PropertyValueFormatConverter x:Key="PropertyGrid.PropertyValueFormatConverter" />
 
-  <Style x:Key="PropertyGrid.FormattedTextEditor" TargetType="TextBox">
+  <ControlTemplate x:Key="PropertyGrid.ValidationErrorTemplate">
+    <DockPanel LastChildFill="True">
+      <Border DockPanel.Dock="Bottom" Background="Firebrick" Padding="4,2">
+        <TextBlock Text="{Binding [0].ErrorContent}" Foreground="White" TextWrapping="Wrap" />
+      </Border>
+      <Border BorderBrush="Firebrick" BorderThickness="1">
+        <AdornedElementPlaceholder />
+      </Border>
+    </DockPanel>
+  </ControlTemplate>
+
+  <Style x:Key="PropertyGrid.ValidationEditor" TargetType="Control">
+    <Setter Property="Validation.ErrorTemplate" Value="{StaticResource PropertyGrid.ValidationErrorTemplate}" />
+    <Style.Triggers>
+      <Trigger Property="Validation.HasError" Value="True">
+        <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+        <Setter Property="AutomationProperties.HelpText" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style x:Key="PropertyGrid.FormattedTextEditor" TargetType="TextBox" BasedOn="{StaticResource PropertyGrid.ValidationEditor}">
     <Setter Property="Text">
       <Setter.Value>
         <MultiBinding Converter="{StaticResource PropertyGrid.PropertyValueFormatConverter}" Mode="TwoWay" UpdateSourceTrigger="LostFocus" ValidatesOnExceptions="True">
@@ -53,12 +74,19 @@
       VerticalAlignment="Center"/>
   </DataTemplate>
 
+  <DataTemplate x:Key="DataTemplate.Property.DatetimeValueTemplate">
+    <TextBox
+      Style="{StaticResource PropertyGrid.FormattedTextEditor}"
+      VerticalAlignment="Center"/>
+  </DataTemplate>
+
   <converters:StringsWidthConverter x:Key="StringsWidthConverter"/>
 
   <DataTemplate x:Key="DataTemplate.Property.EnumValueTemplate">
     <ComboBox
+      Style="{StaticResource PropertyGrid.ValidationEditor}"
       ItemsSource="{Binding Enums}"
-      Text="{Binding Value}"
+      Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
       Width="{Binding Enums, Converter={StaticResource StringsWidthConverter}, ConverterParameter=30}"
       HorizontalAlignment="Left"
       VerticalAlignment="Center"/>
@@ -106,7 +134,8 @@
 
   <DataTemplate x:Key="DataTemplate.Property.BooleanValueTemplate">
     <CheckBox
-      IsChecked="{Binding Value}"
+      Style="{StaticResource PropertyGrid.ValidationEditor}"
+      IsChecked="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
       HorizontalAlignment="Left"
       VerticalAlignment="Center"/>
   </DataTemplate>

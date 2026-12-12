@@ -28,7 +28,8 @@ internal static class SmokeChecks
       foreach (var property in model.Properties)
       {
         var suffix = property.IsComposite ? "Composite" :
-          property.Readonly || property.TypeName is "" or "DateTime" ? "Readonly" : property.TypeName;
+          property.Readonly || property.TypeName is "" or "Guid" ? "Readonly" :
+          property.TypeName == "DateTime" ? "Datetime" : property.TypeName;
         if (grid.TemplateSelector !=null)
         {
           var expected = grid.FindResource($"DataTemplate.Property.{suffix}ValueTemplate");
@@ -63,17 +64,30 @@ internal static class SmokeChecks
     intEditor!.Text = "321";
     intEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(intProperty.Value, 321), "Integer edit was not converted and committed.");
+    Check(intEditor.Focus(), "Integer editor could not receive focus.");
     intEditor.Text = "not a number";
-    intEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(textBox.Focus(), "Could not leave the integer editor.");
+    window.UpdateLayout();
     Check(Equals(intProperty.Value, 321), "Invalid input changed the integer value.");
-    Check(Validation.GetHasError(intEditor), "Invalid input did not produce a validation error.");
+    CheckVisualError(window, intEditor);
+    var setterException = Validation.GetErrors(intEditor)[0].Exception;
+    Check(setterException?.ToString().Contains("not a number") == true ||
+      Validation.GetErrors(intEditor)[0].ErrorContent.ToString()!.Contains("not a number"),
+      "The validation error does not describe the rejected value.");
+    intEditor.Text = "322";
+    intEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    window.UpdateLayout();
+    Check(Equals(intProperty.Value, 322) && !Validation.GetHasError(intEditor) && intEditor.ToolTip == null,
+      "Correcting input did not clear the validation error.");
+    Check(System.Windows.Documents.AdornerLayer.GetAdornerLayer(intEditor)?.GetAdorners(intEditor) == null,
+      "Validation adorner remained after correction.");
 
     CheckNumberEditor(grid, model, "UnsignedInt32", "123", (uint)123, "4294967296");
     CheckNumberEditor(grid, model, "SignedInt16", "-123", (short)-123, "-32769");
     CheckNumberEditor(grid, model, "UnsignedInt16", "123", (ushort)123, "65536");
     CheckNumberEditor(grid, model, "ByteValue", "123", (byte)123, "256");
 
-    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "UnsupportedTypeFallback", "EmptyTypeFallback" })
+    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "ReadOnlyDate", "UnsupportedTypeFallback", "EmptyTypeFallback" })
     {
       var property = Find(model, name);
       Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, property)
@@ -84,14 +98,31 @@ internal static class SmokeChecks
     }
 
     var formatted = Find(model, "FormattedNumber");
-    Check(formatted.Format == "D4" && stringProperty.Format == null, "Format values are incorrect.");
+    Check(formatted.Format == "X4" && stringProperty.Format == null, "Format values are incorrect.");
     var formattedEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, formatted));
-    Check(formattedEditor.Text == "0042", "Editable numeric format was not applied.");
+    Check(formattedEditor.Text == "002A", "Editable hexadecimal format was not applied.");
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 42) && !Validation.GetHasError(formattedEditor), "Unchanged hexadecimal input did not round-trip.");
     formattedEditor.Text = "0017";
     formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
-    Check(Equals(formatted.Value, 17), "Formatted edit was not committed.");
-    formatted.Value = 9;
-    Check(formattedEditor.Text == "0009", "Updated numeric value was not formatted.");
+    Check(Equals(formatted.Value, 0x17), "Digit-only hexadecimal edit was not committed.");
+    formattedEditor.Text = "01af";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 0x1AF), "Hexadecimal edit was not committed.");
+    formatted.Value = 0x12345;
+    Check(formattedEditor.Text == "12345", "Hexadecimal format truncated a value wider than four digits.");
+    formattedEditor.Text = "100000000";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 0x12345) && Validation.GetHasError(formattedEditor), "Overflowing hexadecimal input was not rejected.");
+    formattedEditor.Text = "invalid";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 0x12345) && Validation.GetHasError(formattedEditor), "Invalid hexadecimal input was not rejected.");
+    formattedEditor.Text = "9";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 9) && !Validation.GetHasError(formattedEditor),
+      "Correcting the hexadecimal-format edit did not clear the error.");
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateTarget();
+    Check(formattedEditor.Text == "0009", "Corrected hexadecimal value was not formatted.");
     formatted.Format = "D6";
     Check(formattedEditor.Text == "000009", "Changing the format did not update the editor.");
     formatted.Format = "00000";
@@ -110,7 +141,25 @@ internal static class SmokeChecks
     Check(Equals(converter.Convert([null!, null!], typeof(string), null!, french), string.Empty),
       "Null value did not display as an empty string.");
     var date = Find(model, "FormattedDate");
-    Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, date) && x.Text == "2024-01-02"),
+    var dateEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, date));
+    Check(dateEditor.Text == "2024-01-02", "Editable date format was not applied.");
+    dateEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(date.Value, new DateTime(2024, 1, 2)) && !Validation.GetHasError(dateEditor), "Unchanged date did not round-trip.");
+    Check(dateEditor.Focus(), "Date editor could not receive focus.");
+    dateEditor.Text = "2024-02-29";
+    Check(textBox.Focus(), "Could not leave the date editor.");
+    Check(Equals(date.Value, new DateTime(2024, 2, 29)), "Date edit was not committed on lost focus.");
+    dateEditor.Text = "2023-02-29";
+    dateEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(date.Value, new DateTime(2024, 2, 29)), "Invalid date changed the value.");
+    CheckVisualError(window, dateEditor);
+    dateEditor.Text = "2025-03-01";
+    dateEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(date.Value, new DateTime(2025, 3, 1)) && !Validation.GetHasError(dateEditor), "Correcting the date did not clear the error.");
+    date.Value = new DateTime(2026, 12, 31);
+    Check(dateEditor.Text == "2026-12-31", "Programmatic date update was not formatted.");
+    var readOnlyDate = Find(model, "ReadOnlyDate");
+    Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, readOnlyDate) && x.Text == "2024-01-02"),
       "Read-only date format was not applied.");
 
     var flag = Find(model, "IsEnabled");
@@ -120,12 +169,34 @@ internal static class SmokeChecks
     checkBox.GetBindingExpression(CheckBox.IsCheckedProperty)!.UpdateSource();
     Check(Equals(flag.Value, false), "Boolean edit was not committed.");
 
+    var rejectingFlag = new RejectingBooleanProperty();
+    model.Properties.Add(rejectingFlag);
+    window.UpdateLayout();
+    var rejectingCheckBox = Descendants<CheckBox>(grid).Single(x => ReferenceEquals(x.DataContext, rejectingFlag));
+    rejectingCheckBox.IsChecked = true;
+    CheckVisualError(window, rejectingCheckBox);
+    rejectingCheckBox.IsChecked = false;
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(rejectingCheckBox), "Boolean validation error did not clear.");
+    model.Properties.Remove(rejectingFlag);
+
     var enumProperty = Find(model, "DisplayMode");
     var combo = Descendants<ComboBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, enumProperty));
     Check(combo != null && combo.Items.Count == 3, "Enum options were not rendered.");
     combo!.SelectedItem = "Detailed";
     combo.GetBindingExpression(ComboBox.TextProperty)!.UpdateSource();
     Check(Equals(enumProperty.Value, "Detailed"), "Enum selection was not committed.");
+
+    var rejectingEnum = new RejectingEnumProperty();
+    model.Properties.Add(rejectingEnum);
+    window.UpdateLayout();
+    var rejectingCombo = Descendants<ComboBox>(grid).Single(x => ReferenceEquals(x.DataContext, rejectingEnum));
+    rejectingCombo.SelectedItem = "Rejected";
+    CheckVisualError(window, rejectingCombo);
+    rejectingCombo.SelectedItem = "Allowed";
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(rejectingCombo), "Enum validation error did not clear.");
+    model.Properties.Remove(rejectingEnum);
 
     CheckComposite(window, grid, Find(model, "Address"));
 
@@ -186,6 +257,13 @@ internal static class SmokeChecks
     var childNumber = Descendants<TextBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "HouseNumber")));
     CheckEditorWidth(rootNumber, childNumber, "Int32");
     Check(childNumber.Text == "0042", "Nested numeric format was not applied.");
+    childNumber.Text = "bad";
+    childNumber.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    CheckVisualError(window, childNumber);
+    childNumber.Text = "43";
+    childNumber.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(childNumber), "Nested validation error did not clear.");
     var rootEnum = Descendants<ComboBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "DisplayMode")));
     var childEnum = Descendants<ComboBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "AddressMode")));
     CheckEditorWidth(rootEnum, childEnum, "Enum");
@@ -241,6 +319,62 @@ internal static class SmokeChecks
 
   private static MultiBindingExpression? GetMultiBindingExpression(this DependencyObject target, DependencyProperty property) =>
     BindingOperations.GetMultiBindingExpression(target, property);
+
+  private static void CheckVisualError(Window window, Control editor)
+  {
+    window.UpdateLayout();
+    Check(Validation.GetHasError(editor), "Setter exception did not produce a validation error.");
+    var message = Validation.GetErrors(editor)[0].ErrorContent?.ToString();
+    Check(!string.IsNullOrWhiteSpace(message) && Equals(editor.ToolTip, message), "Validation tooltip is missing the error message.");
+    var layer = System.Windows.Documents.AdornerLayer.GetAdornerLayer(editor);
+    var adorners = layer?.GetAdorners(editor) ?? [];
+    Check(adorners.SelectMany(Descendants<TextBlock>).Any(x => x.Text == message && x.IsVisible),
+      "The validation message is not visually displayed.");
+  }
+
+  private sealed class RejectingBooleanProperty : IPropertyViewModel
+  {
+    public string Name => "RejectingBoolean";
+    public string DisplayName => Name;
+    public object Value
+    {
+      get => false;
+      set
+      {
+        if (value is true)
+          throw new InvalidOperationException("True is not allowed.");
+      }
+    }
+    public string? Format => null;
+    public bool Readonly => false;
+    public string TypeName => "Boolean";
+    public string[]? Enums => null;
+    public bool IsComposite => false;
+    public bool IsLoading => false;
+    public IPropertyViewModel[]? SubProperties => null;
+  }
+
+  private sealed class RejectingEnumProperty : IPropertyViewModel
+  {
+    public string Name => "RejectingEnum";
+    public string DisplayName => Name;
+    public object Value
+    {
+      get => "Allowed";
+      set
+      {
+        if (Equals(value, "Rejected"))
+          throw new InvalidOperationException("This option is not allowed.");
+      }
+    }
+    public string? Format => null;
+    public bool Readonly => false;
+    public string TypeName => "Enum";
+    public string[] Enums => ["Allowed", "Rejected"];
+    public bool IsComposite => false;
+    public bool IsLoading => false;
+    public IPropertyViewModel[]? SubProperties => null;
+  }
 
   private static void CheckEditorWidth(FrameworkElement root, FrameworkElement child, string type)
   {

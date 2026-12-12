@@ -14,3 +14,11 @@ D:\OneDrive\VS\Projects\MyLib\Qhta.TypeUtils\obj\Debug\net10.0\Qhta.TypeUtils.xm
 D:\OneDrive\VS\Projects\MyLib\Qhta.TypeUtils\obj\Debug\net10.0\Qhta.TypeUtils.pdb
 D:\OneDrive\VS\Projects\MyLib\Qhta.TypeUtils\obj\Debug\net10.0\ref\Qhta.TypeUtils.dll
 D:\OneDrive\VS\Projects\MyLib\Qhta.TypeUtils\obj\Debug\net10.0\Qhta.Typ.42BFB9EF.Up2Date
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TypeUtils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TypeUtils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TypeUtils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TypeUtils.xml
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TypeUtils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TypeUtils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TypeUtils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TypeUtils.xml

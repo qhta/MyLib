@@ -66,3 +66,13 @@ D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.Utils\obj\Debug\net10.0-windows\Qhta.WPF.
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.Utils\obj\Debug\net10.0-windows\ref\Qhta.WPF.Utils.dll
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.Utils\obj\Debug\net10.0-windows\Qhta.WPF.C0D3306D.Up2Date
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.Utils\obj\Debug\net10.0-windows\pl\Qhta.WPF.Utils.resources.cs
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.WPF.Utils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.WPF.Utils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.WPF.Utils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.WPF.Utils.xml
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\pl\Qhta.WPF.Utils.resources.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.Utils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.Utils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.Utils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.Utils.xml
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\pl\Qhta.WPF.Utils.resources.dll

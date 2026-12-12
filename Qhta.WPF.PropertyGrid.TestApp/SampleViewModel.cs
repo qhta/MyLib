@@ -73,7 +73,14 @@ public sealed class SampleProperty : IPropertyViewModel, INotifyPropertyChanged
       object? converted;
       try
       {
-        converted = value == null ? null : Convert.ChangeType(value, valueType, CultureInfo.CurrentCulture);
+        converted = value is string input && valueType == typeof(int) &&
+          Format is { Length: > 0 } numberFormat &&
+          (numberFormat[0] == 'X' || numberFormat[0] == 'x') &&
+          numberFormat.Skip(1).All(char.IsAsciiDigit)
+            ? int.Parse(input, NumberStyles.HexNumber, CultureInfo.CurrentCulture)
+            : value is string dateText && valueType == typeof(DateTime) && !string.IsNullOrEmpty(Format)
+              ? DateTime.ParseExact(dateText, Format, CultureInfo.CurrentCulture)
+              : value == null ? null : Convert.ChangeType(value, valueType, CultureInfo.CurrentCulture);
         if (TypeName == "Enum" && converted is string text && !Enums.Contains(text))
           throw new ArgumentException($"Choose one of: {string.Join(", ", Enums)}.");
       }
@@ -124,9 +131,10 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
     AddSample("DisplayMode", "Enum", "Normal", typeof(string), options: ["Normal", "Detailed", "Compact"]);
     AddSample("ReadOnlyText", "String", "Cannot be edited", typeof(string), readOnly: true);
     AddSample("ReadOnlyNumber", "Int32", 42, typeof(int), readOnly: true);
-    Properties.Add(new SampleProperty("FormattedNumber", "Int32", 42, typeof(int), WriteLog, format: "D4"));
-    Properties.Add(new SampleProperty("FormattedDate", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, readOnly: true, format: "yyyy-MM-dd"));
-    AddSample("UnsupportedTypeFallback", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime));
+    Properties.Add(new SampleProperty("FormattedNumber", "Int32", 42, typeof(int), WriteLog, format: "X4"));
+    Properties.Add(new SampleProperty("FormattedDate", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, format: "yyyy-MM-dd"));
+    Properties.Add(new SampleProperty("ReadOnlyDate", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, readOnly: true, format: "yyyy-MM-dd"));
+    AddSample("UnsupportedTypeFallback", "Guid", Guid.Empty, typeof(Guid));
     AddSample("EmptyTypeFallback", "", "No template name", typeof(string));
     Properties.Add(new SampleProperty("Address", "Address", "Address details", typeof(string), WriteLog,
       readOnly: true, subProperties:

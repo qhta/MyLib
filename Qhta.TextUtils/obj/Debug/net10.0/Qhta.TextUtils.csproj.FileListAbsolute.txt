@@ -13,3 +13,11 @@ D:\OneDrive\VS\Projects\MyLib\Qhta.TextUtils\obj\Debug\net10.0\Qhta.TextUtils.xm
 D:\OneDrive\VS\Projects\MyLib\Qhta.TextUtils\obj\Debug\net10.0\Qhta.TextUtils.pdb
 D:\OneDrive\VS\Projects\MyLib\Qhta.TextUtils\obj\Debug\net10.0\ref\Qhta.TextUtils.dll
 D:\OneDrive\VS\Projects\MyLib\Qhta.TextUtils\obj\Debug\net10.0\Qhta.Tex.9C0CDC1A.Up2Date
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TextUtils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TextUtils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TextUtils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\hex-smoke\Qhta.TextUtils.xml
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TextUtils.deps.json
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TextUtils.dll
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TextUtils.pdb
+C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.TextUtils.xml

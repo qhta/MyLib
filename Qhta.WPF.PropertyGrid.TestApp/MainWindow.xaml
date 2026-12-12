@@ -7,7 +7,7 @@
         <StackPanel DockPanel.Dock="Top">
             <TextBlock FontSize="20" FontWeight="Bold" Text="PropertyGrid test application" />
             <TextBlock Margin="0,5,0,10" TextWrapping="Wrap"
-                       Text="Edit values and leave the editor to commit. FormattedNumber and FormattedDate demonstrate .NET format specifiers. Use the triangles or left/right arrow keys to expand Address and Coordinates." />
+                       Text="Edit values and leave the editor to commit. FormattedNumber accepts hexadecimal input (X4); FormattedDate accepts dates in yyyy-MM-dd format. Try invalid text or an out-of-range value to see its error. Use the triangles or left/right arrow keys to expand Address and Coordinates." />
             <WrapPanel Margin="0,0,0,10">
                 <Button Content="Reset samples" Click="Reset_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Add row" Click="Add_Click" Margin="0,0,6,6" Padding="10,4" />
