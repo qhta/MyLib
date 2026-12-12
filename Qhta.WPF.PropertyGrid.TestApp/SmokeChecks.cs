@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -52,17 +54,17 @@ internal static class SmokeChecks
     var textBox = Descendants<TextBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, stringProperty));
     Check(textBox != null, "The string editor was not rendered.");
     textBox!.Text = "Changed through the editor";
-    textBox.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    textBox.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(stringProperty.Value, "Changed through the editor"), "String edit was not committed.");
 
     var intProperty = Find(model, "SignedInt32");
     var intEditor = Descendants<TextBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, intProperty));
     Check(intEditor != null, "The integer editor was not rendered.");
     intEditor!.Text = "321";
-    intEditor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    intEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(intProperty.Value, 321), "Integer edit was not converted and committed.");
     intEditor.Text = "not a number";
-    intEditor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    intEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(intProperty.Value, 321), "Invalid input changed the integer value.");
     Check(Validation.GetHasError(intEditor), "Invalid input did not produce a validation error.");
 
@@ -75,11 +77,41 @@ internal static class SmokeChecks
     {
       var property = Find(model, name);
       Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, property)
-          && x.GetBindingExpression(TextBlock.TextProperty)?.ParentBinding.Path.Path == "Value"
+          && x.GetMultiBindingExpression(TextBlock.TextProperty) != null
           && !string.IsNullOrEmpty(x.Text)), $"Read-only display was not rendered for {name}.");
       Check(!Descendants<TextBox>(grid).Any(x => ReferenceEquals(x.DataContext, property)),
           $"An editable text box was rendered for {name}.");
     }
+
+    var formatted = Find(model, "FormattedNumber");
+    Check(formatted.Format == "D4" && stringProperty.Format == null, "Format values are incorrect.");
+    var formattedEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, formatted));
+    Check(formattedEditor.Text == "0042", "Editable numeric format was not applied.");
+    formattedEditor.Text = "0017";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 17), "Formatted edit was not committed.");
+    formatted.Value = 9;
+    Check(formattedEditor.Text == "0009", "Updated numeric value was not formatted.");
+    formatted.Format = "D6";
+    Check(formattedEditor.Text == "000009", "Changing the format did not update the editor.");
+    formatted.Format = "00000";
+    Check(formattedEditor.Text == "00009", "Custom numeric format was not applied.");
+    formatted.Format = null;
+    Check(formattedEditor.Text == "9", "Null format did not restore default formatting.");
+    formattedEditor.Text = "invalid";
+    formattedEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(formatted.Value, 9) && Validation.GetHasError(formattedEditor), "Invalid formatted input was not rejected.");
+    var converter = new PropertyValueFormatConverter();
+    var french = CultureInfo.GetCultureInfo("fr-FR");
+    Check(Equals(converter.Convert([1234.5, "N2"], typeof(string), null!, french), 1234.5.ToString("N2", french)),
+      "Numeric format did not use the binding culture.");
+    Check(Equals(converter.Convert([42, null!], typeof(string), null!, french), 42.ToString(french)),
+      "Null format did not use default formatting.");
+    Check(Equals(converter.Convert([null!, null!], typeof(string), null!, french), string.Empty),
+      "Null value did not display as an empty string.");
+    var date = Find(model, "FormattedDate");
+    Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, date) && x.Text == "2024-01-02"),
+      "Read-only date format was not applied.");
 
     var flag = Find(model, "IsEnabled");
     var checkBox = Descendants<CheckBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, flag));
@@ -153,11 +185,12 @@ internal static class SmokeChecks
     var rootNumber = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "SignedInt32")));
     var childNumber = Descendants<TextBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "HouseNumber")));
     CheckEditorWidth(rootNumber, childNumber, "Int32");
+    Check(childNumber.Text == "0042", "Nested numeric format was not applied.");
     var rootEnum = Descendants<ComboBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "DisplayMode")));
     var childEnum = Descendants<ComboBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "AddressMode")));
     CheckEditorWidth(rootEnum, childEnum, "Enum");
     editor.Text = "Changed street";
-    editor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    editor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(street.Value, "Changed street"), "Child edit was not committed.");
     var country = address.SubProperties.Single(x => x.Name == "Country");
     Check(!Descendants<TextBox>(childGrid).Any(x => ReferenceEquals(x.DataContext, country)),
@@ -187,7 +220,7 @@ internal static class SmokeChecks
     CheckEditorWidth(rootString, editor, "Restored string");
     CheckEditorWidth(rootString, latitudeEditor, "Restored nested string");
     latitudeEditor.Text = "50.0";
-    latitudeEditor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    latitudeEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(latitude.Value, "50.0"), "Nested child edit was not committed.");
     SendKey(nestedToggle, Key.Left);
     window.UpdateLayout();
@@ -206,6 +239,9 @@ internal static class SmokeChecks
     window.UpdateLayout();
   }
 
+  private static MultiBindingExpression? GetMultiBindingExpression(this DependencyObject target, DependencyProperty property) =>
+    BindingOperations.GetMultiBindingExpression(target, property);
+
   private static void CheckEditorWidth(FrameworkElement root, FrameworkElement child, string type)
   {
     Check(Math.Abs(root.ActualWidth - child.ActualWidth) < 2,
@@ -219,10 +255,10 @@ internal static class SmokeChecks
     var editor = Descendants<TextBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, property));
     Check(editor != null, $"The {name} editor was not rendered.");
     editor!.Text = valid;
-    editor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    editor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(property.Value, expected), $"The {name} value was not committed.");
     editor.Text = overflow;
-    editor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    editor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(property.Value, expected) && Validation.GetHasError(editor),
         $"The {name} overflow was not rejected.");
   }

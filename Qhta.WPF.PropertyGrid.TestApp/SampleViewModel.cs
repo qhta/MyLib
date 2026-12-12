@@ -9,12 +9,13 @@ public sealed class SampleProperty : IPropertyViewModel, INotifyPropertyChanged
 {
   private object? value;
   private bool isLoading;
+  private string? format;
   private readonly Type valueType;
   private readonly Action<string> log;
 
   public SampleProperty(string name, string typeName, object? initialValue, Type valueType,
       Action<string> log, bool readOnly = false, string[]? options = null,
-      IPropertyViewModel[]? subProperties = null)
+      IPropertyViewModel[]? subProperties = null, string? format = null)
   {
     Name = name;
     DisplayName = name;
@@ -25,11 +26,24 @@ public sealed class SampleProperty : IPropertyViewModel, INotifyPropertyChanged
     Readonly = readOnly;
     Enums = options ?? Array.Empty<string>();
     SubProperties = subProperties;
+    Format = format;
   }
 
   public string Name { get; }
   public string DisplayName { get; }
   public string TypeName { get; }
+  public string? Format
+  {
+    get => format;
+    set
+    {
+      if (format != value)
+      {
+        format = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Format)));
+      }
+    }
+  }
   public bool Readonly { get; }
   public string[] Enums { get; }
   public bool IsComposite => SubProperties != null;
@@ -110,6 +124,8 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
     AddSample("DisplayMode", "Enum", "Normal", typeof(string), options: ["Normal", "Detailed", "Compact"]);
     AddSample("ReadOnlyText", "String", "Cannot be edited", typeof(string), readOnly: true);
     AddSample("ReadOnlyNumber", "Int32", 42, typeof(int), readOnly: true);
+    Properties.Add(new SampleProperty("FormattedNumber", "Int32", 42, typeof(int), WriteLog, format: "D4"));
+    Properties.Add(new SampleProperty("FormattedDate", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, readOnly: true, format: "yyyy-MM-dd"));
     AddSample("UnsupportedTypeFallback", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime));
     AddSample("EmptyTypeFallback", "", "No template name", typeof(string));
     Properties.Add(new SampleProperty("Address", "Address", "Address details", typeof(string), WriteLog,
@@ -117,7 +133,7 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
       [
         new SampleProperty("Street", "String", "42 Sample Road", typeof(string), WriteLog),
         new SampleProperty("City", "String", "Warsaw", typeof(string), WriteLog),
-        new SampleProperty("HouseNumber", "Int32", 42, typeof(int), WriteLog),
+        new SampleProperty("HouseNumber", "Int32", 42, typeof(int), WriteLog, format: "D4"),
         new SampleProperty("AddressMode", "Enum", "Normal", typeof(string), WriteLog, options: ["Normal", "Detailed", "Compact"]),
         new SampleProperty("Country", "String", "Poland", typeof(string), WriteLog, readOnly: true),
         new SampleProperty("Coordinates", "Coordinates", "Location", typeof(string), WriteLog,

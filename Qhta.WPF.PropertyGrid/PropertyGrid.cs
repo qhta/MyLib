@@ -153,7 +153,7 @@ namespace Qhta.WPF.PropertyGrid
       {
         var name = viewModel.DisplayName;
         if (DisplayNameConverter != null)
-          name = (string)DisplayNameConverter.Convert(name, typeof(string), null, CultureInfo.InvariantCulture);
+          name = (string?)DisplayNameConverter.Convert(name, typeof(string), null, CultureInfo.InvariantCulture);
         if (name != null)
         {
           var width = name.TextWidth() + 30 + depth * TreeIndent;
