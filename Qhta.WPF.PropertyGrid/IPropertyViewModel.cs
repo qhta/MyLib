@@ -22,6 +22,8 @@ namespace Qhta.WPF.PropertyGrid
 
     bool IsComposite { get; }
 
+    bool IsLoading { get; }
+
     IPropertyViewModel[]? SubProperties { get; }
   }
 }

@@ -8,6 +8,7 @@ namespace Qhta.WPF.PropertyGrid.TestApp;
 public sealed class SampleProperty : IPropertyViewModel, INotifyPropertyChanged
 {
   private object? value;
+  private bool isLoading;
   private readonly Type valueType;
   private readonly Action<string> log;
 
@@ -33,6 +34,19 @@ public sealed class SampleProperty : IPropertyViewModel, INotifyPropertyChanged
   public string[] Enums { get; }
   public bool IsComposite => SubProperties != null;
   public IPropertyViewModel[]? SubProperties { get; }
+
+  public bool IsLoading
+  {
+    get => isLoading;
+    set
+    {
+      if (isLoading != value)
+      {
+        isLoading = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
+      }
+    }
+  }
 
   public object Value
   {
@@ -98,6 +112,21 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
     AddSample("ReadOnlyNumber", "Int32", 42, typeof(int), readOnly: true);
     AddSample("UnsupportedTypeFallback", "DateTime", new DateTime(2024, 1, 2), typeof(DateTime));
     AddSample("EmptyTypeFallback", "", "No template name", typeof(string));
+    Properties.Add(new SampleProperty("Address", "Address", "Address details", typeof(string), WriteLog,
+      readOnly: true, subProperties:
+      [
+        new SampleProperty("Street", "String", "42 Sample Road", typeof(string), WriteLog),
+        new SampleProperty("City", "String", "Warsaw", typeof(string), WriteLog),
+        new SampleProperty("HouseNumber", "Int32", 42, typeof(int), WriteLog),
+        new SampleProperty("AddressMode", "Enum", "Normal", typeof(string), WriteLog, options: ["Normal", "Detailed", "Compact"]),
+        new SampleProperty("Country", "String", "Poland", typeof(string), WriteLog, readOnly: true),
+        new SampleProperty("Coordinates", "Coordinates", "Location", typeof(string), WriteLog,
+          readOnly: true, subProperties:
+          [
+            new SampleProperty("Latitude", "String", "52.2297", typeof(string), WriteLog),
+            new SampleProperty("Longitude", "String", "21.0122", typeof(string), WriteLog)
+          ])
+      ]));
     AddSample("VeryLongDisplayNameForMeasuringNameColumnWidth", "String", "Resize the window", typeof(string));
     Properties.IsLoading = false;
     OnPropertyChanged(nameof(LoadingStatus));

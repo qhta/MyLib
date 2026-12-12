@@ -23,7 +23,11 @@ namespace Qhta.WPF.PropertyGrid
         var propertyInfo = item as IPropertyViewModel;
         if (propertyInfo == null)
           return base.SelectTemplate(item, container);
-  
+
+        if (propertyInfo.IsComposite)
+          return (DataTemplate?)Host.TryFindResource("DataTemplate.Property.CompositeValueTemplate")
+            ?? base.SelectTemplate(item, container);
+
         DataTemplate? template = null;
         if (propertyInfo.Readonly)
           template = (DataTemplate)Host.TryFindResource("DataTemplate.Property.ReadonlyValueTemplate");

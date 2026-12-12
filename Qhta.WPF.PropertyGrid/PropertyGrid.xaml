@@ -4,6 +4,15 @@
                     xmlns:converters="clr-namespace:Qhta.WPF.Converters;assembly=Qhta.WPF.Converters"
                     >
 
+  <local:DetailsVisibilityConverter x:Key="PropertyGrid.DetailsVisibilityConverter" />
+
+  <DataTemplate x:Key="DataTemplate.Property.CompositeValueTemplate">
+    <TextBlock Text="{Binding Value, Mode=OneWay}" VerticalAlignment="Center" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="PropertyGrid.CompositeDetailsTemplate">
+    <local:PropertyGrid DataContext="{Binding SubProperties}" Margin="20,0,0,0" />
+  </DataTemplate>
 
   <DataTemplate x:Key="DataTemplate.Property.ReadonlyValueTemplate">
     <Border BorderBrush="Black" BorderThickness="0.5" SnapsToDevicePixels="True">
@@ -81,6 +90,56 @@
   
   <Style x:Key="PropertyGrid.NameCellStyle" TargetType="{x:Type DataGridCell}">
     <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridCell}">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <ToggleButton x:Name="Expander" Width="16" Height="16" HorizontalAlignment="Left"
+                            AutomationProperties.Name="{Binding DisplayName}"
+                            IsChecked="{Binding DetailsVisibility, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}, Mode=TwoWay, Converter={StaticResource PropertyGrid.DetailsVisibilityConverter}}">
+                <ToggleButton.Style>
+                  <Style TargetType="ToggleButton">
+                    <Setter Property="Visibility" Value="Hidden" />
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="ToolTip" Value="Expand or collapse" />
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                          <Border Background="{TemplateBinding Background}">
+                            <Path x:Name="Arrow" Data="M 0,0 L 5,4 L 0,8 Z" Fill="{TemplateBinding Foreground}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                          </Border>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                              <Setter TargetName="Arrow" Property="Data" Value="M 0,0 L 8,0 L 4,5 Z" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                              <Setter Property="Background" Value="LightGray" />
+                            </Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsComposite}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </ToggleButton.Style>
+              </ToggleButton>
+              <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
     <Style.Triggers>
       <Trigger Property="IsKeyboardFocusWithin" Value="True">
         <Setter Property="BorderBrush" Value="Transparent"/>
@@ -133,6 +192,8 @@
     <Setter Property="HorizontalGridLinesBrush" Value="Transparent"/>
     <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
     <Setter Property="SelectionMode" Value="Extended"/>
+    <Setter Property="RowDetailsVisibilityMode" Value="Collapsed"/>
+    <Setter Property="RowDetailsTemplate" Value="{StaticResource PropertyGrid.CompositeDetailsTemplate}"/>
     <Setter Property="ItemContainerStyle">
       <Setter.Value>
         <Style TargetType="{x:Type DataGridRow}">

@@ -1,5 +1,9 @@
 using System.Windows;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace Qhta.WPF.PropertyGrid.TestApp;
@@ -8,19 +12,21 @@ internal static class SmokeChecks
 {
   public static void Run(MainWindow window)
   {
-    var grid = (PropertyGrid)window.FindName("GridUnderTest");
+    var grid = (PropertyGrid?)window.FindName("GridUnderTest");
     var model = window.Model;
     window.UpdateLayout();
+    if (grid==null)
+      throw new InvalidOperationException("Grid was not found.");
     Check(grid.Items.Count == model.Properties.Count, "Grid did not display every sample.");
     Check(grid.Columns.Count == 2, "Grid must have name and value columns.");
     if (grid.NameColumn != null)
     { 
       Check(grid.NameColumn.ActualWidth > 0, "Name column was not sized.");
 
-      foreach (SampleProperty property in model.Properties)
+      foreach (var property in model.Properties)
       {
-        var suffix = property.Readonly || property.TypeName is "" or "DateTime"
-            ? "Readonly" : property.TypeName;
+        var suffix = property.IsComposite ? "Composite" :
+          property.Readonly || property.TypeName is "" or "DateTime" ? "Readonly" : property.TypeName;
         if (grid.TemplateSelector !=null)
         {
           var expected = grid.FindResource($"DataTemplate.Property.{suffix}ValueTemplate");
@@ -30,6 +36,19 @@ internal static class SmokeChecks
       }
     }
     var stringProperty = Find(model, "DisplayName");
+    IPropertyViewModel loadingProperty = stringProperty;
+    var loadingNotifications = 0;
+    stringProperty.PropertyChanged += (_, e) =>
+    {
+      if (e.PropertyName == nameof(IPropertyViewModel.IsLoading))
+        loadingNotifications++;
+    };
+    Check(!loadingProperty.IsLoading, "Property loading state should initially be false.");
+    stringProperty.IsLoading = true;
+    stringProperty.IsLoading = true;
+    Check(loadingProperty.IsLoading && loadingNotifications == 1, "Property loading state or notification is incorrect.");
+    stringProperty.IsLoading = false;
+    Check(!loadingProperty.IsLoading && loadingNotifications == 2, "Property loading state did not reset.");
     var textBox = Descendants<TextBox>(grid).FirstOrDefault(x => ReferenceEquals(x.DataContext, stringProperty));
     Check(textBox != null, "The string editor was not rendered.");
     textBox!.Text = "Changed through the editor";
@@ -76,6 +95,8 @@ internal static class SmokeChecks
     combo.GetBindingExpression(ComboBox.TextProperty)!.UpdateSource();
     Check(Equals(enumProperty.Value, "Detailed"), "Enum selection was not committed.");
 
+    CheckComposite(window, grid, Find(model, "Address"));
+
     model.ChangeValues();
     Check(Equals(flag.Value, true), "Programmatic Boolean update failed.");
     Check(textBox.Text == (string)stringProperty.Value, "Programmatic string update did not reach the editor.");
@@ -96,6 +117,101 @@ internal static class SmokeChecks
   private static SampleProperty Find(SampleViewModel model, string name) =>
       model.Properties.OfType<SampleProperty>().Single(x => x.Name == name);
 
+  private static void CheckComposite(MainWindow window, PropertyGrid grid, SampleProperty address)
+  {
+    var toggle = Descendants<ToggleButton>(grid).Single(x => ReferenceEquals(x.DataContext, address));
+    var row = (DataGridRow)grid.ItemContainerGenerator.ContainerFromItem(address);
+    var nameCell = Ancestor<DataGridCell>(toggle);
+    Check(nameCell?.Column == grid.NameColumn && toggle.IsVisible, "Triangle is not in the name column.");
+    var arrow = Descendants<System.Windows.Shapes.Path>(toggle).Single();
+    Check(arrow.Data.Bounds.Height > arrow.Data.Bounds.Width, "Collapsed arrow should point right.");
+    Check(row.DetailsVisibility != Visibility.Visible, "Composite started expanded.");
+    var toggleProvider = (IToggleProvider)new ToggleButtonAutomationPeer(toggle);
+    toggleProvider.Toggle();
+    window.UpdateLayout();
+    Check(row.DetailsVisibility == Visibility.Visible, "Composite did not expand.");
+    Check(arrow.Data.Bounds.Width > arrow.Data.Bounds.Height, "Expanded arrow should point down.");
+    var childGrid = Descendants<PropertyGrid>(row).Single();
+    Check(childGrid.Items.Count == address.SubProperties!.Length, "Composite children are missing.");
+    var street = address.SubProperties.Single(x => x.Name == "Street");
+    var streetRow = (DataGridRow)childGrid.ItemContainerGenerator.ContainerFromItem(street);
+    var streetName = Descendants<DataGridCell>(streetRow).Single(x => x.Column == childGrid.NameColumn);
+    var leafToggle = Descendants<ToggleButton>(streetName).Single();
+    Check(!leafToggle.IsVisible, "A leaf property displayed an expansion triangle.");
+    var rootX = nameCell!.TranslatePoint(new Point(0, 0), window).X;
+    var childX = streetName.TranslatePoint(new Point(0, 0), window).X;
+    Check(childX > rootX + 10, "Child name is not indented.");
+    var rootValue = Descendants<DataGridCell>(row).First(x => x.Column == grid.ValueColumn);
+    var childValue = Descendants<DataGridCell>(streetRow).Single(x => x.Column == childGrid.ValueColumn);
+    Check(Math.Abs(rootValue.TranslatePoint(new Point(0, 0), window).X - childValue.TranslatePoint(new Point(0, 0), window).X) < 2,
+      "Child value column is not aligned with the root value column.");
+    var editor = Descendants<TextBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, street));
+    var rootString = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "DisplayName")));
+    CheckEditorWidth(rootString, editor, "String");
+    var editorRight = editor.TranslatePoint(new Point(editor.ActualWidth, 0), childGrid).X;
+    Check(editorRight <= childGrid.ActualWidth + 2, $"Child editor is clipped: right {editorRight}, grid width {childGrid.ActualWidth}.");
+    var rootNumber = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "SignedInt32")));
+    var childNumber = Descendants<TextBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "HouseNumber")));
+    CheckEditorWidth(rootNumber, childNumber, "Int32");
+    var rootEnum = Descendants<ComboBox>(grid).Single(x => ReferenceEquals(x.DataContext, Find(window.Model, "DisplayMode")));
+    var childEnum = Descendants<ComboBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "AddressMode")));
+    CheckEditorWidth(rootEnum, childEnum, "Enum");
+    editor.Text = "Changed street";
+    editor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(street.Value, "Changed street"), "Child edit was not committed.");
+    var country = address.SubProperties.Single(x => x.Name == "Country");
+    Check(!Descendants<TextBox>(childGrid).Any(x => ReferenceEquals(x.DataContext, country)),
+      "Read-only child was editable.");
+
+    var coordinates = address.SubProperties.Single(x => x.Name == "Coordinates");
+    var nestedToggle = Descendants<ToggleButton>(childGrid).Single(x => ReferenceEquals(x.DataContext, coordinates));
+    SendKey(nestedToggle, Key.Right);
+    window.UpdateLayout();
+    var nestedRow = (DataGridRow)childGrid.ItemContainerGenerator.ContainerFromItem(coordinates);
+    Check(nestedRow.DetailsVisibility == Visibility.Visible, "Nested composite did not expand.");
+    var nestedGrid = Descendants<PropertyGrid>(nestedRow).Single();
+    Check(nestedGrid.Items.Count == 2, "Nested composite children are missing.");
+    var latitude = coordinates.SubProperties!.Single(x => x.Name == "Latitude");
+    var latitudeEditor = Descendants<TextBox>(nestedGrid).Single(x => ReferenceEquals(x.DataContext, latitude));
+    CheckEditorWidth(rootString, latitudeEditor, "Nested string");
+    var originalValueWidth = grid.ValueColumn!.Width;
+    grid.ValueColumn.Width = new DataGridLength(180);
+    window.UpdateLayout();
+    Check(Math.Abs(rootString.ActualWidth - 180) < 5, "Root editor did not follow its value column.");
+    CheckEditorWidth(rootString, editor, "Resized string");
+    CheckEditorWidth(rootString, latitudeEditor, "Resized nested string");
+    CheckEditorWidth(rootNumber, childNumber, "Resized Int32");
+    CheckEditorWidth(rootEnum, childEnum, "Resized enum");
+    grid.ValueColumn.Width = originalValueWidth;
+    window.UpdateLayout();
+    CheckEditorWidth(rootString, editor, "Restored string");
+    CheckEditorWidth(rootString, latitudeEditor, "Restored nested string");
+    latitudeEditor.Text = "50.0";
+    latitudeEditor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(latitude.Value, "50.0"), "Nested child edit was not committed.");
+    SendKey(nestedToggle, Key.Left);
+    window.UpdateLayout();
+    Check(nestedRow.DetailsVisibility != Visibility.Visible, "Left arrow did not collapse nested composite.");
+
+    toggleProvider.Toggle();
+    window.UpdateLayout();
+    Check(row.DetailsVisibility != Visibility.Visible, "Composite did not collapse.");
+    toggleProvider.Toggle();
+    window.UpdateLayout();
+    Check(row.DetailsVisibility == Visibility.Visible && Equals(street.Value, "Changed street"),
+      "Re-expanding lost the child value.");
+    var reopened = Descendants<TextBox>(row).Single(x => ReferenceEquals(x.DataContext, street));
+    Check(reopened.Text == "Changed street", "Re-expanded editor did not show the saved value.");
+    toggleProvider.Toggle();
+    window.UpdateLayout();
+  }
+
+  private static void CheckEditorWidth(FrameworkElement root, FrameworkElement child, string type)
+  {
+    Check(Math.Abs(root.ActualWidth - child.ActualWidth) < 2,
+      $"{type} editor widths differ: root {root.ActualWidth}, child {child.ActualWidth}.");
+  }
+
   private static void CheckNumberEditor(PropertyGrid grid, SampleViewModel model, string name,
       string valid, object expected, string overflow)
   {
@@ -109,6 +225,22 @@ internal static class SmokeChecks
     editor.GetBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(property.Value, expected) && Validation.GetHasError(editor),
         $"The {name} overflow was not rejected.");
+  }
+
+  private static void SendKey(UIElement element, Key key)
+  {
+    var source = PresentationSource.FromVisual(element) ?? throw new InvalidOperationException("Element is not displayed.");
+    var args = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+    element.RaiseEvent(args);
+    Check(args.Handled, $"{key} was not handled by the composite row.");
+  }
+
+  private static T? Ancestor<T>(DependencyObject element) where T : DependencyObject
+  {
+    for (var current = VisualTreeHelper.GetParent(element); current != null; current = VisualTreeHelper.GetParent(current))
+      if (current is T ancestor)
+        return ancestor;
+    return null;
   }
 
   private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
