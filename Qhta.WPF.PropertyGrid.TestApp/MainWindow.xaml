@@ -17,6 +17,14 @@
                 <Button Content="Toggle loading" Click="Loading_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Clear log" Click="ClearLog_Click" Margin="0,0,6,6" Padding="10,4" />
                 <TextBlock VerticalAlignment="Center" Margin="10,0" Text="{Binding LoadingStatus}" />
+                <TextBlock VerticalAlignment="Center" Margin="10,0,4,0" Text="Category:" />
+                <ComboBox x:Name="CategorySelector" Width="100" Margin="0,0,6,6"
+                          SelectedValuePath="Tag" SelectedValue="{Binding CategoryFilter, Mode=TwoWay, TargetNullValue=''}">
+                    <ComboBoxItem Content="All" Tag="" />
+                    <ComboBoxItem Content="Number" Tag="Number" />
+                    <ComboBoxItem Content="String" Tag="String" />
+                    <ComboBoxItem Content="Other" Tag="Other" />
+                </ComboBox>
             </WrapPanel>
         </StackPanel>
         <Grid>
@@ -42,6 +50,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
                             <DataGridTextColumn Header="Type" Binding="{Binding ValueType.Name}" Width="90" />
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="90" />
                             <DataGridTextColumn Header="Value" Binding="{Binding Value, TargetNullValue=(null)}" Width="*" />
                             <DataGridCheckBoxColumn Header="Read only" Binding="{Binding Readonly, Mode=OneWay}" />
                         </DataGrid.Columns>

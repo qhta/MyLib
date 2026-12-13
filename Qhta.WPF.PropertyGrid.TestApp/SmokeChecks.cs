@@ -8,6 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace Qhta.WPF.PropertyGrid.TestApp;
 
@@ -36,6 +37,7 @@ internal static class SmokeChecks
     window.UpdateLayout();
     Check(!model.IsSortable && !grid.IsSortable, "The sorting button did not disable sorting.");
     Check(grid.Items.Cast<IPropertyViewModel>().SequenceEqual(originalOrder), "Disabling sorting did not restore the original order.");
+    CheckCategoryFiltering(window, grid, model, originalOrder, sortingButton);
     if (grid.NameColumn != null)
     { 
       Check(grid.NameColumn.ActualWidth > 0, "Name column was not sized.");
@@ -233,6 +235,72 @@ internal static class SmokeChecks
     Check(!model.Properties.IsLoading, "Loading state did not turn off.");
     model.Reset();
     Check(model.Properties.Count == count && Equals(Find(model, "SignedInt32").Value, -123), "Reset failed.");
+  }
+
+  private static void CheckCategoryFiltering(MainWindow window, PropertyGrid grid, SampleViewModel model,
+      IPropertyViewModel[] originalOrder, Button sortingButton)
+  {
+    var selector = (ComboBox?)window.FindName("CategorySelector");
+    Check(selector != null, "The category selector was not found.");
+    var expected = new[]
+    {
+      new[] { "SignedInt32", "UnsignedInt32", "SignedInt16", "UnsignedInt16", "ByteValue", "ReadOnlyNumber", "FormattedNumber" },
+      new[] { "DisplayName", "EmptyString", "NullString", "DisplayMode", "ReadOnlyText", "VeryLongDisplayNameForMeasuringNameColumnWidth" },
+      new[] { "IsEnabled", "DisabledFlag", "DisplayMode", "FormattedDate", "ReadOnlyDate", "UnsupportedTypeFallback", "Address" }
+    };
+    for (var index = 1; index <= expected.Length; index++)
+    {
+      selector!.SelectedIndex = index;
+      window.UpdateLayout();
+      Check(grid.Items.Cast<IPropertyViewModel>().Select(property => property.Name).SequenceEqual(expected[index - 1]),
+        $"Unexpected properties for category {model.CategoryFilter}.");
+    }
+
+    selector!.SelectedIndex = 1;
+    sortingButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    var sorted = grid.Items.Cast<IPropertyViewModel>().Select(property => property.DisplayName).ToArray();
+    Check(sorted.SequenceEqual(sorted.OrderBy(name => name, StringComparer.CurrentCulture)),
+      "Sorting did not work with the category filter.");
+    sortingButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    Check(grid.Items.Cast<IPropertyViewModel>().Select(property => property.Name).SequenceEqual(expected[0]),
+      "Disabling sorting did not restore filtered original order.");
+
+    var added = new SampleProperty("AddedCategoryTest", "value", typeof(string), model.WriteLog)
+    {
+      Category = "String, Number"
+    };
+    var uncategorized = new SampleProperty("UncategorizedTest", "value", typeof(string), model.WriteLog)
+    {
+      Category = ""
+    };
+    model.Properties.Add(added);
+    model.Properties.Add(uncategorized);
+    Check(grid.Items.Contains(added) && !grid.Items.Contains(uncategorized),
+      "New properties were not filtered by their categories.");
+    model.Properties.Remove(added);
+    model.Properties.Remove(uncategorized);
+    Check(!grid.Items.Contains(added), "Removing a filtered property did not update the view.");
+
+    var changed = Find(model, "DisplayName");
+    changed.Category = " Other, NUMBER ";
+    var frame = new DispatcherFrame();
+    window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
+    Dispatcher.PushFrame(frame);
+    Check(grid.Items.Contains(changed), "Changing a category did not update the filtered view.");
+    changed.Category = "String";
+    frame = new DispatcherFrame();
+    window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
+    Dispatcher.PushFrame(frame);
+    Check(!grid.Items.Contains(changed), "Removing a matching category did not update the filtered view.");
+    model.CategoryFilter = " Num ";
+    Check(grid.Items.Count == 0, "A partial category name must not match.");
+    model.CategoryFilter = " number ";
+    Check(grid.Items.Cast<IPropertyViewModel>().Select(property => property.Name).SequenceEqual(expected[0]),
+      "Category matching must ignore case and surrounding whitespace.");
+    selector.SelectedIndex = 0;
+    window.UpdateLayout();
+    Check(model.CategoryFilter == null && grid.Items.Cast<IPropertyViewModel>().SequenceEqual(originalOrder),
+      "Clearing the category filter did not restore all properties in original order.");
   }
 
   private static SampleProperty Find(SampleViewModel model, string name) =>

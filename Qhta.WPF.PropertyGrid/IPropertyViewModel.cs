@@ -12,6 +12,9 @@ namespace Qhta.WPF.PropertyGrid
     string Name { get; }
     string DisplayName { get; }
 
+    /// <summary>Comma-separated category names; an empty string indicates no categories.</summary>
+    string Category { get; }
+
     object? Value { get; }
 
     /// <summary>A standard or custom .NET format specifier for displaying the value, or null for the default format.</summary>

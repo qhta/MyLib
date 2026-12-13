@@ -22,6 +22,10 @@ public sealed class SampleProperty : PropertyViewModel, INotifyPropertyChanged
     Enums = options ?? Array.Empty<string>();
     SubProperties = subProperties;
     Format = format;
+    Category = options is { Length: > 0 } ? "Other, String" :
+      valueType == typeof(string) && subProperties == null ? "String" :
+      valueType == typeof(int) || valueType == typeof(uint) || valueType == typeof(short) ||
+      valueType == typeof(ushort) || valueType == typeof(byte) ? "Number" : "Other";
   }
 }
 

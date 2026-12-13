@@ -27,6 +27,20 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private string? displayName;
 
+  public virtual string Category
+  {
+    get => category;
+    set
+    {
+      if (category != value)
+      {
+        category = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Category)));
+      }
+    }
+  }
+  private string category = string.Empty;
+
   public virtual string? Format
   {
     get => format;
