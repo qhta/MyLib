@@ -17,7 +17,7 @@ public sealed class SampleProperty : PropertyViewModel, INotifyPropertyChanged
     DisplayName = name;
     ValueType = valueType;
     Value = initialValue;
-    this.Log = log;
+    Log = log;
     Readonly = readOnly;
     Enums = options ?? Array.Empty<string>();
     SubProperties = subProperties;
@@ -25,18 +25,12 @@ public sealed class SampleProperty : PropertyViewModel, INotifyPropertyChanged
   }
 }
 
-public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyChanged
+public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyPropertyChanged
 {
   private int addedRows;
-
-  public PropertiesCollection Properties { get; } = new();
-  public ObservableCollection<string> Log { get; } = new();
-  public string LoadingStatus => Properties.IsLoading ? "Loading: on" : "Loading: off";
-  public event PropertyChangedEventHandler? PropertyChanged;
-
   public SampleViewModel() => Reset();
 
-  public void Reset()
+  public override void Reset()
   {
     Properties.Clear();
     addedRows = 0;
@@ -108,6 +102,8 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
     WriteLog("Programmatic update completed.");
   }
 
+  public string LoadingStatus => Properties.IsLoading ? "Loading: on" : "Loading: off";
+
   public void ToggleLoading()
   {
     Properties.IsLoading = !Properties.IsLoading;
@@ -119,13 +115,4 @@ public sealed class SampleViewModel : IPropertiesHostViewModel, INotifyPropertyC
       bool readOnly = false, string[]? options = null) =>
       Properties.Add(new SampleProperty(name, value, valueType, WriteLog, readOnly, options));
 
-  private void WriteLog(string message)
-  {
-    Log.Insert(0, $"{DateTime.Now:HH:mm:ss}  {message}");
-    if (Log.Count > 300)
-      Log.RemoveAt(Log.Count - 1);
-  }
-
-  private void OnPropertyChanged([CallerMemberName] string? name = null) =>
-      PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
