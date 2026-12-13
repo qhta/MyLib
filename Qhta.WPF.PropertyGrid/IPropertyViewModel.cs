@@ -17,6 +17,11 @@ namespace Qhta.WPF.PropertyGrid
 
     object? Value { get; }
 
+    /// <summary>Indicates whether a default is defined, including a null default.</summary>
+    bool HasDefaultValue { get; }
+
+    object? DefaultValue { get; }
+
     /// <summary>A standard or custom .NET format specifier for displaying the value, or null for the default format.</summary>
     /// <remarks>Text editors pass the entered text to the value setter; implementations must parse any formatted input they accept.
     /// Implementations should notify bindings when the format changes. Boolean and enum selection controls are not text-formatted.</remarks>

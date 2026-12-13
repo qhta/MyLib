@@ -22,7 +22,9 @@ internal static class SmokeChecks
     if (grid==null)
       throw new InvalidOperationException("Grid was not found.");
     Check(grid.Items.Count == model.Properties.Count, "Grid did not display every sample.");
-    Check(grid.Columns.Count == 2, "Grid must have name and value columns.");
+    Check(grid.Columns.Count == 3 && grid.DefaultValueColumn?.Visibility == Visibility.Collapsed,
+      "The default value column should initially be hidden.");
+    CheckDefaultValues(window, grid, model);
     var originalOrder = model.Properties.ToArray();
     var sortingButton = (Button?)window.FindName("ToggleSortableButton");
     Check(sortingButton != null, "The sorting toggle button was not found.");
@@ -237,6 +239,112 @@ internal static class SmokeChecks
     Check(model.Properties.Count == count && Equals(Find(model, "SignedInt32").Value, -123), "Reset failed.");
   }
 
+  private static void CheckDefaultValues(MainWindow window, PropertyGrid grid, SampleViewModel model)
+  {
+    var toggle = (Button?)window.FindName("ToggleDefaultsButton");
+    Check(toggle != null, "The default value toggle button was not found.");
+    toggle!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    window.UpdateLayout();
+    var layoutFrame = new DispatcherFrame();
+    window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => layoutFrame.Continue = false));
+    Dispatcher.PushFrame(layoutFrame);
+    window.UpdateLayout();
+    Check(grid.EnableDefaultValue && grid.DefaultValueColumn?.Visibility == Visibility.Visible,
+      "Enabling defaults did not show the reset column.");
+    Check(grid.DefaultValueColumn!.Width.UnitType == DataGridLengthUnitType.SizeToCells,
+      "The reset column should size to its cells.");
+
+    var number = Find(model, "SignedInt32");
+    var numberButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, number));
+    Check(numberButton.IsVisible && numberButton.IsEnabled, "The numeric reset button is missing.");
+    Check(Equals(numberButton.ToolTip, "Reset to default value"), "Enabled reset tooltip is incorrect.");
+    var resetCell = Ancestor<DataGridCell>(numberButton);
+    Check(resetCell != null && numberButton.TranslatePoint(new Point(0, 0), resetCell).X >= 0 &&
+      numberButton.TranslatePoint(new Point(numberButton.ActualWidth, 0), resetCell).X <= resetCell.ActualWidth &&
+      Math.Abs(numberButton.ActualWidth - numberButton.Width) < 0.01,
+      $"The reset button does not fit: column={grid.DefaultValueColumn.ActualWidth}, cell={resetCell?.ActualWidth}, button={numberButton.ActualWidth}, requested={numberButton.Width}, desired={resetCell?.DesiredSize.Width}.");
+    Check(Math.Abs(grid.DefaultValueColumn.ActualWidth - resetCell!.DesiredSize.Width) < 0.01,
+      "The reset column is wider than its cell requires.");
+    Check(numberButton.ActualWidth <= 16 && numberButton.ActualHeight <= 16, "The reset button is not a small rectangle.");
+    Check(Equals(numberButton.Background, Brushes.Black) &&
+      Equals(Descendants<Border>(numberButton).Single().Background, Brushes.Black),
+      "A non-default value must display a black reset button.");
+    number.Value = 7;
+    InvokeButton(numberButton);
+    Check(Equals(number.Value, 42) && Equals(numberButton.Background, Brushes.White) &&
+      Equals(Descendants<Border>(numberButton).Single().Background, Brushes.White),
+      "Reset did not set the numeric default and turn the button white.");
+    Check(Equals(numberButton.ToolTip, "It is default value"), "Reset did not update the default-value tooltip.");
+    var defaultNotifications = 0;
+    number.PropertyChanged += (_, e) =>
+    {
+      if (e.PropertyName == nameof(IPropertyViewModel.DefaultValue))
+        defaultNotifications++;
+    };
+    number.DefaultValue = 0;
+    Check(Equals(numberButton.Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
+      "Changing the default did not update the button indicator and tooltip.");
+    InvokeButton(numberButton);
+    Check(Equals(number.Value, 0) && defaultNotifications == 1 && Equals(numberButton.Background, Brushes.White),
+      "Changed default was not notified or applied.");
+    number.DefaultValue = 42;
+    number.Value = 42;
+    Check(Equals(numberButton.Background, Brushes.White) && Equals(numberButton.ToolTip, "It is default value"),
+      "A programmatic value change did not update the default indicator and tooltip.");
+    number.Value = -123;
+    Check(Equals(numberButton.Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
+      "A programmatic value change did not update the reset indicator and tooltip.");
+
+    var absent = Find(model, "NullString");
+    var absentButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, absent));
+    Check(!absent.HasDefaultValue && !absentButton.IsVisible, "A missing default displayed a reset button.");
+    var text = Find(model, "DisplayName");
+    var textButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, text));
+    Check(Equals(textButton.Background, Brushes.Black), "A non-null value must differ from a null default.");
+    InvokeButton(textButton);
+    Check(text.Value == null && Equals(textButton.Background, Brushes.White) && Equals(textButton.ToolTip, "It is default value"),
+      "Reset did not apply a null default or update the tooltip.");
+    text.Value = "Sample object";
+    Check(Equals(textButton.Background, Brushes.Black) && Equals(textButton.ToolTip, "Reset to default value"),
+      "Changing a null default value did not update the button.");
+    text.HasDefaultValue = false;
+    window.UpdateLayout();
+    Check(!textButton.IsVisible, "A property without a default displayed a reset button.");
+    text.HasDefaultValue = true;
+    window.UpdateLayout();
+    Check(textButton.IsVisible, "A newly available default did not show a reset button.");
+    var readOnly = Find(model, "ReadOnlyText");
+    var readOnlyButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, readOnly));
+    Check(readOnlyButton.IsVisible && !readOnlyButton.IsEnabled &&
+      Equals(Descendants<Border>(readOnlyButton).Single().Background, Brushes.Black),
+      "Read-only properties must show their value state without being resettable.");
+    Check(Equals(readOnlyButton.ToolTip, "Property is read-only") && ToolTipService.GetShowOnDisabled(readOnlyButton),
+      "Read-only reset tooltip is incorrect or unavailable.");
+    readOnly.DefaultValue = readOnly.Value;
+    Check(Equals(readOnlyButton.ToolTip, "It is default value"), "Read-only default tooltip is incorrect.");
+    readOnly.DefaultValue = "Default";
+
+    var rejecting = new RejectingBooleanProperty { HasDefaultValue = true, DefaultValue = true };
+    model.Properties.Add(rejecting);
+    window.UpdateLayout();
+    var rejectingButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, rejecting));
+    InvokeButton(rejectingButton);
+    CheckVisualError(window, rejectingButton);
+    Check(Equals(rejecting.Value, false) && Equals(rejectingButton.Background, Brushes.Black),
+      "A rejected default changed the value or its indicator.");
+    rejecting.DefaultValue = false;
+    InvokeButton(rejectingButton);
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(rejectingButton), "A successful reset did not clear the validation error.");
+    Check(Equals(rejectingButton.ToolTip, "It is default value"), "Default tooltip did not return after validation cleared.");
+    model.Properties.Remove(rejecting);
+
+    toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    window.UpdateLayout();
+    Check(!grid.EnableDefaultValue && grid.DefaultValueColumn?.Visibility == Visibility.Collapsed,
+      "Disabling defaults did not hide the reset column.");
+  }
+
   private static void CheckCategoryFiltering(MainWindow window, PropertyGrid grid, SampleViewModel model,
       IPropertyViewModel[] originalOrder, Button sortingButton)
   {
@@ -323,6 +431,23 @@ internal static class SmokeChecks
     var childGrid = Descendants<PropertyGrid>(row).Single();
     Check(childGrid.Items.Count == address.SubProperties!.Length, "Composite children are missing.");
     var street = address.SubProperties.Single(x => x.Name == "Street");
+    grid.EnableDefaultValue = true;
+    window.UpdateLayout();
+    Check(childGrid.EnableDefaultValue && childGrid.DefaultValueColumn?.Visibility == Visibility.Visible,
+      "Nested grids did not inherit the default column setting.");
+    var childReset = Descendants<Button>(childGrid).Single(button => ReferenceEquals(button.DataContext, street));
+    var rootReset = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, Find(window.Model, "DisplayName")));
+    Check(Math.Abs(rootReset.TranslatePoint(new Point(0, 0), window).X - childReset.TranslatePoint(new Point(0, 0), window).X) < 2,
+      "Nested reset column is not aligned with the root reset column.");
+    Check(Equals(childReset.Background, Brushes.Black), "Nested non-default value did not display black.");
+    InvokeButton(childReset);
+    Check(Equals(street.Value, "Default street") && Equals(childReset.Background, Brushes.White),
+      "Nested reset did not set the default and display white.");
+    ((SampleProperty)street).Value = "42 Sample Road";
+    grid.EnableDefaultValue = false;
+    window.UpdateLayout();
+    Check(!childGrid.EnableDefaultValue && childGrid.DefaultValueColumn?.Visibility == Visibility.Collapsed,
+      "Nested default columns did not hide.");
     var streetRow = (DataGridRow)childGrid.ItemContainerGenerator.ContainerFromItem(street);
     var streetName = Descendants<DataGridCell>(streetRow).Single(x => x.Column == childGrid.NameColumn);
     var leafToggle = Descendants<ToggleButton>(streetName).Single();
@@ -478,6 +603,14 @@ internal static class SmokeChecks
     editor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     Check(Equals(property.Value, expected) && Validation.GetHasError(editor),
         $"The {name} overflow was not rejected.");
+  }
+
+  private static void InvokeButton(Button button)
+  {
+    ((IInvokeProvider)new ButtonAutomationPeer(button)).Invoke();
+    var frame = new DispatcherFrame();
+    button.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
+    Dispatcher.PushFrame(frame);
   }
 
   private static void SendKey(UIElement element, Key key)

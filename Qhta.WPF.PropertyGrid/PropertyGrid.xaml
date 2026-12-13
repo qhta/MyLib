@@ -6,6 +6,7 @@
 
   <local:DetailsVisibilityConverter x:Key="PropertyGrid.DetailsVisibilityConverter" />
   <local:PropertyValueFormatConverter x:Key="PropertyGrid.PropertyValueFormatConverter" />
+  <local:DefaultValueEqualsConverter x:Key="PropertyGrid.DefaultValueEqualsConverter" />
 
   <ControlTemplate x:Key="PropertyGrid.ValidationErrorTemplate">
     <DockPanel LastChildFill="True">
@@ -56,6 +57,59 @@
 
   <DataTemplate x:Key="PropertyGrid.CompositeDetailsTemplate">
     <local:PropertyGrid DataContext="{Binding SubProperties}" Margin="20,0,0,0" />
+  </DataTemplate>
+
+  <DataTemplate x:Key="PropertyGrid.DefaultValueTemplate">
+    <Button Command="{x:Static local:PropertyGrid.ResetToDefaultValueCommand}"
+            AutomationProperties.Name="Reset to default value"
+            Tag="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=Explicit, ValidatesOnExceptions=True}">
+      <Button.Style>
+        <Style TargetType="Button" BasedOn="{StaticResource PropertyGrid.ValidationEditor}">
+          <Setter Property="Visibility" Value="Collapsed" />
+          <Setter Property="Width" Value="8" />
+          <Setter Property="Height" Value="8" />
+          <Setter Property="Margin" Value="2" />
+          <Setter Property="Background" Value="Black" />
+          <Setter Property="BorderBrush" Value="Black" />
+          <Setter Property="BorderThickness" Value="1" />
+          <Setter Property="ToolTip" Value="Reset to default value" />
+          <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding HasDefaultValue}" Value="True">
+              <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Readonly}" Value="True">
+              <Setter Property="IsEnabled" Value="False" />
+              <Setter Property="ToolTip" Value="Property is read-only" />
+            </DataTrigger>
+            <DataTrigger Value="True">
+              <DataTrigger.Binding>
+                <MultiBinding Converter="{StaticResource PropertyGrid.DefaultValueEqualsConverter}">
+                  <Binding Path="Value" />
+                  <Binding Path="DefaultValue" />
+                </MultiBinding>
+              </DataTrigger.Binding>
+              <Setter Property="Background" Value="White" />
+              <Setter Property="ToolTip" Value="It is default value" />
+            </DataTrigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter Property="BorderThickness" Value="2" />
+            </Trigger>
+            <Trigger Property="Validation.HasError" Value="True">
+              <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </Button.Style>
+    </Button>
   </DataTemplate>
 
   <DataTemplate x:Key="DataTemplate.Property.ReadonlyValueTemplate">

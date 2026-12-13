@@ -38,10 +38,10 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
   {
     Properties.Clear();
     addedRows = 0;
-    AddSample("DisplayName", "Sample object", typeof(string));
+    Properties.Add(new SampleProperty("DisplayName", "Sample object", typeof(string), WriteLog) { HasDefaultValue = true, DefaultValue = null });
     AddSample("EmptyString", "", typeof(string));
     AddSample("NullString", null, typeof(string));
-    AddSample("SignedInt32", -123, typeof(int));
+    Properties.Add(new SampleProperty("SignedInt32", -123, typeof(int), WriteLog) { HasDefaultValue = true, DefaultValue = 42 });
     AddSample("UnsignedInt32", uint.MaxValue, typeof(uint));
     AddSample("SignedInt16", short.MinValue, typeof(short));
     AddSample("UnsignedInt16", ushort.MaxValue, typeof(ushort));
@@ -49,7 +49,7 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
     AddSample("IsEnabled", true, typeof(bool));
     AddSample("DisabledFlag", false, typeof(bool));
     AddSample("DisplayMode", "Normal", typeof(string), options: ["Normal", "Detailed", "Compact"]);
-    AddSample("ReadOnlyText", "Cannot be edited", typeof(string), readOnly: true);
+    Properties.Add(new SampleProperty("ReadOnlyText", "Cannot be edited", typeof(string), WriteLog, readOnly: true) { HasDefaultValue = true, DefaultValue = "Default" });
     AddSample("ReadOnlyNumber", 42, typeof(int), readOnly: true);
     Properties.Add(new SampleProperty("FormattedNumber", 42, typeof(int), WriteLog, format: "X4"));
     Properties.Add(new SampleProperty("FormattedDate", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, format: "yyyy-MM-dd"));
@@ -58,7 +58,7 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
     Properties.Add(new SampleProperty("Address", "Address details", typeof(string), WriteLog,
       readOnly: true, subProperties:
       [
-        new SampleProperty("Street", "42 Sample Road", typeof(string), WriteLog),
+        new SampleProperty("Street", "42 Sample Road", typeof(string), WriteLog) { HasDefaultValue = true, DefaultValue = "Default street" },
         new SampleProperty("City", "Warsaw", typeof(string), WriteLog),
         new SampleProperty("HouseNumber", 42, typeof(int), WriteLog, format: "D4"),
         new SampleProperty("AddressMode", "Normal", typeof(string), WriteLog, options: ["Normal", "Detailed", "Compact"]),

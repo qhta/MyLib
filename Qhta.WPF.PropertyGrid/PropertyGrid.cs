@@ -1,4 +1,5 @@
 ﻿using Qhta.WPF.Converters;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -16,6 +17,26 @@ namespace Qhta.WPF.PropertyGrid
 {
   public class PropertyGrid : DataGrid
   {
+    public static readonly RoutedUICommand ResetToDefaultValueCommand = new RoutedUICommand(
+      "Reset to default value", nameof(ResetToDefaultValueCommand), typeof(PropertyGrid));
+
+    public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
+      nameof(EnableDefaultValue), typeof(bool), typeof(PropertyGrid),
+      new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits, OnEnableDefaultValueChanged));
+
+    public bool EnableDefaultValue
+    {
+      get => (bool)GetValue(EnableDefaultValueProperty);
+      set => SetValue(EnableDefaultValueProperty, value);
+    }
+
+    private static void OnEnableDefaultValueChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    {
+      var grid = (PropertyGrid)dependencyObject;
+      if (grid.DefaultValueColumn != null)
+        grid.DefaultValueColumn.Visibility = (bool)args.NewValue ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     public static readonly DependencyProperty IsSortableProperty = DependencyProperty.Register(
       nameof(IsSortable), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(false, OnIsSortableChanged));
 
@@ -34,6 +55,8 @@ namespace Qhta.WPF.PropertyGrid
     public DataGridTextColumn? NameColumn { get; private set; }
 
     public DataGridTemplateColumn? ValueColumn { get; private set; }
+
+    public DataGridTemplateColumn? DefaultValueColumn { get; private set; }
 
     public PropertyTemplateSelector? TemplateSelector
     {
@@ -55,6 +78,21 @@ namespace Qhta.WPF.PropertyGrid
     public PropertyGrid()
     {
       SetColumns();
+      CommandBindings.Add(new CommandBinding(ResetToDefaultValueCommand, ResetToDefaultValue));
+    }
+
+    private void ResetToDefaultValue(object sender, ExecutedRoutedEventArgs args)
+    {
+      if (args.OriginalSource is Button button && button.DataContext is IPropertyViewModel property &&
+          property.HasDefaultValue && !property.Readonly)
+      {
+        var binding = button.GetBindingExpression(TagProperty);
+        if (binding == null)
+          throw new InvalidOperationException("Reset button is missing its value binding.");
+        button.SetCurrentValue(TagProperty, property.DefaultValue);
+        binding.UpdateSource();
+        args.Handled = true;
+      }
     }
 
     private void SetColumns()
@@ -72,9 +110,18 @@ namespace Qhta.WPF.PropertyGrid
       ValueColumn.Header = "Value";
       ValueColumn.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
 
+      DefaultValueColumn = new DataGridTemplateColumn
+      {
+        Header = "Default",
+        Width = DataGridLength.SizeToCells,
+        MinWidth = 0,
+        IsReadOnly = true,
+        Visibility = EnableDefaultValue ? Visibility.Visible : Visibility.Collapsed
+      };
       TemplateSelector = new PropertyTemplateSelector(this);
       Columns.Add(NameColumn);
       Columns.Add(ValueColumn);
+      Columns.Add(DefaultValueColumn);
     }
     private IValueConverter? DisplayNameConverter;
 
@@ -86,6 +133,8 @@ namespace Qhta.WPF.PropertyGrid
         NameColumn.CellStyle = FindResource("PropertyGrid.NameCellStyle") as Style;
       if (ValueColumn != null)
         ValueColumn.CellStyle = FindResource("PropertyGrid.ValueCellStyle") as Style;
+      if (DefaultValueColumn != null)
+        DefaultValueColumn.CellTemplate = (DataTemplate)FindResource("PropertyGrid.DefaultValueTemplate");
     }
 
     protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)

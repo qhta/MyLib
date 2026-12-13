@@ -41,6 +41,34 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private string category = string.Empty;
 
+  public virtual bool HasDefaultValue
+  {
+    get => hasDefaultValue;
+    set
+    {
+      if (hasDefaultValue != value)
+      {
+        hasDefaultValue = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasDefaultValue)));
+      }
+    }
+  }
+  private bool hasDefaultValue;
+
+  public virtual object? DefaultValue
+  {
+    get => defaultValue;
+    set
+    {
+      if (!Equals(defaultValue, value))
+      {
+        defaultValue = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DefaultValue)));
+      }
+    }
+  }
+  private object? defaultValue;
+
   public virtual string? Format
   {
     get => format;
