@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private void Add_Click(object sender, RoutedEventArgs e) => Model.Add();
     private void Remove_Click(object sender, RoutedEventArgs e) => Model.Remove(GridUnderTest.SelectedItem as SampleProperty);
     private void Change_Click(object sender, RoutedEventArgs e) => Model.ChangeValues();
+    private void Sortable_Click(object sender, RoutedEventArgs e) => Model.IsSortable = !Model.IsSortable;
     private void Loading_Click(object sender, RoutedEventArgs e) => Model.ToggleLoading();
     private void ClearLog_Click(object sender, RoutedEventArgs e) => Model.Log.Clear();
 }

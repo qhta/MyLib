@@ -13,6 +13,7 @@
                 <Button Content="Add row" Click="Add_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Remove selected" Click="Remove_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Change values" Click="Change_Click" Margin="0,0,6,6" Padding="10,4" />
+                <Button x:Name="ToggleSortableButton" Content="Toggle sorting" Click="Sortable_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Toggle loading" Click="Loading_Click" Margin="0,0,6,6" Padding="10,4" />
                 <Button Content="Clear log" Click="ClearLog_Click" Margin="0,0,6,6" Padding="10,4" />
                 <TextBlock VerticalAlignment="Center" Margin="10,0" Text="{Binding LoadingStatus}" />
@@ -25,7 +26,8 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <GroupBox Header="PropertyGrid" Padding="8">
-                <pg:PropertyGrid x:Name="GridUnderTest" DataContext="{Binding Properties}" />
+                <pg:PropertyGrid x:Name="GridUnderTest" DataContext="{Binding Properties}"
+                                 IsSortable="{Binding DataContext.IsSortable, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
             </GroupBox>
             <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" />
             <Grid Grid.Column="2">

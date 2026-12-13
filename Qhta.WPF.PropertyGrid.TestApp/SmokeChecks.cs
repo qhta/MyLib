@@ -22,6 +22,20 @@ internal static class SmokeChecks
       throw new InvalidOperationException("Grid was not found.");
     Check(grid.Items.Count == model.Properties.Count, "Grid did not display every sample.");
     Check(grid.Columns.Count == 2, "Grid must have name and value columns.");
+    var originalOrder = model.Properties.ToArray();
+    var sortingButton = (Button?)window.FindName("ToggleSortableButton");
+    Check(sortingButton != null, "The sorting toggle button was not found.");
+    sortingButton!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    window.UpdateLayout();
+    Check(model.IsSortable && grid.IsSortable, "The sorting button did not enable sorting.");
+    var sortedNames = grid.Items.Cast<IPropertyViewModel>().Select(property => property.DisplayName).ToArray();
+    Check(sortedNames.SequenceEqual(sortedNames.OrderBy(name => name, StringComparer.CurrentCulture)),
+      "Properties were not sorted alphabetically by display name.");
+    Check(model.Properties.SequenceEqual(originalOrder), "Sorting changed the collection's original order.");
+    sortingButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    window.UpdateLayout();
+    Check(!model.IsSortable && !grid.IsSortable, "The sorting button did not disable sorting.");
+    Check(grid.Items.Cast<IPropertyViewModel>().SequenceEqual(originalOrder), "Disabling sorting did not restore the original order.");
     if (grid.NameColumn != null)
     { 
       Check(grid.NameColumn.ActualWidth > 0, "Name column was not sized.");

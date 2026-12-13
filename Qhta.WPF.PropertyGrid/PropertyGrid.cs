@@ -16,6 +16,21 @@ namespace Qhta.WPF.PropertyGrid
 {
   public class PropertyGrid : DataGrid
   {
+    public static readonly DependencyProperty IsSortableProperty = DependencyProperty.Register(
+      nameof(IsSortable), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(false, OnIsSortableChanged));
+
+    public bool IsSortable
+    {
+      get => (bool)GetValue(IsSortableProperty);
+      set => SetValue(IsSortableProperty, value);
+    }
+
+    private static void OnIsSortableChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    {
+      if (dependencyObject is PropertyGrid grid && grid.ItemsSource != null)
+        PropertiesCollectionViewModel.ApplySorting(grid.ItemsSource, (bool)args.NewValue);
+    }
+
     public DataGridTextColumn? NameColumn { get; private set; }
 
     public DataGridTemplateColumn? ValueColumn { get; private set; }
@@ -71,6 +86,13 @@ namespace Qhta.WPF.PropertyGrid
         NameColumn.CellStyle = FindResource("PropertyGrid.NameCellStyle") as Style;
       if (ValueColumn != null)
         ValueColumn.CellStyle = FindResource("PropertyGrid.ValueCellStyle") as Style;
+    }
+
+    protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)
+    {
+      base.OnItemsSourceChanged(oldValue, newValue);
+      if (newValue != null && IsSortable)
+        PropertiesCollectionViewModel.ApplySorting(newValue, true);
     }
 
     private const double TreeIndent = 20;
