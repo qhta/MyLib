@@ -114,7 +114,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
     set
     {
       if (Readonly)
-        throw new InvalidOperationException($"{Name} is read-only.");
+        throw new InvalidOperationException(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.ReadOnlyError, Name));
 
       object? converted;
       try
@@ -128,11 +128,11 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
               ? DateTime.ParseExact(dateText, Format, CultureInfo.CurrentCulture)
               : value == null ? null : Convert.ChangeType(value, ValueType, CultureInfo.CurrentCulture);
         if (IsEnum && converted is string text && !Enums?.Contains(text) == true)
-          throw new ArgumentException($"Choose one of: {string.Join(", ", Enums!)}.");
+          throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.EnumError, string.Join(", ", Enums!)));
       }
       catch (Exception ex) when (ex is FormatException or OverflowException or InvalidCastException or ArgumentException)
       {
-        Log($"Rejected {Name}: {ex.Message}");
+        Log(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.RejectedLog, Name, ex.Message));
         throw;
       }
 
@@ -141,7 +141,8 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
         var previous = this.value;
         this.value = converted;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Value)));
-        Log($"{Name}: {previous ?? "(null)"} -> {converted ?? "(null)"}");
+        Log(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.ChangedLog, Name,
+          previous ?? PropertyGridStrings.NullValue, converted ?? PropertyGridStrings.NullValue));
       }
     }
   }

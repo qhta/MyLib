@@ -31,3 +31,8 @@ C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\fil
 C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.PropertyGrid.deps.json
 C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.PropertyGrid.dll
 C:\Users\qhta1\AppData\Local\Microsoft\VisualStudio\CopilotCli\session-state\files\date-smoke\Qhta.WPF.PropertyGrid.pdb
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\bin\Debug\net10.0-windows\pl\Qhta.WPF.PropertyGrid.resources.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net10.0-windows\Qhta.WPF.PropertyGrid.PropertyGridStrings.resources
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net10.0-windows\Qhta.WPF.PropertyGrid.PropertyGridStrings.pl.resources
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net10.0-windows\Qhta.WPF.PropertyGrid.csproj.GenerateResource.cache
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net10.0-windows\pl\Qhta.WPF.PropertyGrid.resources.dll

@@ -1,10 +1,21 @@
-﻿using System.Windows;
+﻿using System.Globalization;
+using System.Windows;
 using System.Windows.Threading;
 
 namespace Qhta.WPF.PropertyGrid.TestApp;
 
 public partial class App : Application
 {
+    public App()
+    {
+        var args = Environment.GetCommandLineArgs();
+        var cultureArgument = args.FirstOrDefault(arg => arg.StartsWith("--localization-test=", StringComparison.Ordinal));
+        if (cultureArgument != null)
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(cultureArgument.Substring("--localization-test=".Length));
+        else if (args.Contains("--self-test"))
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -12,13 +23,17 @@ public partial class App : Application
         MainWindow = window;
         window.Show();
 
-        if (e.Args.Length == 1 && e.Args[0] == "--self-test")
+        var localizationTest = e.Args.Any(arg => arg.StartsWith("--localization-test=", StringComparison.Ordinal));
+        if (localizationTest || e.Args.Contains("--self-test"))
         {
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () =>
             {
                 try
                 {
-                    SmokeChecks.Run(window);
+                    if (localizationTest)
+                        SmokeChecks.CheckLocalization(window);
+                    else
+                        SmokeChecks.Run(window);
                     Console.WriteLine("PropertyGrid smoke checks passed.");
                     Shutdown(0);
                 }

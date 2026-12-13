@@ -18,7 +18,7 @@ namespace Qhta.WPF.PropertyGrid
   public class PropertyGrid : DataGrid
   {
     public static readonly RoutedUICommand ResetToDefaultValueCommand = new RoutedUICommand(
-      "Reset to default value", nameof(ResetToDefaultValueCommand), typeof(PropertyGrid));
+      PropertyGridStrings.ResetToDefault, nameof(ResetToDefaultValueCommand), typeof(PropertyGrid));
 
     public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
       nameof(EnableDefaultValue), typeof(bool), typeof(PropertyGrid),
@@ -88,7 +88,7 @@ namespace Qhta.WPF.PropertyGrid
       {
         var binding = button.GetBindingExpression(TagProperty);
         if (binding == null)
-          throw new InvalidOperationException("Reset button is missing its value binding.");
+          throw new InvalidOperationException(PropertyGridStrings.MissingResetBinding);
         button.SetCurrentValue(TagProperty, property.DefaultValue);
         binding.UpdateSource();
         args.Handled = true;
@@ -99,7 +99,7 @@ namespace Qhta.WPF.PropertyGrid
     {
       Columns.Clear();
       NameColumn = new DataGridTextColumn();
-      NameColumn.Header = "Name";
+      NameColumn.Header = PropertyGridStrings.NameHeader;
       var nameBinding = new Binding("DisplayName");
       nameBinding.Converter = DisplayNameConverter = new CamelStringConverter();
       NameColumn.Binding = nameBinding;
@@ -107,12 +107,12 @@ namespace Qhta.WPF.PropertyGrid
       NameColumn.Width = 0;
 
       ValueColumn = new DataGridTemplateColumn();
-      ValueColumn.Header = "Value";
+      ValueColumn.Header = PropertyGridStrings.ValueHeader;
       ValueColumn.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
 
       DefaultValueColumn = new DataGridTemplateColumn
       {
-        Header = "Default",
+        Header = PropertyGridStrings.DefaultHeader,
         Width = DataGridLength.SizeToCells,
         MinWidth = 0,
         IsReadOnly = true,

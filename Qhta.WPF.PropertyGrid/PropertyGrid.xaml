@@ -61,7 +61,7 @@
 
   <DataTemplate x:Key="PropertyGrid.DefaultValueTemplate">
     <Button Command="{x:Static local:PropertyGrid.ResetToDefaultValueCommand}"
-            AutomationProperties.Name="Reset to default value"
+            AutomationProperties.Name="{x:Static local:PropertyGridStrings.ResetToDefault}"
             Tag="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=Explicit, ValidatesOnExceptions=True}">
       <Button.Style>
         <Style TargetType="Button" BasedOn="{StaticResource PropertyGrid.ValidationEditor}">
@@ -72,7 +72,7 @@
           <Setter Property="Background" Value="Black" />
           <Setter Property="BorderBrush" Value="Black" />
           <Setter Property="BorderThickness" Value="1" />
-          <Setter Property="ToolTip" Value="Reset to default value" />
+          <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ResetToDefault}" />
           <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
           <Setter Property="Template">
             <Setter.Value>
@@ -88,7 +88,7 @@
             </DataTrigger>
             <DataTrigger Binding="{Binding Readonly}" Value="True">
               <Setter Property="IsEnabled" Value="False" />
-              <Setter Property="ToolTip" Value="Property is read-only" />
+              <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ReadOnlyTooltip}" />
             </DataTrigger>
             <DataTrigger Value="True">
               <DataTrigger.Binding>
@@ -98,7 +98,7 @@
                 </MultiBinding>
               </DataTrigger.Binding>
               <Setter Property="Background" Value="White" />
-              <Setter Property="ToolTip" Value="It is default value" />
+              <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.IsDefault}" />
             </DataTrigger>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter Property="BorderThickness" Value="2" />
@@ -213,7 +213,7 @@
                   <Style TargetType="ToggleButton">
                     <Setter Property="Visibility" Value="Hidden" />
                     <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="ToolTip" Value="Expand or collapse" />
+                    <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ExpandOrCollapse}" />
                     <Setter Property="Template">
                       <Setter.Value>
                         <ControlTemplate TargetType="ToggleButton">

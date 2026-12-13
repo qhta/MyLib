@@ -25,3 +25,8 @@ D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qht
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\refint\Qhta.WPF.PropertyGrid.dll
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.pdb
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\ref\Qhta.WPF.PropertyGrid.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\bin\Debug\net9.0-windows\pl\Qhta.WPF.PropertyGrid.resources.dll
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.PropertyGridStrings.resources
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.PropertyGridStrings.pl.resources
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.csproj.GenerateResource.cache
+D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\pl\Qhta.WPF.PropertyGrid.resources.dll

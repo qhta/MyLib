@@ -14,6 +14,58 @@ namespace Qhta.WPF.PropertyGrid.TestApp;
 
 internal static class SmokeChecks
 {
+  public static void CheckLocalization(MainWindow window)
+  {
+    var polish = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl";
+    var reset = polish ? "Przywróć wartość domyślną" : "Reset to default value";
+    var isDefault = polish ? "To jest wartość domyślna" : "It is default value";
+    var readOnly = polish ? "Właściwość tylko do odczytu" : "Property is read-only";
+    var expand = polish ? "Rozwiń lub zwiń" : "Expand or collapse";
+    var grid = (PropertyGrid)window.FindName("GridUnderTest");
+    window.UpdateLayout();
+    Check(Equals(grid.NameColumn!.Header, polish ? "Nazwa" : "Name") &&
+      Equals(grid.ValueColumn!.Header, polish ? "Wartość" : "Value") &&
+      Equals(grid.DefaultValueColumn!.Header, polish ? "Domyślna" : "Default"), "Column headers are not localized.");
+    Check(PropertyGrid.ResetToDefaultValueCommand.Text == reset, "Reset command text is not localized.");
+    grid.EnableDefaultValue = true;
+    window.UpdateLayout();
+    var number = Find(window.Model, "SignedInt32");
+    var button = Descendants<Button>(grid).Single(item => ReferenceEquals(item.DataContext, number));
+    Check(Equals(button.ToolTip, reset) && System.Windows.Automation.AutomationProperties.GetName(button) == reset,
+      "Reset tooltip or accessible name is not localized.");
+    number.Value = number.DefaultValue;
+    Check(Equals(button.ToolTip, isDefault), "Default tooltip is not localized.");
+    var readOnlyProperty = Find(window.Model, "ReadOnlyText");
+    var readOnlyButton = Descendants<Button>(grid).Single(item => ReferenceEquals(item.DataContext, readOnlyProperty));
+    Check(Equals(readOnlyButton.ToolTip, readOnly), "Read-only tooltip is not localized.");
+    var address = Find(window.Model, "Address");
+    var expander = Descendants<ToggleButton>(grid).Single(item => ReferenceEquals(item.DataContext, address));
+    Check(Equals(expander.ToolTip, expand), "Expand tooltip is not localized.");
+    try
+    {
+      readOnlyProperty.Value = "test";
+      throw new InvalidOperationException("Read-only assignment unexpectedly succeeded.");
+    }
+    catch (InvalidOperationException exception) when (exception.Message ==
+      (polish ? "ReadOnlyText jest tylko do odczytu." : "ReadOnlyText is read-only.")) { }
+    var enumProperty = Find(window.Model, "DisplayMode");
+    try
+    {
+      enumProperty.Value = "not allowed";
+      throw new InvalidOperationException("Invalid option unexpectedly succeeded.");
+    }
+    catch (ArgumentException exception)
+    {
+      var expected = polish ? "Wybierz jedną z wartości: Normal, Detailed, Compact." : "Choose one of: Normal, Detailed, Compact.";
+      Check(exception.Message == expected, "Enum validation error is not localized.");
+      Check(window.Model.Log[0].Contains(polish ? "Odrzucono DisplayMode:" : "Rejected DisplayMode:"),
+        "Rejected-value log message is not localized.");
+    }
+    if (polish)
+      Check(typeof(PropertyGrid).Assembly.GetSatelliteAssembly(CultureInfo.GetCultureInfo("pl")).GetName().CultureName == "pl",
+        "Polish satellite assembly was not loaded.");
+  }
+
   public static void Run(MainWindow window)
   {
     var grid = (PropertyGrid?)window.FindName("GridUnderTest");
