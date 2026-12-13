@@ -5,8 +5,11 @@ using System.Windows.Controls;
 namespace Qhta.WPF.PropertyGrid
 {
 
+  /// <summary>Selects a property value template from the host's resources.</summary>
+  /// <param name="host">The element used to look up templates.</param>
   public class PropertyTemplateSelector(FrameworkElement host): DataTemplateSelector
   {
+    /// <inheritdoc />
     public override DataTemplate? SelectTemplate(object? item, DependencyObject container)
     {
       if (item != null)

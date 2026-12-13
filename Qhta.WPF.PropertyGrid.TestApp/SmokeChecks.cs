@@ -318,14 +318,31 @@ internal static class SmokeChecks
     Check(Math.Abs(grid.DefaultValueColumn.ActualWidth - resetCell!.DesiredSize.Width) < 0.01,
       "The reset column is wider than its cell requires.");
     Check(numberButton.ActualWidth <= 16 && numberButton.ActualHeight <= 16, "The reset button is not a small rectangle.");
-    Check(Equals(numberButton.Background, Brushes.Black) &&
-      Equals(Descendants<Border>(numberButton).Single().Background, Brushes.Black),
-      "A non-default value must display a black reset button.");
+    Check(Equals(numberButton.Background, Brushes.Transparent) && Equals(ResetIndicator(numberButton).Background, Brushes.Black),
+      "A non-default value must display a black indicator on a transparent button.");
+    Check(numberButton.Focus(), "The reset button could not receive focus.");
+    grid.SelectedItem = number;
+    window.UpdateLayout();
+    Check(numberButton.IsKeyboardFocused && Equals(numberButton.Background, Brushes.Transparent) &&
+      Equals(ResetIndicator(numberButton).Background, Brushes.Black), "Focus changed the reset button background or indicator.");
+    Check(resetCell.IsSelected && Equals(resetCell.Background, Brushes.Transparent),
+      $"The selected reset cell background is not transparent: {resetCell.Background}.");
+    var cellBackground = (Border)resetCell.Template.FindName("CellBackground", resetCell);
+    Check(Equals(cellBackground.Background, Brushes.Transparent), "The selected reset cell's rendered background is not transparent.");
+    Check(toggle.Focus(), "Could not move focus away from the reset cell.");
+    window.UpdateLayout();
+    Check(resetCell.IsSelected && Equals(resetCell.Background, Brushes.Transparent) && Equals(cellBackground.Background, Brushes.Transparent),
+      "The inactive selected reset cell background is not transparent.");
+    grid.SelectedItem = null;
     number.Value = 7;
     InvokeButton(numberButton);
-    Check(Equals(number.Value, 42) && Equals(numberButton.Background, Brushes.White) &&
-      Equals(Descendants<Border>(numberButton).Single().Background, Brushes.White),
-      "Reset did not set the numeric default and turn the button white.");
+    Check(Equals(number.Value, 42) && Equals(numberButton.Background, Brushes.Transparent) &&
+      Equals(ResetIndicator(numberButton).Background, Brushes.White),
+      "Reset did not set the numeric default and turn the indicator white.");
+    Check(numberButton.Focus(), "The reset button could not receive focus after resetting.");
+    window.UpdateLayout();
+    Check(numberButton.IsKeyboardFocused && Equals(numberButton.Background, Brushes.Transparent) &&
+      Equals(ResetIndicator(numberButton).Background, Brushes.White), "Focus changed the default indicator or button background.");
     Check(Equals(numberButton.ToolTip, "It is default value"), "Reset did not update the default-value tooltip.");
     var defaultNotifications = 0;
     number.PropertyChanged += (_, e) =>
@@ -334,17 +351,17 @@ internal static class SmokeChecks
         defaultNotifications++;
     };
     number.DefaultValue = 0;
-    Check(Equals(numberButton.Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
+    Check(Equals(ResetIndicator(numberButton).Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
       "Changing the default did not update the button indicator and tooltip.");
     InvokeButton(numberButton);
-    Check(Equals(number.Value, 0) && defaultNotifications == 1 && Equals(numberButton.Background, Brushes.White),
+    Check(Equals(number.Value, 0) && defaultNotifications == 1 && Equals(ResetIndicator(numberButton).Background, Brushes.White),
       "Changed default was not notified or applied.");
     number.DefaultValue = 42;
     number.Value = 42;
-    Check(Equals(numberButton.Background, Brushes.White) && Equals(numberButton.ToolTip, "It is default value"),
+    Check(Equals(ResetIndicator(numberButton).Background, Brushes.White) && Equals(numberButton.ToolTip, "It is default value"),
       "A programmatic value change did not update the default indicator and tooltip.");
     number.Value = -123;
-    Check(Equals(numberButton.Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
+    Check(Equals(ResetIndicator(numberButton).Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
       "A programmatic value change did not update the reset indicator and tooltip.");
 
     var absent = Find(model, "NullString");
@@ -352,12 +369,12 @@ internal static class SmokeChecks
     Check(!absent.HasDefaultValue && !absentButton.IsVisible, "A missing default displayed a reset button.");
     var text = Find(model, "DisplayName");
     var textButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, text));
-    Check(Equals(textButton.Background, Brushes.Black), "A non-null value must differ from a null default.");
+    Check(Equals(ResetIndicator(textButton).Background, Brushes.Black), "A non-null value must differ from a null default.");
     InvokeButton(textButton);
-    Check(text.Value == null && Equals(textButton.Background, Brushes.White) && Equals(textButton.ToolTip, "It is default value"),
+    Check(text.Value == null && Equals(ResetIndicator(textButton).Background, Brushes.White) && Equals(textButton.ToolTip, "It is default value"),
       "Reset did not apply a null default or update the tooltip.");
     text.Value = "Sample object";
-    Check(Equals(textButton.Background, Brushes.Black) && Equals(textButton.ToolTip, "Reset to default value"),
+    Check(Equals(ResetIndicator(textButton).Background, Brushes.Black) && Equals(textButton.ToolTip, "Reset to default value"),
       "Changing a null default value did not update the button.");
     text.HasDefaultValue = false;
     window.UpdateLayout();
@@ -368,7 +385,7 @@ internal static class SmokeChecks
     var readOnly = Find(model, "ReadOnlyText");
     var readOnlyButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, readOnly));
     Check(readOnlyButton.IsVisible && !readOnlyButton.IsEnabled &&
-      Equals(Descendants<Border>(readOnlyButton).Single().Background, Brushes.Black),
+      Equals(readOnlyButton.Background, Brushes.Transparent) && Equals(ResetIndicator(readOnlyButton).Background, Brushes.Black),
       "Read-only properties must show their value state without being resettable.");
     Check(Equals(readOnlyButton.ToolTip, "Property is read-only") && ToolTipService.GetShowOnDisabled(readOnlyButton),
       "Read-only reset tooltip is incorrect or unavailable.");
@@ -382,7 +399,7 @@ internal static class SmokeChecks
     var rejectingButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, rejecting));
     InvokeButton(rejectingButton);
     CheckVisualError(window, rejectingButton);
-    Check(Equals(rejecting.Value, false) && Equals(rejectingButton.Background, Brushes.Black),
+    Check(Equals(rejecting.Value, false) && Equals(ResetIndicator(rejectingButton).Background, Brushes.Black),
       "A rejected default changed the value or its indicator.");
     rejecting.DefaultValue = false;
     InvokeButton(rejectingButton);
@@ -491,9 +508,9 @@ internal static class SmokeChecks
     var rootReset = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, Find(window.Model, "DisplayName")));
     Check(Math.Abs(rootReset.TranslatePoint(new Point(0, 0), window).X - childReset.TranslatePoint(new Point(0, 0), window).X) < 2,
       "Nested reset column is not aligned with the root reset column.");
-    Check(Equals(childReset.Background, Brushes.Black), "Nested non-default value did not display black.");
+    Check(Equals(ResetIndicator(childReset).Background, Brushes.Black), "Nested non-default value did not display black.");
     InvokeButton(childReset);
-    Check(Equals(street.Value, "Default street") && Equals(childReset.Background, Brushes.White),
+    Check(Equals(street.Value, "Default street") && Equals(ResetIndicator(childReset).Background, Brushes.White),
       "Nested reset did not set the default and display white.");
     ((SampleProperty)street).Value = "42 Sample Road";
     grid.EnableDefaultValue = false;
@@ -656,6 +673,9 @@ internal static class SmokeChecks
     Check(Equals(property.Value, expected) && Validation.GetHasError(editor),
         $"The {name} overflow was not rejected.");
   }
+
+  private static Border ResetIndicator(Button button) =>
+    (Border)button.Template.FindName("DefaultValueIndicator", button);
 
   private static void InvokeButton(Button button)
   {

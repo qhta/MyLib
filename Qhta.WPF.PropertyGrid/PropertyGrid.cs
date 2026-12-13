@@ -15,15 +15,20 @@ using Qhta.TextUtils;
 
 namespace Qhta.WPF.PropertyGrid
 {
+  /// <summary>A data grid for displaying and editing property view models, including nested properties.</summary>
   public class PropertyGrid : DataGrid
   {
+    /// <summary>Identifies the command used by a reset button to apply a property's default value.</summary>
     public static readonly RoutedUICommand ResetToDefaultValueCommand = new RoutedUICommand(
       PropertyGridStrings.ResetToDefault, nameof(ResetToDefaultValueCommand), typeof(PropertyGrid));
 
+    /// <summary>Identifies the <see cref="EnableDefaultValue"/> dependency property.</summary>
     public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
       nameof(EnableDefaultValue), typeof(bool), typeof(PropertyGrid),
       new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits, OnEnableDefaultValueChanged));
 
+    /// <summary>Gets or sets whether to show the reset-to-default column.</summary>
+    /// <remarks>The value is inherited by nested property grids.</remarks>
     public bool EnableDefaultValue
     {
       get => (bool)GetValue(EnableDefaultValueProperty);
@@ -37,9 +42,11 @@ namespace Qhta.WPF.PropertyGrid
         grid.DefaultValueColumn.Visibility = (bool)args.NewValue ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    /// <summary>Identifies the <see cref="IsSortable"/> dependency property.</summary>
     public static readonly DependencyProperty IsSortableProperty = DependencyProperty.Register(
       nameof(IsSortable), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(false, OnIsSortableChanged));
 
+    /// <summary>Gets or sets whether the items view is sorted by property display name.</summary>
     public bool IsSortable
     {
       get => (bool)GetValue(IsSortableProperty);
@@ -52,12 +59,16 @@ namespace Qhta.WPF.PropertyGrid
         PropertiesCollectionViewModel.ApplySorting(grid.ItemsSource, (bool)args.NewValue);
     }
 
+    /// <summary>Gets the column displaying property names.</summary>
     public DataGridTextColumn? NameColumn { get; private set; }
 
+    /// <summary>Gets the column displaying property values and editors.</summary>
     public DataGridTemplateColumn? ValueColumn { get; private set; }
 
+    /// <summary>Gets the optional reset-to-default column.</summary>
     public DataGridTemplateColumn? DefaultValueColumn { get; private set; }
 
+    /// <summary>Gets or sets the selector used to choose value templates.</summary>
     public PropertyTemplateSelector? TemplateSelector
     {
       get => _TemplateSelector;
@@ -73,8 +84,11 @@ namespace Qhta.WPF.PropertyGrid
         }
       }
     }
+    /// <summary>Stores the value of <see cref="TemplateSelector"/>.</summary>
+    /// <remarks>Set <see cref="TemplateSelector"/> rather than this field to update the value column.</remarks>
     public PropertyTemplateSelector? _TemplateSelector;
 
+    /// <summary>Initializes the grid columns and reset command binding.</summary>
     public PropertyGrid()
     {
       SetColumns();
@@ -125,6 +139,7 @@ namespace Qhta.WPF.PropertyGrid
     }
     private IValueConverter? DisplayNameConverter;
 
+    /// <summary>Applies the grid template, binds the items source, and assigns column styles and templates.</summary>
     public override void OnApplyTemplate()
     {
       base.OnApplyTemplate();
@@ -134,9 +149,15 @@ namespace Qhta.WPF.PropertyGrid
       if (ValueColumn != null)
         ValueColumn.CellStyle = FindResource("PropertyGrid.ValueCellStyle") as Style;
       if (DefaultValueColumn != null)
+      {
+        DefaultValueColumn.CellStyle = (Style)FindResource("PropertyGrid.DefaultValueCellStyle");
         DefaultValueColumn.CellTemplate = (DataTemplate)FindResource("PropertyGrid.DefaultValueTemplate");
+      }
     }
 
+    /// <summary>Applies the current sorting setting when the items source changes.</summary>
+    /// <param name="oldValue">The previous items source.</param>
+    /// <param name="newValue">The new items source.</param>
     protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)
     {
       base.OnItemsSourceChanged(oldValue, newValue);
@@ -147,6 +168,8 @@ namespace Qhta.WPF.PropertyGrid
     private const double TreeIndent = 20;
     private double nameColumnWidth = 0;
 
+    /// <summary>Handles left and right arrow keys for composite property rows.</summary>
+    /// <param name="e">The keyboard event data.</param>
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
       if ((e.Key == Key.Left || e.Key == Key.Right) &&
@@ -181,6 +204,8 @@ namespace Qhta.WPF.PropertyGrid
       base.OnPreviewKeyDown(e);
     }
 
+    /// <summary>Aligns nested columns and updates the root name-column width when a row loads.</summary>
+    /// <param name="args">The row-loading event data.</param>
     protected override void OnLoadingRow(DataGridRowEventArgs args)
     {
       base.OnLoadingRow(args);

@@ -8,14 +8,17 @@ using System.Windows.Data;
 
 namespace Qhta.WPF.PropertyGrid;
 
+/// <summary>Hosts a collection of property view models with filtering, sorting, and logging.</summary>
 public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPropertyChanged
 {
   private bool isSortable;
   private string? categoryFilter;
 
+  /// <inheritdoc />
   public virtual PropertiesCollection Properties { get; } = new();
 
   /// <summary>Filters by one category name; null or whitespace shows all properties.</summary>
+  /// <remarks>Category names are comma-separated, trimmed, and matched case-insensitively.</remarks>
   public virtual string? CategoryFilter
   {
     get => categoryFilter;
@@ -33,12 +36,14 @@ public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPro
         }
         categoryFilter = filter;
         view.Filter = filter == null ? null : item => item is IPropertyViewModel property &&
-          property.Category.Split(',').Any(category => string.Equals(category.Trim(), filter, StringComparison.OrdinalIgnoreCase));
+          property.Category?.Split(',').Any(category => string.Equals(category.Trim(), filter, StringComparison.OrdinalIgnoreCase)) == true;
         OnPropertyChanged();
       }
     }
   }
 
+  /// <summary>Gets or sets whether the default collection view sorts by display name.</summary>
+  /// <remarks>Disabling sorting restores the underlying collection order.</remarks>
   public virtual bool IsSortable
   {
     get => isSortable;
@@ -53,11 +58,14 @@ public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPro
     }
   }
 
+  /// <summary>Gets the newest-first log of messages.</summary>
   public ObservableCollection<string> Log { get; } = new();
 
 
+  /// <inheritdoc />
   public event PropertyChangedEventHandler? PropertyChanged;
 
+  /// <summary>Clears the hosted property collection.</summary>
   public virtual void Reset()
   {
     Properties.Clear();
@@ -65,6 +73,8 @@ public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPro
 
 
 
+  /// <summary>Adds a timestamped message to the log, retaining at most 300 entries.</summary>
+  /// <param name="message">The message to add.</param>
   public virtual void WriteLog(string message)
   {
     Log.Insert(0, $"{DateTime.Now:HH:mm:ss}  {message}");
@@ -72,6 +82,8 @@ public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPro
       Log.RemoveAt(Log.Count - 1);
   }
 
+  /// <summary>Raises the property-changed event.</summary>
+  /// <param name="name">The property name; defaults to the calling member name.</param>
   public virtual void OnPropertyChanged([CallerMemberName] string? name = null) =>
       PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 

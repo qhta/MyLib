@@ -69,7 +69,8 @@
           <Setter Property="Width" Value="8" />
           <Setter Property="Height" Value="8" />
           <Setter Property="Margin" Value="2" />
-          <Setter Property="Background" Value="Black" />
+          <Setter Property="Background" Value="Transparent" />
+          <Setter Property="Foreground" Value="Black" />
           <Setter Property="BorderBrush" Value="Black" />
           <Setter Property="BorderThickness" Value="1" />
           <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ResetToDefault}" />
@@ -78,7 +79,9 @@
             <Setter.Value>
               <ControlTemplate TargetType="Button">
                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}" />
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                  <Border x:Name="DefaultValueIndicator" Background="{TemplateBinding Foreground}" />
+                </Border>
               </ControlTemplate>
             </Setter.Value>
           </Setter>
@@ -97,7 +100,7 @@
                   <Binding Path="DefaultValue" />
                 </MultiBinding>
               </DataTrigger.Binding>
-              <Setter Property="Background" Value="White" />
+              <Setter Property="Foreground" Value="White" />
               <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.IsDefault}" />
             </DataTrigger>
             <Trigger Property="IsKeyboardFocused" Value="True">
@@ -260,6 +263,20 @@
         <Setter Property="Foreground" Value="Black"/>
       </Trigger>
     </Style.Triggers>
+  </Style>
+
+  <Style x:Key="PropertyGrid.DefaultValueCellStyle" TargetType="{x:Type DataGridCell}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridCell}">
+          <Border x:Name="CellBackground" Background="Transparent">
+            <ContentPresenter VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
 
   <Style x:Key="PropertyGrid.ValueCellStyle" TargetType="{x:Type DataGridCell}">

@@ -7,19 +7,26 @@ using System.Threading.Tasks;
 
 namespace Qhta.WPF.PropertyGrid
 {
+  /// <summary>Describes a property displayed and edited by a property grid.</summary>
   public interface IPropertyViewModel
   {
+    /// <summary>Gets the property's identifying name.</summary>
     string Name { get; }
+
+    /// <summary>Gets the name displayed in the grid.</summary>
     string DisplayName { get; }
 
     /// <summary>Comma-separated category names; an empty string indicates no categories.</summary>
-    string Category { get; }
+    string? Category { get; }
 
+    /// <summary>Gets the current property value.</summary>
+    /// <remarks>Editable implementations expose a public setter for WPF two-way bindings.</remarks>
     object? Value { get; }
 
     /// <summary>Indicates whether a default is defined, including a null default.</summary>
     bool HasDefaultValue { get; }
 
+    /// <summary>Gets the value used to reset the property when a default is defined.</summary>
     object? DefaultValue { get; }
 
     /// <summary>A standard or custom .NET format specifier for displaying the value, or null for the default format.</summary>
@@ -27,18 +34,25 @@ namespace Qhta.WPF.PropertyGrid
     /// Implementations should notify bindings when the format changes. Boolean and enum selection controls are not text-formatted.</remarks>
     string? Format { get; }
 
+    /// <summary>Gets whether the value is read-only.</summary>
     bool Readonly { get; }
 
+    /// <summary>Gets the type used to select an editor and convert the value.</summary>
     Type ValueType { get; }
 
+    /// <summary>Gets whether the property uses a list of selectable options.</summary>
     bool IsEnum { get; }
 
+    /// <summary>Gets the selectable option strings, or null when none are supplied.</summary>
     string[]? Enums { get; }
 
+    /// <summary>Gets whether the property contains subproperties.</summary>
     bool IsComposite { get; }
 
+    /// <summary>Gets whether this property is loading.</summary>
     bool IsLoading { get; }
 
+    /// <summary>Gets the nested properties, or null when the property has no subproperties.</summary>
     IPropertyViewModel[]? SubProperties { get; }
   }
 }

@@ -8,16 +8,23 @@ using System.Windows.Controls;
 
 namespace Qhta.WPF.PropertyGrid
 {
-  // Behavior usage: <DataGrid DataGridExtensions.LastColumnFill="True"/>
+  /// <summary>Provides an attached behavior for sizing a data grid's columns when it loads.</summary>
   public class DataGridExtensions
   {
+    /// <summary>Identifies the LastColumnFill attached dependency property.</summary>
     public static readonly DependencyProperty LastColumnFillProperty = DependencyProperty.RegisterAttached("LastColumnFill", typeof(bool), typeof(DataGridExtensions), new PropertyMetadata(default(bool), OnLastColumnFillChanged));
 
+    /// <summary>Sets the LastColumnFill attached property for a data grid.</summary>
+    /// <param name="element">The data grid.</param>
+    /// <param name="value">The attached property value.</param>
     public static void SetLastColumnFill(DataGrid element, bool value)
     {
       element.SetValue(LastColumnFillProperty, value);
     }
 
+    /// <summary>Gets the LastColumnFill attached property for a data grid.</summary>
+    /// <param name="element">The data grid.</param>
+    /// <returns>The attached property value.</returns>
     public static bool GetLastColumnFill(DataGrid element)
     {
       return (bool)element.GetValue(LastColumnFillProperty);

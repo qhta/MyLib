@@ -7,12 +7,16 @@ using System.Runtime.CompilerServices;
 
 namespace Qhta.WPF.PropertyGrid;
 
+/// <summary>Provides an observable, editable implementation of a property view model.</summary>
 public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
 {
+  /// <inheritdoc />
   public virtual required Type ValueType { get; set; }
 
+  /// <inheritdoc />
   public virtual required string Name { get; set; }
 
+  /// <summary>Gets or sets the displayed name; defaults to <see cref="Name"/> until set.</summary>
   public virtual string DisplayName
   {
     get => displayName ?? Name;
@@ -27,6 +31,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private string? displayName;
 
+  /// <inheritdoc />
   public virtual string Category
   {
     get => category;
@@ -41,6 +46,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private string category = string.Empty;
 
+  /// <inheritdoc />
   public virtual bool HasDefaultValue
   {
     get => hasDefaultValue;
@@ -55,6 +61,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private bool hasDefaultValue;
 
+  /// <inheritdoc />
   public virtual object? DefaultValue
   {
     get => defaultValue;
@@ -69,6 +76,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private object? defaultValue;
 
+  /// <inheritdoc />
   public virtual string? Format
   {
     get => format;
@@ -83,16 +91,22 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   }
   private string? format;
 
+  /// <inheritdoc />
   public virtual bool Readonly { get; protected set; }
 
+  /// <summary>Gets whether <see cref="Enums"/> contains any options.</summary>
   public virtual bool IsEnum => Enums != null && Enums.Length > 0;
 
+  /// <inheritdoc />
   public virtual string[]? Enums { get; protected set; }
 
+  /// <summary>Gets whether <see cref="SubProperties"/> is non-null.</summary>
   public virtual bool IsComposite => SubProperties != null;
-  
+
+  /// <inheritdoc />
   public virtual IPropertyViewModel[]? SubProperties { get; protected set; }
 
+  /// <inheritdoc />
   public virtual bool IsLoading
   {
     get => isLoading;
@@ -108,6 +122,9 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private bool isLoading;
 
 
+  /// <summary>Gets or sets the current value, converting input to <see cref="ValueType"/>.</summary>
+  /// <remarks>Formatted hexadecimal integers and exact dates are parsed using <see cref="Format"/>. Invalid input is logged and rethrown.</remarks>
+  /// <exception cref="InvalidOperationException">The property is read-only.</exception>
   public virtual object? Value
   {
     get => value;
@@ -146,10 +163,13 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
       }
     }
   }
+  /// <summary>Stores the current value for derived view models.</summary>
   protected object? value;
 
+  /// <summary>Gets or sets the callback for value changes and rejected input.</summary>
   public virtual Action<string> Log { get; set; } = _ => { };
 
+  /// <inheritdoc />
   public event PropertyChangedEventHandler? PropertyChanged;
 }
 
