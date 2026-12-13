@@ -143,7 +143,11 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
             ? int.Parse(input, NumberStyles.HexNumber, CultureInfo.CurrentCulture)
             : value is string dateText && ValueType == typeof(DateTime) && !string.IsNullOrEmpty(Format)
               ? DateTime.ParseExact(dateText, Format, CultureInfo.CurrentCulture)
-              : value == null ? null : Convert.ChangeType(value, ValueType, CultureInfo.CurrentCulture);
+              : ValueType == typeof(Guid) && value is string guidText
+                ? Guid.Parse(guidText)
+                : ValueType == typeof(Guid) && value is Guid guid
+                  ? guid
+                  : value == null ? null : Convert.ChangeType(value, ValueType, CultureInfo.CurrentCulture);
         if (IsEnum && converted is string text && !Enums?.Contains(text) == true)
           throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.EnumError, string.Join(", ", Enums!)));
       }

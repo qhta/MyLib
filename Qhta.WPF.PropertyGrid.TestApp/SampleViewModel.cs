@@ -54,7 +54,9 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
     Properties.Add(new SampleProperty("FormattedNumber", 42, typeof(int), WriteLog, format: "X4"));
     Properties.Add(new SampleProperty("FormattedDate", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, format: "yyyy-MM-dd"));
     Properties.Add(new SampleProperty("ReadOnlyDate", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, readOnly: true, format: "yyyy-MM-dd"));
-    AddSample("UnsupportedTypeFallback", Guid.Empty, typeof(Guid));
+    Properties.Add(new SampleProperty("GuidValue", Guid.Empty, typeof(Guid), WriteLog, format: "B") { HasDefaultValue = true, DefaultValue = Guid.Empty });
+    AddSample("ReadOnlyGuid", Guid.Empty, typeof(Guid), readOnly: true);
+    AddSample("UnsupportedTypeFallback", 1.5, typeof(double));
     Properties.Add(new SampleProperty("Address", "Address details", typeof(string), WriteLog,
       readOnly: true, subProperties:
       [

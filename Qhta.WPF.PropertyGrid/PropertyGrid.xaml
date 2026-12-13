@@ -137,6 +137,12 @@
       VerticalAlignment="Center"/>
   </DataTemplate>
 
+  <DataTemplate x:Key="DataTemplate.Property.GuidValueTemplate">
+    <TextBox
+      Style="{StaticResource PropertyGrid.FormattedTextEditor}"
+      VerticalAlignment="Center"/>
+  </DataTemplate>
+
   <converters:StringsWidthConverter x:Key="StringsWidthConverter"/>
 
   <DataTemplate x:Key="DataTemplate.Property.EnumValueTemplate">

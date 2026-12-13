@@ -10,7 +10,7 @@ With the .NET 10 SDK and Windows Desktop runtime installed, run from the reposit
 dotnet run --project .\Qhta.WPF.PropertyGrid.TestApp\Qhta.WPF.PropertyGrid.TestApp.csproj
 ```
 
-The window contains the property grid, an underlying-values table, and a change log. Text edits commit when the editor loses focus. Try invalid text or out-of-range numbers to see validation errors; `FormattedNumber` accepts hexadecimal input and `FormattedDate` uses `yyyy-MM-dd`. Expand `Address` and `Coordinates` using their triangles or the left/right arrow keys on their name cells. The sample also includes read-only values, string choices, an unsupported type and null values.
+The window contains the property grid, an underlying-values table, and a change log. Text edits commit when the editor loses focus. Try invalid text or out-of-range numbers to see validation errors; `FormattedNumber` accepts hexadecimal input and `FormattedDate` uses `yyyy-MM-dd`, and `GuidValue` demonstrates a formatted GUID editor. Expand `Address` and `Coordinates` using their triangles or the left/right arrow keys on their name cells. The sample also includes read-only values, string choices, an unsupported type and null values.
 
 The toolbar provides:
 

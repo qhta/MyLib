@@ -102,7 +102,7 @@ internal static class SmokeChecks
           property.ValueType == typeof(uint) ? "Uint32" : property.ValueType == typeof(ushort) ? "Uint16" :
           property.ValueType.Name;
         var hasTemplate = typeName is "String" or "Datetime" or "Enum" or "Int32" or "Uint32" or
-          "Int16" or "Uint16" or "Byte" or "Boolean";
+          "Int16" or "Uint16" or "Byte" or "Boolean" or "Guid";
         var suffix = property.IsComposite ? "Composite" : property.Readonly || !hasTemplate ? "Readonly" : typeName;
         if (grid.TemplateSelector !=null)
         {
@@ -161,7 +161,26 @@ internal static class SmokeChecks
     CheckNumberEditor(grid, model, "UnsignedInt16", "123", (ushort)123, "65536");
     CheckNumberEditor(grid, model, "ByteValue", "123", (byte)123, "256");
 
-    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "ReadOnlyDate", "UnsupportedTypeFallback" })
+    var guidProperty = Find(model, "GuidValue");
+    var guidEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, guidProperty));
+    Check(guidEditor.Text == Guid.Empty.ToString("B"), "GUID format was not applied.");
+    guidEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(guidProperty.Value, Guid.Empty) && !Validation.GetHasError(guidEditor), "Unchanged GUID did not round-trip.");
+    var guidValue = Guid.Parse("12345678-1234-5678-90ab-1234567890ab");
+    guidEditor.Text = guidValue.ToString("D");
+    guidEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(guidProperty.Value, guidValue), "GUID edit was not committed.");
+    guidEditor.Text = "invalid GUID";
+    guidEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(Equals(guidProperty.Value, guidValue), "Invalid GUID changed the value.");
+    CheckVisualError(window, guidEditor);
+    guidEditor.Text = guidValue.ToString("B");
+    guidEditor.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
+    Check(!Validation.GetHasError(guidEditor), "Correcting the GUID did not clear the validation error.");
+    guidProperty.Value = Guid.Empty;
+    Check(guidEditor.Text == Guid.Empty.ToString("B"), "Programmatic GUID assignment was not displayed.");
+
+    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "ReadOnlyDate", "ReadOnlyGuid", "UnsupportedTypeFallback" })
     {
       var property = Find(model, name);
       Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, property)
@@ -364,6 +383,13 @@ internal static class SmokeChecks
     Check(Equals(ResetIndicator(numberButton).Background, Brushes.Black) && Equals(numberButton.ToolTip, "Reset to default value"),
       "A programmatic value change did not update the reset indicator and tooltip.");
 
+    var guid = Find(model, "GuidValue");
+    guid.Value = Guid.Parse("12345678-1234-5678-90ab-1234567890ab");
+    var guidButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, guid));
+    InvokeButton(guidButton);
+    Check(Equals(guid.Value, Guid.Empty) && Equals(ResetIndicator(guidButton).Background, Brushes.White),
+      "Reset did not apply the GUID default.");
+
     var absent = Find(model, "NullString");
     var absentButton = Descendants<Button>(grid).Single(button => ReferenceEquals(button.DataContext, absent));
     Check(!absent.HasDefaultValue && !absentButton.IsVisible, "A missing default displayed a reset button.");
@@ -423,7 +449,7 @@ internal static class SmokeChecks
     {
       new[] { "SignedInt32", "UnsignedInt32", "SignedInt16", "UnsignedInt16", "ByteValue", "ReadOnlyNumber", "FormattedNumber" },
       new[] { "DisplayName", "EmptyString", "NullString", "DisplayMode", "ReadOnlyText", "VeryLongDisplayNameForMeasuringNameColumnWidth" },
-      new[] { "IsEnabled", "DisabledFlag", "DisplayMode", "FormattedDate", "ReadOnlyDate", "UnsupportedTypeFallback", "Address" }
+      new[] { "IsEnabled", "DisabledFlag", "DisplayMode", "FormattedDate", "ReadOnlyDate", "GuidValue", "ReadOnlyGuid", "UnsupportedTypeFallback", "Address" }
     };
     for (var index = 1; index <= expected.Length; index++)
     {
