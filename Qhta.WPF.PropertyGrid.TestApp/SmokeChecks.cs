@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Automation.Peers;
@@ -27,9 +28,12 @@ internal static class SmokeChecks
 
       foreach (var property in model.Properties)
       {
-        var suffix = property.IsComposite ? "Composite" :
-          property.Readonly || property.TypeName is "" or "Guid" ? "Readonly" :
-          property.TypeName == "DateTime" ? "Datetime" : property.TypeName;
+        var typeName = property.IsEnum ? "Enum" : property.ValueType == typeof(DateTime) ? "Datetime" :
+          property.ValueType == typeof(uint) ? "Uint32" : property.ValueType == typeof(ushort) ? "Uint16" :
+          property.ValueType.Name;
+        var hasTemplate = typeName is "String" or "Datetime" or "Enum" or "Int32" or "Uint32" or
+          "Int16" or "Uint16" or "Byte" or "Boolean";
+        var suffix = property.IsComposite ? "Composite" : property.Readonly || !hasTemplate ? "Readonly" : typeName;
         if (grid.TemplateSelector !=null)
         {
           var expected = grid.FindResource($"DataTemplate.Property.{suffix}ValueTemplate");
@@ -87,7 +91,7 @@ internal static class SmokeChecks
     CheckNumberEditor(grid, model, "UnsignedInt16", "123", (ushort)123, "65536");
     CheckNumberEditor(grid, model, "ByteValue", "123", (byte)123, "256");
 
-    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "ReadOnlyDate", "UnsupportedTypeFallback", "EmptyTypeFallback" })
+    foreach (var name in new[] { "ReadOnlyText", "ReadOnlyNumber", "ReadOnlyDate", "UnsupportedTypeFallback" })
     {
       var property = Find(model, name);
       Check(Descendants<TextBlock>(grid).Any(x => ReferenceEquals(x.DataContext, property)
@@ -202,7 +206,7 @@ internal static class SmokeChecks
 
     model.ChangeValues();
     Check(Equals(flag.Value, true), "Programmatic Boolean update failed.");
-    Check(textBox.Text == (string)stringProperty.Value, "Programmatic string update did not reach the editor.");
+    Check(textBox.Text == (string?)stringProperty.Value, "Programmatic string update did not reach the editor.");
 
     var count = model.Properties.Count;
     model.Add();
@@ -332,11 +336,16 @@ internal static class SmokeChecks
       "The validation message is not visually displayed.");
   }
 
-  private sealed class RejectingBooleanProperty : IPropertyViewModel
+  private sealed class RejectingBooleanProperty : PropertyViewModel
   {
-    public string Name => "RejectingBoolean";
-    public string DisplayName => Name;
-    public object Value
+    [SetsRequiredMembers]
+    public RejectingBooleanProperty()
+    {
+      Name = "RejectingBoolean";
+      ValueType = typeof(bool);
+    }
+
+    public override object? Value
     {
       get => false;
       set
@@ -345,20 +354,18 @@ internal static class SmokeChecks
           throw new InvalidOperationException("True is not allowed.");
       }
     }
-    public string? Format => null;
-    public bool Readonly => false;
-    public string TypeName => "Boolean";
-    public string[]? Enums => null;
-    public bool IsComposite => false;
-    public bool IsLoading => false;
-    public IPropertyViewModel[]? SubProperties => null;
   }
 
-  private sealed class RejectingEnumProperty : IPropertyViewModel
+  private sealed class RejectingEnumProperty : PropertyViewModel
   {
-    public string Name => "RejectingEnum";
-    public string DisplayName => Name;
-    public object Value
+    [SetsRequiredMembers]
+    public RejectingEnumProperty()
+    {
+      Name = "RejectingEnum";
+      ValueType = typeof(string);
+    }
+
+    public override object? Value
     {
       get => "Allowed";
       set
@@ -367,13 +374,7 @@ internal static class SmokeChecks
           throw new InvalidOperationException("This option is not allowed.");
       }
     }
-    public string? Format => null;
-    public bool Readonly => false;
-    public string TypeName => "Enum";
-    public string[] Enums => ["Allowed", "Rejected"];
-    public bool IsComposite => false;
-    public bool IsLoading => false;
-    public IPropertyViewModel[]? SubProperties => null;
+    public override string[] Enums => ["Allowed", "Rejected"];
   }
 
   private static void CheckEditorWidth(FrameworkElement root, FrameworkElement child, string type)

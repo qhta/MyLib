@@ -9,8 +9,8 @@ namespace Qhta.WPF.PropertyGrid
 {
   public interface IPropertyViewModel
   {
-    string? Name { get; }
-    string? DisplayName { get; }
+    string Name { get; }
+    string DisplayName { get; }
 
     object? Value { get; }
 
@@ -21,7 +21,9 @@ namespace Qhta.WPF.PropertyGrid
 
     bool Readonly { get; }
 
-    string? TypeName { get; }
+    Type ValueType { get; }
+
+    bool IsEnum { get; }
 
     string[]? Enums { get; }
 
