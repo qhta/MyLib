@@ -92,6 +92,8 @@ internal static class SmokeChecks
     Check(!model.IsSortable && !grid.IsSortable, "The sorting button did not disable sorting.");
     Check(grid.Items.Cast<IPropertyViewModel>().SequenceEqual(originalOrder), "Disabling sorting did not restore the original order.");
     CheckCategoryFiltering(window, grid, model, originalOrder, sortingButton);
+    CheckUnits(window, grid, model);
+    CheckNumericWidths(window, grid, model);
     if (grid.NameColumn != null)
     { 
       Check(grid.NameColumn.ActualWidth > 0, "Name column was not sized.");
@@ -509,6 +511,120 @@ internal static class SmokeChecks
   private static SampleProperty Find(SampleViewModel model, string name) =>
       model.Properties.OfType<SampleProperty>().Single(x => x.Name == name);
 
+  private static void CheckUnits(MainWindow window, PropertyGrid grid, SampleViewModel model)
+  {
+    var number = Find(model, "SignedInt32");
+    var unitNotifications = 0;
+    var unitsNotifications = 0;
+    var unitChanges = new List<(string? OldUnit, string? NewUnit)>();
+    number.OnUnitChange += (_, e) => unitChanges.Add((e.OldUnit, e.NewUnit));
+    number.PropertyChanged += (_, e) =>
+    {
+      if (e.PropertyName == nameof(IPropertyViewModel.Unit)) unitNotifications++;
+      if (e.PropertyName == nameof(IPropertyViewModel.Units)) unitsNotifications++;
+    };
+    var selector = Descendants<ComboBox>(grid).Single(x => x.Name == "UnitSelector" && ReferenceEquals(x.DataContext, number));
+    Check(selector.IsVisible && Equals(selector.SelectedItem, "m") && selector.Items.Count == 3, "Unit choices or selection are incorrect.");
+    CheckNoSelectorBrackets(selector);
+    var editor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, number));
+    CheckUnitPosition(window, editor, selector, "Unit selector");
+    var originalWidth = grid.ValueColumn!.Width;
+    grid.ValueColumn.Width = new DataGridLength(320);
+    window.UpdateLayout();
+    CheckUnitPosition(window, editor, selector, "Unit selector after resize");
+    grid.ValueColumn.Width = originalWidth;
+    window.UpdateLayout();
+    selector.SelectedItem = "cm";
+    Check(number.Unit == "cm" && Equals(number.Value, -12300) && Equals(number.DefaultValue, 4200) && unitNotifications == 1 &&
+      unitChanges.Count == 1 && unitChanges[0] == ("m", "cm") && editor.Text == "-12300",
+      $"Unit selection result: unit={number.Unit}, value={number.Value}, notifications={unitNotifications}.");
+    number.Unit = "mm";
+    Check(Equals(selector.SelectedItem, "mm") && Equals(number.Value, -123000) && Equals(number.DefaultValue, 42000) &&
+      unitNotifications == 2 && unitChanges.Count == 2 && unitChanges[1] == ("cm", "mm"),
+      "Programmatic unit change did not convert the value and update the selector.");
+    number.Unit = "mm";
+    Check(unitChanges.Count == 2, "Assigning the current unit raised a unit-change event.");
+    number.Units = ["mm", "km"];
+    window.UpdateLayout();
+    Check(number.Unit == "mm" && Equals(selector.SelectedItem, "mm"), "Replacing unit choices lost the current unit.");
+    number.Units = ["m", "cm"];
+    window.UpdateLayout();
+    Check(number.Unit == "mm" && selector.SelectedItem == null, "Removing the selected choice changed the current unit.");
+    number.Units = ["mm", "km"];
+    window.UpdateLayout();
+    Check(Equals(selector.SelectedItem, "mm"), "Restoring the selected choice did not update the selector.");
+
+    foreach (var (name, expected) in new[] { ("UnsignedInt32", "bytes"), ("SignedInt16", "s"), ("FormattedNumber", "items") })
+    {
+      var property = Find(model, name);
+      var text = Descendants<TextBlock>(grid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, property));
+      Check(text.IsVisible && text.Text == $"[{expected}]", $"The unit text for {name} is incorrect.");
+      var valueEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, property));
+      CheckUnitPosition(window, valueEditor, text, $"{name} unit text");
+    }
+    var noUnit = Find(model, "UnsignedInt16");
+    var noUnitText = Descendants<TextBlock>(grid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, noUnit));
+    Check(!noUnitText.IsVisible, "A property without a unit displayed unit text.");
+    var readOnly = Find(model, "ReadOnlyNumber");
+    var readOnlySelector = Descendants<ComboBox>(grid).Single(x => x.Name == "UnitSelector" && ReferenceEquals(x.DataContext, readOnly));
+    Check(readOnlySelector.IsVisible && !readOnlySelector.IsEnabled && Equals(readOnlySelector.SelectedItem, "kg"),
+      "Read-only unit selection is incorrect.");
+    var readOnlyValue = Descendants<TextBlock>(grid).Single(x => ReferenceEquals(x.DataContext, readOnly) &&
+      x.GetMultiBindingExpression(TextBlock.TextProperty) != null);
+    CheckNoSelectorBrackets(readOnlySelector);
+    CheckUnitPosition(window, Ancestor<Border>(readOnlyValue)!, readOnlySelector, "Read-only unit selector");
+
+    number.Units = ["mm"];
+    window.UpdateLayout();
+    var singleText = Descendants<TextBlock>(grid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, number));
+    Check(singleText.IsVisible && singleText.Text == "[mm]" && number.Unit == "mm", "Changing to one unit lost the selected unit.");
+    number.Units = [];
+    window.UpdateLayout();
+    singleText = Descendants<TextBlock>(grid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, number));
+    Check(singleText.Text == "[mm]" && number.Unit == "mm", "Empty units did not retain the current unit.");
+    number.Units = null;
+    window.UpdateLayout();
+    singleText = Descendants<TextBlock>(grid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, number));
+    Check(singleText.Text == "[mm]" && number.Unit == "mm", "Null units did not retain the current unit.");
+    number.Units = ["m", "cm", "mm"];
+    window.UpdateLayout();
+    selector = Descendants<ComboBox>(grid).Single(x => x.Name == "UnitSelector" && ReferenceEquals(x.DataContext, number));
+    Check(Equals(selector.SelectedItem, "mm") && unitsNotifications == 7, "Restored unit choices did not select the current unit.");
+    number.Value = 1;
+    selector.SelectedItem = "m";
+    window.UpdateLayout();
+    Check(number.Unit == "mm" && Equals(number.Value, 1) && Equals(number.DefaultValue, 42000) && Validation.GetHasError(selector),
+      "An inexact unit conversion did not preserve the unit and values or report a validation error.");
+    selector.SelectedItem = "mm";
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(selector), "Correcting the unit selection did not clear the validation error.");
+    number.Value = -123000;
+    number.Unit = "m";
+    Check(Equals(number.Value, -123) && Equals(number.DefaultValue, 42), "Converting back to metres did not restore the values.");
+    number.Value = int.MaxValue;
+    selector.SelectedItem = "cm";
+    window.UpdateLayout();
+    Check(number.Unit == "m" && Equals(number.Value, int.MaxValue) && Equals(number.DefaultValue, 42) && Validation.GetHasError(selector),
+      "An overflowing unit conversion did not preserve the unit and values or report a validation error.");
+    selector.SelectedItem = "m";
+    number.Value = -123;
+    window.UpdateLayout();
+    Check(!Validation.GetHasError(selector), "Correcting an overflowing unit selection did not clear the validation error.");
+
+    var plain = new PropertyViewModel { Name = "Plain", ValueType = typeof(int), Value = 7 };
+    plain.Unit = "m";
+    Check(Equals(plain.Value, 7), "A unit change without a handler changed the value.");
+    var calls = 0;
+    plain.OnUnitChange += (sender, e) =>
+    {
+      calls++;
+      Check(ReferenceEquals(sender, plain) && plain.Unit == "m" && e.OldUnit == "m" && e.NewUnit == null,
+        "The unit-change event did not report the proposed null transition before committing it.");
+    };
+    plain.Unit = null;
+    Check(calls == 1 && plain.Unit == null, "The null unit transition did not commit.");
+  }
+
   private static void CheckComposite(MainWindow window, PropertyGrid grid, SampleProperty address)
   {
     var toggle = Descendants<ToggleButton>(grid).Single(x => ReferenceEquals(x.DataContext, address));
@@ -563,6 +679,9 @@ internal static class SmokeChecks
     var childNumber = Descendants<TextBox>(childGrid).Single(x => ReferenceEquals(x.DataContext, address.SubProperties.Single(p => p.Name == "HouseNumber")));
     CheckEditorWidth(rootNumber, childNumber, "Int32");
     Check(childNumber.Text == "0042", "Nested numeric format was not applied.");
+    var nestedUnit = Descendants<TextBlock>(childGrid).Single(x => x.Name == "UnitText" && ReferenceEquals(x.DataContext, childNumber.DataContext));
+    Check(nestedUnit.IsVisible && nestedUnit.Text == "[no.]", "Nested unit was not displayed.");
+    CheckUnitPosition(window, childNumber, nestedUnit, "Nested unit");
     childNumber.Text = "bad";
     childNumber.GetMultiBindingExpression(TextBox.TextProperty)!.UpdateSource();
     CheckVisualError(window, childNumber);
@@ -679,10 +798,130 @@ internal static class SmokeChecks
     public override string[] Enums => ["Allowed", "Rejected"];
   }
 
+  private static void CheckNumericWidths(Window window, PropertyGrid grid, SampleViewModel model)
+  {
+    var cases = new (string Name, object Minimum, object Maximum)[]
+    {
+      ("ByteValue", byte.MinValue, byte.MaxValue),
+      ("SignedInt16", short.MinValue, short.MaxValue),
+      ("UnsignedInt16", ushort.MinValue, ushort.MaxValue),
+      ("SignedInt32", int.MinValue, int.MaxValue),
+      ("UnsignedInt32", uint.MinValue, uint.MaxValue)
+    };
+    var widths = new Dictionary<string, double>();
+    foreach (var (name, minimum, maximum) in cases)
+    {
+      var property = Find(model, name);
+      var original = property.Value;
+      var editor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, property));
+      foreach (var value in new[] { minimum, maximum })
+      {
+        property.Value = value;
+        window.UpdateLayout();
+        CheckNumericTextFits(editor, name);
+      }
+      widths[name] = editor.ActualWidth;
+      property.Value = original;
+    }
+    Check(widths["ByteValue"] < widths["UnsignedInt16"] && widths["UnsignedInt16"] < widths["UnsignedInt32"] &&
+      widths["SignedInt16"] > widths["UnsignedInt16"] && widths["SignedInt32"] > widths["UnsignedInt32"],
+      "Numeric widths do not reflect the type's range and sign.");
+
+    var readOnly = Find(model, "ReadOnlyNumber");
+    var display = Descendants<TextBlock>(grid).Single(x => ReferenceEquals(x.DataContext, readOnly) &&
+      x.GetMultiBindingExpression(TextBlock.TextProperty) != null);
+    window.UpdateLayout();
+    var typeface = new Typeface(display.FontFamily, display.FontStyle, display.FontWeight, display.FontStretch);
+    double Measure(string text) => new FormattedText(text, display.Language.GetSpecificCulture(), display.FlowDirection,
+      typeface, display.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(display).PixelsPerDip).WidthIncludingTrailingWhitespace;
+    Check(display.ActualWidth >= Measure(int.MinValue.ToString(display.Language.GetSpecificCulture())),
+      "Read-only integer field is too narrow for its type's minimum value.");
+    var numericConverter = new NumericEditorWidthConverter();
+    var numericCases = new (Type Type, object Minimum, object Maximum)[]
+    {
+      (typeof(sbyte), sbyte.MinValue, sbyte.MaxValue), (typeof(byte), byte.MinValue, byte.MaxValue),
+      (typeof(short), short.MinValue, short.MaxValue), (typeof(ushort), ushort.MinValue, ushort.MaxValue),
+      (typeof(int?), int.MinValue, int.MaxValue), (typeof(uint), uint.MinValue, uint.MaxValue),
+      (typeof(long), long.MinValue, long.MaxValue), (typeof(ulong), ulong.MinValue, ulong.MaxValue),
+      (typeof(float), float.MinValue, float.MaxValue), (typeof(double), double.MinValue, double.MaxValue),
+      (typeof(decimal), decimal.MinValue, decimal.MaxValue)
+    };
+    foreach (var (type, minimum, maximum) in numericCases)
+    {
+      var width = (double)numericConverter.Convert([type, display, display.Text], typeof(double), null!, CultureInfo.CurrentCulture);
+      foreach (var value in new[] { minimum, maximum })
+        Check(width >= Measure(((IFormattable)value).ToString(null, display.Language.GetSpecificCulture())),
+          $"{type} numeric field is too narrow for {value}.");
+    }
+    Check(ReferenceEquals(numericConverter.Convert([typeof(string), display, display.Text], typeof(double), null!, CultureInfo.CurrentCulture),
+      DependencyProperty.UnsetValue), "Non-numeric read-only fields should use automatic width.");
+    var readOnlyFormat = readOnly.Format;
+    readOnly.Format = "D25";
+    window.UpdateLayout();
+    Check(display.Text.Length == 25 && display.ActualWidth >= Measure(display.Text),
+      "Long formatted read-only number is clipped.");
+    readOnly.Format = readOnlyFormat;
+    window.UpdateLayout();
+    var readOnlyWidth = display.ActualWidth;
+    display.FontSize = 24;
+    window.UpdateLayout();
+    Check(display.ActualWidth > readOnlyWidth, "Read-only numeric width did not respond to a larger font.");
+    display.ClearValue(TextBlock.FontSizeProperty);
+    window.UpdateLayout();
+
+    var formatted = Find(model, "FormattedNumber");
+    var formattedEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, formatted));
+    var originalFormat = formatted.Format;
+    formatted.Format = "D25";
+    window.UpdateLayout();
+    Check(formattedEditor.Text.Length == 25, "Long numeric format was not applied.");
+    CheckNumericTextFits(formattedEditor, "FormattedNumber");
+    formatted.Format = originalFormat;
+
+    var number = Find(model, "SignedInt32");
+    var numberEditor = Descendants<TextBox>(grid).Single(x => ReferenceEquals(x.DataContext, number));
+    window.UpdateLayout();
+    var originalWidth = numberEditor.ActualWidth;
+    var originalValue = number.Value;
+    numberEditor.FontSize = 24;
+    number.Value = int.MinValue;
+    window.UpdateLayout();
+    Check(numberEditor.ActualWidth > originalWidth, "Numeric width did not respond to a larger font.");
+    CheckNumericTextFits(numberEditor, "Larger font");
+    numberEditor.ClearValue(Control.FontSizeProperty);
+    number.Value = originalValue;
+    window.UpdateLayout();
+  }
+
+  private static void CheckNumericTextFits(TextBox editor, string description)
+  {
+    var font = new Typeface(editor.FontFamily, editor.FontStyle, editor.FontWeight, editor.FontStretch);
+    var text = new FormattedText(editor.Text, editor.Language.GetSpecificCulture(), editor.FlowDirection, font,
+      editor.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(editor).PixelsPerDip);
+    var available = editor.ActualWidth - editor.Padding.Left - editor.Padding.Right - editor.BorderThickness.Left - editor.BorderThickness.Right;
+    Check(available >= text.WidthIncludingTrailingWhitespace, $"{description} text is clipped: width {available}, text {text.WidthIncludingTrailingWhitespace}.");
+    var scroll = Descendants<ScrollViewer>(editor).Single();
+    Check(scroll.ExtentWidth <= scroll.ViewportWidth + 1, $"{description} requires horizontal scrolling: extent {scroll.ExtentWidth}, viewport {scroll.ViewportWidth}.");
+  }
+
   private static void CheckEditorWidth(FrameworkElement root, FrameworkElement child, string type)
   {
     Check(Math.Abs(root.ActualWidth - child.ActualWidth) < 2,
       $"{type} editor widths differ: root {root.ActualWidth}, child {child.ActualWidth}.");
+  }
+
+  private static void CheckUnitPosition(Window window, FrameworkElement editor, FrameworkElement unit, string description)
+  {
+    var gap = unit.TranslatePoint(new Point(0, 0), window).X - editor.TranslatePoint(new Point(editor.ActualWidth, 0), window).X;
+    var cell = Ancestor<DataGridCell>(editor);
+    Check(gap >= 0 && gap <= 6, $"{description} is not adjacent to its editor: gap {gap}, editor width {editor.ActualWidth}, cell width {cell?.ActualWidth}.");
+  }
+
+  private static void CheckNoSelectorBrackets(ComboBox selector)
+  {
+    var container = Ancestor<ContentControl>(selector);
+    Check(container != null && !Descendants<TextBlock>(container).Any(x => x.Name == "UnitOpeningBracket" || x.Name == "UnitClosingBracket"),
+      "The unit selector must not be enclosed in brackets.");
   }
 
   private static void CheckNumberEditor(PropertyGrid grid, SampleViewModel model, string name,

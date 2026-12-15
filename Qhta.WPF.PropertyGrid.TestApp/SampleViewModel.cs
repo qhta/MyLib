@@ -41,17 +41,19 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
     Properties.Add(new SampleProperty("DisplayName", "Sample object", typeof(string), WriteLog) { HasDefaultValue = true, DefaultValue = null });
     AddSample("EmptyString", "", typeof(string));
     AddSample("NullString", null, typeof(string));
-    Properties.Add(new SampleProperty("SignedInt32", -123, typeof(int), WriteLog) { HasDefaultValue = true, DefaultValue = 42 });
-    AddSample("UnsignedInt32", uint.MaxValue, typeof(uint));
-    AddSample("SignedInt16", short.MinValue, typeof(short));
+    var length = new SampleProperty("SignedInt32", -123, typeof(int), WriteLog) { HasDefaultValue = true, DefaultValue = 42, Unit = "m", Units = ["m", "cm", "mm"] };
+    length.OnUnitChange += ConvertLength;
+    Properties.Add(length);
+    Properties.Add(new SampleProperty("UnsignedInt32", uint.MaxValue, typeof(uint), WriteLog) { Unit = "bytes", Units = ["bytes"] });
+    Properties.Add(new SampleProperty("SignedInt16", short.MinValue, typeof(short), WriteLog) { Unit = "s", Units = [] });
     AddSample("UnsignedInt16", ushort.MaxValue, typeof(ushort));
     AddSample("ByteValue", byte.MaxValue, typeof(byte));
     AddSample("IsEnabled", true, typeof(bool));
     AddSample("DisabledFlag", false, typeof(bool));
     AddSample("DisplayMode", "Normal", typeof(string), options: ["Normal", "Detailed", "Compact"]);
     Properties.Add(new SampleProperty("ReadOnlyText", "Cannot be edited", typeof(string), WriteLog, readOnly: true) { HasDefaultValue = true, DefaultValue = "Default" });
-    AddSample("ReadOnlyNumber", 42, typeof(int), readOnly: true);
-    Properties.Add(new SampleProperty("FormattedNumber", 42, typeof(int), WriteLog, format: "X4"));
+    Properties.Add(new SampleProperty("ReadOnlyNumber", 42, typeof(int), WriteLog, readOnly: true) { Unit = "kg", Units = ["kg", "lb"] });
+    Properties.Add(new SampleProperty("FormattedNumber", 42, typeof(int), WriteLog, format: "X4") { Unit = "items" });
     Properties.Add(new SampleProperty("FormattedDate", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, format: "yyyy-MM-dd"));
     Properties.Add(new SampleProperty("ReadOnlyDate", new DateTime(2024, 1, 2), typeof(DateTime), WriteLog, readOnly: true, format: "yyyy-MM-dd"));
     Properties.Add(new SampleProperty("GuidValue", Guid.Empty, typeof(Guid), WriteLog, format: "B") { HasDefaultValue = true, DefaultValue = Guid.Empty });
@@ -62,7 +64,7 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
       [
         new SampleProperty("Street", "42 Sample Road", typeof(string), WriteLog) { HasDefaultValue = true, DefaultValue = "Default street" },
         new SampleProperty("City", "Warsaw", typeof(string), WriteLog),
-        new SampleProperty("HouseNumber", 42, typeof(int), WriteLog, format: "D4"),
+        new SampleProperty("HouseNumber", 42, typeof(int), WriteLog, format: "D4") { Unit = "no." },
         new SampleProperty("AddressMode", "Normal", typeof(string), WriteLog, options: ["Normal", "Detailed", "Compact"]),
         new SampleProperty("Country", "Poland", typeof(string), WriteLog, readOnly: true),
         new SampleProperty("Coordinates", "Location", typeof(string), WriteLog,
@@ -106,6 +108,37 @@ public sealed class SampleViewModel : PropertiesCollectionViewModel, INotifyProp
         item.Value = !(bool)(item.Value ?? true);
     }
     WriteLog("Programmatic update completed.");
+  }
+
+  private static void ConvertLength(object? sender, UnitChangeEventArgs e)
+  {
+    if (sender is not PropertyViewModel property || property.Value is not int current)
+      throw new InvalidOperationException("Length conversion requires an integer property value.");
+
+    static decimal MillimetresPerUnit(string? unit) => unit switch
+    {
+      "m" => 1000m,
+      "cm" => 10m,
+      "mm" => 1m,
+      _ => throw new ArgumentException($"Unsupported length unit: {unit}.")
+    };
+
+    var oldFactor = MillimetresPerUnit(e.OldUnit);
+    var newFactor = MillimetresPerUnit(e.NewUnit);
+    int ConvertValue(int number)
+    {
+      var converted = number * oldFactor / newFactor;
+      if (decimal.Truncate(converted) != converted)
+        throw new InvalidOperationException("The converted length is not a whole number.");
+      return checked((int)converted);
+    }
+
+    var convertedValue = ConvertValue(current);
+    var convertedDefault = property.HasDefaultValue && property.DefaultValue is int defaultValue
+      ? ConvertValue(defaultValue) : (int?)null;
+    property.Value = convertedValue;
+    if (convertedDefault.HasValue)
+      property.DefaultValue = convertedDefault.Value;
   }
 
   public string LoadingStatus => Properties.IsLoading ? "Loading: on" : "Loading: off";

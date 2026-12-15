@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Qhta.WPF.PropertyGrid
 {
@@ -45,6 +40,17 @@ namespace Qhta.WPF.PropertyGrid
 
     /// <summary>Gets the selectable option strings, or null when none are supplied.</summary>
     string[]? Enums { get; }
+
+    /// <summary>
+    /// Gets the unit of measurement for the property, or null if none is specified.
+    /// </summary>
+    /// <remarks>Implementations expose a public setter to allow selecting a unit in the grid.</remarks>
+    string? Unit { get; }
+
+    /// <summary>
+    /// Gets or sets the available units, or null if no unit choices are specified.
+    /// </summary>
+    string[]? Units { get; set; }
 
     /// <summary>Gets whether the property contains subproperties.</summary>
     bool IsComposite { get; }

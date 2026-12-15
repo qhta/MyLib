@@ -100,6 +100,41 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   /// <inheritdoc />
   public virtual string[]? Enums { get; protected set; }
 
+  /// <summary>Occurs before a changed unit is committed, allowing the value to be converted.</summary>
+  /// <remarks>Handlers can set <see cref="Value"/> and may reject the change by throwing an exception.</remarks>
+  public event EventHandler<UnitChangeEventArgs>? OnUnitChange;
+
+  /// <inheritdoc />
+  public virtual string? Unit
+  {
+    get => unit;
+    set
+    {
+      if (unit != value)
+      {
+        OnUnitChange?.Invoke(this, new UnitChangeEventArgs(unit, value));
+        unit = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Unit)));
+      }
+    }
+  }
+  private string? unit;
+
+  /// <inheritdoc />
+  public virtual string[]? Units
+  {
+    get => units;
+    set
+    {
+      if (units != value)
+      {
+        units = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Units)));
+      }
+    }
+  }
+  private string[]? units;
+
   /// <summary>Gets whether <see cref="SubProperties"/> is non-null.</summary>
   public virtual bool IsComposite => SubProperties != null;
 
