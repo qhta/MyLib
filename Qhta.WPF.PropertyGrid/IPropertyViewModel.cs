@@ -29,6 +29,9 @@ namespace Qhta.WPF.PropertyGrid
     /// Implementations should notify bindings when the format changes. Boolean and enum selection controls are not text-formatted.</remarks>
     string? Format { get; }
 
+    /// <summary>Gets whether the value is long text, displayed and edited in a wrapping control whose height grows with the text.</summary>
+    bool IsLongText => false;
+
     /// <summary>Gets whether the value is read-only.</summary>
     bool Readonly { get; }
 

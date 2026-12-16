@@ -23,6 +23,14 @@ namespace Qhta.WPF.PropertyGrid
             ?? base.SelectTemplate(item, container);
 
         DataTemplate? template = null;
+        if (propertyInfo.IsLongText && propertyInfo.ValueType == typeof(string))
+        {
+          template = (DataTemplate?)host.TryFindResource(propertyInfo.Readonly
+            ? "DataTemplate.Property.LongTextReadonlyValueTemplate"
+            : "DataTemplate.Property.LongTextValueTemplate");
+          if (template != null)
+            return template;
+        }
         if (propertyInfo.Readonly)
           template = (DataTemplate)host.TryFindResource("DataTemplate.Property.ReadonlyValueTemplate");
         if (template != null)

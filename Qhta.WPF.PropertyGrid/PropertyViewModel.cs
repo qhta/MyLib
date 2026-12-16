@@ -92,6 +92,21 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private string? format;
 
   /// <inheritdoc />
+  public virtual bool IsLongText
+  {
+    get => isLongText;
+    set
+    {
+      if (isLongText != value)
+      {
+        isLongText = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLongText)));
+      }
+    }
+  }
+  private bool isLongText;
+
+  /// <inheritdoc />
   public virtual bool Readonly { get; protected set; }
 
   /// <summary>Gets whether <see cref="Enums"/> contains any options.</summary>
@@ -207,6 +222,11 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
 
   /// <summary>Gets or sets the callback for value changes and rejected input.</summary>
   public virtual Action<string> Log { get; set; } = _ => { };
+
+  /// <summary>Notifies bindings that a property has changed.</summary>
+  /// <param name="propertyName">The name of the changed property.</param>
+  protected void NotifyPropertyChanged(string propertyName) =>
+    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
   /// <inheritdoc />
   public event PropertyChangedEventHandler? PropertyChanged;
