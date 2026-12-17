@@ -26,7 +26,7 @@ internal static class SmokeChecks
     Check(Equals(grid.NameColumn!.Header, polish ? "Nazwa" : "Name") &&
       Equals(grid.ValueColumn!.Header, polish ? "Wartość" : "Value") &&
       Equals(grid.DefaultValueColumn!.Header, polish ? "Domyślna" : "Default"), "Column headers are not localized.");
-    Check(PropertyGrid.ResetToDefaultValueCommand.Text == reset, "Reset command text is not localized.");
+    Check(PropertyGrid.ActionCommand.Text == reset, "Reset command text is not localized.");
     grid.EnableDefaultValue = true;
     window.UpdateLayout();
     var number = Find(window.Model, "SignedInt32");

@@ -32,6 +32,10 @@ namespace Qhta.WPF.PropertyGrid
     /// <summary>Gets whether the value is long text, displayed and edited in a wrapping control whose height grows with the text.</summary>
     bool IsLongText => false;
 
+    /// <summary>Gets the action of the property's action button; the default is <see cref="PropertyAction.Reset"/>.</summary>
+    /// <remarks>The <see cref="PropertyAction.Open"/> action shows the value in a shortened form and edits it in a separate window.</remarks>
+    PropertyAction Action => PropertyAction.Reset;
+
     /// <summary>Gets whether the value is read-only.</summary>
     bool Readonly { get; }
 

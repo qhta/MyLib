@@ -18,9 +18,9 @@ namespace Qhta.WPF.PropertyGrid
   /// <summary>A data grid for displaying and editing property view models, including nested properties.</summary>
   public class PropertyGrid : DataGrid
   {
-    /// <summary>Identifies the command used by a reset button to apply a property's default value.</summary>
-    public static readonly RoutedUICommand ResetToDefaultValueCommand = new RoutedUICommand(
-      PropertyGridStrings.ResetToDefault, nameof(ResetToDefaultValueCommand), typeof(PropertyGrid));
+    /// <summary>Identifies the command used by an <see cref="ActionButton"/> to perform its <see cref="PropertyAction"/>.</summary>
+    public static readonly RoutedUICommand ActionCommand = new RoutedUICommand(
+      PropertyGridStrings.ResetToDefault, nameof(ActionCommand), typeof(PropertyGrid));
 
     /// <summary>Identifies the <see cref="EnableDefaultValue"/> dependency property.</summary>
     public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
@@ -92,13 +92,25 @@ namespace Qhta.WPF.PropertyGrid
     public PropertyGrid()
     {
       SetColumns();
-      CommandBindings.Add(new CommandBinding(ResetToDefaultValueCommand, ResetToDefaultValue));
+      CommandBindings.Add(new CommandBinding(ActionCommand, ExecuteAction));
     }
 
-    private void ResetToDefaultValue(object sender, ExecutedRoutedEventArgs args)
+    private void ExecuteAction(object sender, ExecutedRoutedEventArgs args)
     {
-      if (args.OriginalSource is Button button && button.DataContext is IPropertyViewModel property &&
-          property.HasDefaultValue && !property.Readonly)
+      if (args.OriginalSource is not ActionButton { DataContext: IPropertyViewModel property } button)
+        return;
+      if (button.Action == PropertyAction.Open)
+      {
+        new PropertyEditorWindow(property, this).ShowDialog();
+        args.Handled = true;
+        return;
+      }
+      ResetToDefaultValue(button, property, args);
+    }
+
+    private void ResetToDefaultValue(ActionButton button, IPropertyViewModel property, ExecutedRoutedEventArgs args)
+    {
+      if (property.HasDefaultValue && !property.Readonly)
       {
         var binding = button.GetBindingExpression(TagProperty);
         if (binding == null)

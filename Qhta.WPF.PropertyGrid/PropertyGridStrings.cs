@@ -23,6 +23,12 @@ public static class PropertyGridStrings
   /// <summary>Gets the reset command and tooltip text.</summary>
   public static string ResetToDefault => Get(nameof(ResetToDefault));
 
+  /// <summary>Gets the tooltip text of the action button that opens a separate editor window.</summary>
+  public static string OpenEditor => Get(nameof(OpenEditor));
+
+  /// <summary>Gets the text of the button closing the editor window.</summary>
+  public static string Close => Get(nameof(Close));
+
   /// <summary>Gets the tooltip text for a value equal to its default.</summary>
   public static string IsDefault => Get(nameof(IsDefault));
 

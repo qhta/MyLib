@@ -107,6 +107,21 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private bool isLongText;
 
   /// <inheritdoc />
+  public virtual PropertyAction Action
+  {
+    get => action;
+    set
+    {
+      if (action != value)
+      {
+        action = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Action)));
+      }
+    }
+  }
+  private PropertyAction action;
+
+  /// <inheritdoc />
   public virtual bool Readonly { get; protected set; }
 
   /// <summary>Gets whether <see cref="Enums"/> contains any options.</summary>

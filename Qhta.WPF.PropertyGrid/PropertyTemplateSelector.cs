@@ -9,6 +9,21 @@ namespace Qhta.WPF.PropertyGrid
   /// <param name="host">The element used to look up templates.</param>
   public class PropertyTemplateSelector(FrameworkElement host): DataTemplateSelector
   {
+    /// <summary>Gets or sets whether the full editor is selected for properties with the <see cref="PropertyAction.Open"/> action.</summary>
+    /// <remarks>When false, such properties use a shortened summary template. The editor window sets it to true.</remarks>
+    public bool UseEditor { get; init; }
+
+    private DataTemplate? FindTypeTemplate(Type type, string kind)
+    {
+      for (Type? current = type; current != null && current != typeof(object); current = current.BaseType)
+      {
+        var template = (DataTemplate?)host.TryFindResource($"DataTemplate.Property.{current.Name}{kind}Template");
+        if (template != null)
+          return template;
+      }
+      return null;
+    }
+
     /// <inheritdoc />
     public override DataTemplate? SelectTemplate(object? item, DependencyObject container)
     {
@@ -23,6 +38,18 @@ namespace Qhta.WPF.PropertyGrid
             ?? base.SelectTemplate(item, container);
 
         DataTemplate? template = null;
+        if (propertyInfo.Action == PropertyAction.Open)
+        {
+          template = FindTypeTemplate(propertyInfo.ValueType, UseEditor ? "Value" : "Summary");
+          if (template != null)
+            return template;
+          if (!UseEditor)
+          {
+            template = (DataTemplate?)host.TryFindResource("DataTemplate.Property.ReadonlyValueTemplate");
+            if (template != null)
+              return template;
+          }
+        }
         if (propertyInfo.IsLongText && propertyInfo.ValueType == typeof(string))
         {
           template = (DataTemplate?)host.TryFindResource(propertyInfo.Readonly
