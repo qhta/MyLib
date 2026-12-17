@@ -41,6 +41,16 @@ namespace Qhta.WPF.PropertyGrid
         template = (DataTemplate)host.TryFindResource($"DataTemplate.Property.{typeName}ValueTemplate");
         if (template != null)
           return template;
+        if (!propertyInfo.IsEnum)
+        {
+          // A type without its own template uses the template of its nearest base type.
+          for (var baseType = propertyInfo.ValueType.BaseType; baseType != null && baseType != typeof(object); baseType = baseType.BaseType)
+          {
+            template = (DataTemplate?)host.TryFindResource($"DataTemplate.Property.{baseType.Name}ValueTemplate");
+            if (template != null)
+              return template;
+          }
+        }
         template = (DataTemplate)host.TryFindResource("DataTemplate.Property.ReadonlyValueTemplate");
         if (template != null)
           return template;
