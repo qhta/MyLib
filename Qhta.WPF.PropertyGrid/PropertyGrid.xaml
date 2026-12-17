@@ -251,6 +251,29 @@
       VerticalAlignment="Center"/>
   </DataTemplate>
 
+  <DataTemplate x:Key="DataTemplate.Property.FlagsEnumValueTemplate">
+    <local:FlagsEnumEditor
+      EnumType="{Binding ValueType}"
+      Value="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+      HorizontalAlignment="Left"
+      BorderThickness="1"
+      Background="Transparent"
+      ScrollViewer.VerticalScrollBarVisibility="Disabled">
+      <local:FlagsEnumEditor.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+          <Setter Property="Focusable" Value="False" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="0,1" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </local:FlagsEnumEditor.ItemContainerStyle>
+    </local:FlagsEnumEditor>
+  </DataTemplate>
+
   <DataTemplate x:Key="DataTemplate.Property.BooleanValueTemplate">
     <CheckBox
       Style="{StaticResource PropertyGrid.ValidationEditor}"
