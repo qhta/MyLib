@@ -114,10 +114,6 @@
             <DataTrigger Binding="{Binding HasDefaultValue}" Value="True">
               <Setter Property="Visibility" Value="Visible" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding Readonly}" Value="True">
-              <Setter Property="IsEnabled" Value="False" />
-              <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ReadOnlyTooltip}" />
-            </DataTrigger>
             <DataTrigger Value="True">
               <DataTrigger.Binding>
                 <MultiBinding Converter="{StaticResource PropertyGrid.DefaultValueEqualsConverter}">
@@ -126,11 +122,20 @@
                 </MultiBinding>
               </DataTrigger.Binding>
               <Setter Property="Foreground" Value="White" />
+              <Setter Property="BorderBrush" Value="Gray" />
+              <Setter Property="BorderThickness" Value="1" />
               <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.IsDefault}" />
             </DataTrigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter Property="BorderThickness" Value="2" />
-            </Trigger>
+            <DataTrigger Binding="{Binding Readonly}" Value="True">
+              <Setter Property="IsEnabled" Value="False" />
+              <Setter Property="Foreground" Value="Transparent" />
+              <Setter Property="BorderBrush" Value="Gray" />
+              <Setter Property="BorderThickness" Value="1" />
+              <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.ReadOnlyTooltip}" />
+            </DataTrigger>
+            <!--<Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter Property="BorderThickness" Value="1" />
+            </Trigger>-->
             <Trigger Property="Validation.HasError" Value="True">
               <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
             </Trigger>
@@ -138,6 +143,8 @@
               <Setter Property="Visibility" Value="Visible" />
               <Setter Property="IsEnabled" Value="True" />
               <Setter Property="Foreground" Value="Black" />
+              <Setter Property="BorderBrush" Value="Transparent" />
+              <Setter Property="BorderThickness" Value="0" />
               <Setter Property="Width" Value="18" />
               <Setter Property="Height" Value="Auto" />
               <Setter Property="MinHeight" Value="16" />
