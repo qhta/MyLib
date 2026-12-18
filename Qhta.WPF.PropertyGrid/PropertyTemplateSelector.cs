@@ -68,9 +68,10 @@ namespace Qhta.WPF.PropertyGrid
           if (template != null)
             return template;
         }
-        var typeName = propertyInfo.IsEnum ? "Enum" : propertyInfo.ValueType == typeof(DateTime) ? "Datetime" :
-          propertyInfo.ValueType == typeof(uint) ? "Uint32" : propertyInfo.ValueType == typeof(ushort) ? "Uint16" :
-          propertyInfo.ValueType.Name;
+        var valueType = Nullable.GetUnderlyingType(propertyInfo.ValueType) ?? propertyInfo.ValueType;
+        var typeName = propertyInfo.IsEnum ? "Enum" : valueType == typeof(DateTime) ? "Datetime" :
+          valueType == typeof(uint) ? "Uint32" : valueType == typeof(ushort) ? "Uint16" :
+          valueType.Name;
         template = (DataTemplate)host.TryFindResource($"DataTemplate.Property.{typeName}ValueTemplate");
         if (template != null)
           return template;

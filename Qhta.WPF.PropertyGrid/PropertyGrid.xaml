@@ -300,6 +300,7 @@
   <DataTemplate x:Key="DataTemplate.Property.BooleanValueTemplate">
     <CheckBox
       Style="{StaticResource PropertyGrid.ValidationEditor}"
+      IsThreeState="{Binding IsNullable, Mode=OneWay}"
       IsChecked="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
       HorizontalAlignment="Left"
       VerticalAlignment="Center"/>

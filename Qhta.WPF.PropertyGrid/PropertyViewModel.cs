@@ -122,6 +122,9 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private PropertyAction action;
 
   /// <inheritdoc />
+  public virtual bool IsNullable => false;
+
+  /// <inheritdoc />
   public virtual bool Readonly { get; protected set; }
 
   /// <summary>Gets whether <see cref="Enums"/> contains any options.</summary>

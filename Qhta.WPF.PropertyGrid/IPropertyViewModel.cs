@@ -36,6 +36,9 @@ namespace Qhta.WPF.PropertyGrid
     /// <remarks>The <see cref="PropertyAction.Open"/> action shows the value in a shortened form and edits it in a separate window.</remarks>
     PropertyAction Action => PropertyAction.Reset;
 
+    /// <summary>Gets whether the value can be null; nullable boolean values are edited with a three-state check box.</summary>
+    bool IsNullable => false;
+
     /// <summary>Gets whether the value is read-only.</summary>
     bool Readonly { get; }
 
