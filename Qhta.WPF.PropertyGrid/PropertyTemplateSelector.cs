@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace Qhta.WPF.PropertyGrid
 {
@@ -24,6 +27,67 @@ namespace Qhta.WPF.PropertyGrid
       return null;
     }
 
+    private static readonly Dictionary<string, DataTemplate?> NamedViewTemplates = new();
+
+    /// <summary>Looks for a view dedicated to the property: a template resource or a control type named <c>{Name}View</c>.</summary>
+    private DataTemplate? FindNamedViewTemplate(string propertyName)
+    {
+      var viewName = propertyName + "View";
+      var resource = (DataTemplate?)host.TryFindResource($"DataTemplate.Property.{viewName}Template");
+      if (resource != null)
+        return resource;
+      lock (NamedViewTemplates)
+      {
+        if (NamedViewTemplates.TryGetValue(viewName, out var cached))
+          return cached;
+        var viewType = FindViewType(viewName);
+        DataTemplate? template = null;
+        if (viewType != null)
+        {
+          var valueProperty = DependencyPropertyDescriptor.FromName("Value", viewType, viewType)?.DependencyProperty;
+          var readOnlyProperty = DependencyPropertyDescriptor.FromName("IsReadOnly", viewType, viewType)?.DependencyProperty;
+          if (valueProperty != null)
+          {
+            var factory = new FrameworkElementFactory(viewType);
+            factory.SetBinding(valueProperty, new Binding("Value") { Mode = BindingMode.TwoWay, ValidatesOnExceptions = true });
+            if (readOnlyProperty != null)
+              factory.SetBinding(readOnlyProperty, new Binding("Readonly"));
+            template = new DataTemplate { VisualTree = factory };
+            template.Seal();
+          }
+        }
+        NamedViewTemplates[viewName] = template;
+        return template;
+      }
+    }
+
+    private static Type? FindViewType(string viewName)
+    {
+      foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+      {
+        if (assembly.IsDynamic)
+          continue;
+        var name = assembly.GetName().Name;
+        if (name != null && (name.StartsWith("System", StringComparison.Ordinal) || name.StartsWith("Microsoft", StringComparison.Ordinal) ||
+                             name.StartsWith("Presentation", StringComparison.Ordinal) || name == "WindowsBase" || name == "mscorlib"))
+          continue;
+        Type[] types;
+        try
+        {
+          types = assembly.GetExportedTypes();
+        }
+        catch (Exception)
+        {
+          continue;
+        }
+        foreach (var type in types)
+          if (type.Name == viewName && !type.IsAbstract && typeof(FrameworkElement).IsAssignableFrom(type) &&
+              type.GetConstructor(Type.EmptyTypes) != null)
+            return type;
+      }
+      return null;
+    }
+
     /// <inheritdoc />
     public override DataTemplate? SelectTemplate(object? item, DependencyObject container)
     {
@@ -40,6 +104,12 @@ namespace Qhta.WPF.PropertyGrid
         DataTemplate? template = null;
         if (propertyInfo.Action == PropertyAction.Open)
         {
+          if (UseEditor)
+          {
+            template = FindNamedViewTemplate(propertyInfo.Name);
+            if (template != null)
+              return template;
+          }
           template = FindTypeTemplate(propertyInfo.ValueType, UseEditor ? "Value" : "Summary");
           if (template != null)
             return template;
