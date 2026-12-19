@@ -107,6 +107,21 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private bool isLongText;
 
   /// <inheritdoc />
+  public virtual int DisplayLength
+  {
+    get => displayLength;
+    set
+    {
+      if (displayLength != value)
+      {
+        displayLength = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DisplayLength)));
+      }
+    }
+  }
+  private int displayLength;
+
+  /// <inheritdoc />
   public virtual PropertyAction Action
   {
     get => action;

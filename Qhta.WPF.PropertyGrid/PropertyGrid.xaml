@@ -10,6 +10,7 @@
   <local:DefaultValueEqualsConverter x:Key="PropertyGrid.DefaultValueEqualsConverter" />
   <local:UnitSelectionConverter x:Key="PropertyGrid.UnitSelectionConverter" />
   <local:NumericEditorWidthConverter x:Key="PropertyGrid.NumericEditorWidthConverter" />
+  <local:TextEditorWidthConverter x:Key="PropertyGrid.TextEditorWidthConverter" />
 
   <ControlTemplate x:Key="PropertyGrid.ValidationErrorTemplate">
     <DockPanel LastChildFill="True">
@@ -41,6 +42,29 @@
         </MultiBinding>
       </Setter.Value>
     </Setter>
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="MinWidth">
+      <Setter.Value>
+        <MultiBinding Converter="{StaticResource PropertyGrid.TextEditorWidthConverter}">
+          <Binding Path="DisplayLength" />
+          <Binding RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FontFamily" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FontSize" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FontStyle" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FontWeight" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FontStretch" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Padding" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="BorderThickness" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Language" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="FlowDirection" RelativeSource="{RelativeSource Self}" />
+        </MultiBinding>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding DisplayLength}" Value="0">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+      </DataTrigger>
+    </Style.Triggers>
   </Style>
 
   <Style x:Key="PropertyGrid.NumericTextEditor" TargetType="TextBox" BasedOn="{StaticResource PropertyGrid.FormattedTextEditor}">
@@ -59,6 +83,7 @@
           <Binding Path="BorderThickness" RelativeSource="{RelativeSource Self}" />
           <Binding Path="Language" RelativeSource="{RelativeSource Self}" />
           <Binding Path="FlowDirection" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="DisplayLength" />
         </MultiBinding>
       </Setter.Value>
     </Setter>
@@ -174,6 +199,17 @@
       <TextBlock Margin="2,0,2,0" VerticalAlignment="Center">
         <TextBlock.Style>
           <Style TargetType="TextBlock" BasedOn="{StaticResource PropertyGrid.FormattedTextDisplay}">
+            <Setter Property="MinWidth">
+              <Setter.Value>
+                <MultiBinding Converter="{StaticResource PropertyGrid.TextEditorWidthConverter}">
+                  <Binding Path="DisplayLength" />
+                  <Binding RelativeSource="{RelativeSource Self}" />
+                  <Binding Path="FontFamily" RelativeSource="{RelativeSource Self}" />
+                  <Binding Path="FontSize" RelativeSource="{RelativeSource Self}" />
+                  <Binding Path="Padding" RelativeSource="{RelativeSource Self}" />
+                </MultiBinding>
+              </Setter.Value>
+            </Setter>
             <Setter Property="Width">
               <Setter.Value>
                 <MultiBinding Converter="{StaticResource PropertyGrid.NumericEditorWidthConverter}">
@@ -188,6 +224,7 @@
                   <Binding Path="Padding" RelativeSource="{RelativeSource Self}" />
                   <Binding Path="Language" RelativeSource="{RelativeSource Self}" />
                   <Binding Path="FlowDirection" RelativeSource="{RelativeSource Self}" />
+                  <Binding Path="DisplayLength" />
                 </MultiBinding>
               </Setter.Value>
             </Setter>

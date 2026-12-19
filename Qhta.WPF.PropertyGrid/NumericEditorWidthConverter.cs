@@ -16,6 +16,10 @@ public sealed class NumericEditorWidthConverter : IMultiValueConverter
     if (values.Length < 3 || values[0] is not Type type || values[1] is not FrameworkElement element)
       return DependencyProperty.UnsetValue;
 
+    // An explicit DisplayLength is applied as MinWidth, so the field is auto-sized and can grow with its content.
+    if (values[^1] is int chars && chars > 0)
+      return DependencyProperty.UnsetValue;
+
     var (digits, signed, fractional, exponent) = Type.GetTypeCode(Nullable.GetUnderlyingType(type) ?? type) switch
     {
       TypeCode.SByte => (3, true, false, false),

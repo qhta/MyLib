@@ -32,6 +32,9 @@ namespace Qhta.WPF.PropertyGrid
     /// <summary>Gets whether the value is long text, displayed and edited in a wrapping control whose height grows with the text.</summary>
     bool IsLongText => false;
 
+    /// <summary>Gets the width of a text editor measured in characters; 0 or less leaves the width unrestricted.</summary>
+    int DisplayLength => 0;
+
     /// <summary>Gets the action of the property's action button; the default is <see cref="PropertyAction.Reset"/>.</summary>
     /// <remarks>The <see cref="PropertyAction.Edit"/> action shows the value in a shortened form and edits it in a separate window.</remarks>
     PropertyAction Action => PropertyAction.Reset;
