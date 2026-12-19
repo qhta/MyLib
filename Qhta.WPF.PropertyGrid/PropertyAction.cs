@@ -6,6 +6,6 @@ public enum PropertyAction
   /// <summary>Resets the property to its default value. The button is shown only when a default value is defined.</summary>
   Reset,
 
-  /// <summary>Opens a separate window with the property editor. The button is shown as an ellipsis.</summary>
-  Open
+  /// <summary>Opens a separate window with the property editor. The button is shown as a pencil.</summary>
+  Edit
 }

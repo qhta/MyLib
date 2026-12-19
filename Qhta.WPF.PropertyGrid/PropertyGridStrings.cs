@@ -24,7 +24,7 @@ public static class PropertyGridStrings
   public static string ResetToDefault => Get(nameof(ResetToDefault));
 
   /// <summary>Gets the tooltip text of the action button that opens a separate editor window.</summary>
-  public static string OpenEditor => Get(nameof(OpenEditor));
+  public static string EditValue => Get(nameof(EditValue));
 
   /// <summary>Gets the text of the button closing the editor window.</summary>
   public static string Close => Get(nameof(Close));

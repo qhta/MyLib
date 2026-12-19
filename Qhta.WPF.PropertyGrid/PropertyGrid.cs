@@ -99,7 +99,7 @@ namespace Qhta.WPF.PropertyGrid
     {
       if (args.OriginalSource is not ActionButton { DataContext: IPropertyViewModel property } button)
         return;
-      if (button.Action == PropertyAction.Open)
+      if (button.Action == PropertyAction.Edit)
       {
         new PropertyEditorWindow(property, this).ShowDialog();
         args.Handled = true;

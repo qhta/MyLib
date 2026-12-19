@@ -120,8 +120,8 @@
   <data name="ResetToDefault" xml:space="preserve">
     <value>Przywróć wartość domyślną</value>
   </data>
-  <data name="OpenEditor" xml:space="preserve">
-    <value>Otwórz edytor w osobnym oknie</value>
+  <data name="EditValue" xml:space="preserve">
+    <value>Edytuj w osobnym oknie</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Zamknij</value>

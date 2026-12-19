@@ -12,7 +12,7 @@ namespace Qhta.WPF.PropertyGrid
   /// <param name="host">The element used to look up templates.</param>
   public class PropertyTemplateSelector(FrameworkElement host): DataTemplateSelector
   {
-    /// <summary>Gets or sets whether the full editor is selected for properties with the <see cref="PropertyAction.Open"/> action.</summary>
+    /// <summary>Gets or sets whether the full editor is selected for properties with the <see cref="PropertyAction.Edit"/> action.</summary>
     /// <remarks>When false, such properties use a shortened summary template. The editor window sets it to true.</remarks>
     public bool UseEditor { get; init; }
 
@@ -102,7 +102,7 @@ namespace Qhta.WPF.PropertyGrid
             ?? base.SelectTemplate(item, container);
 
         DataTemplate? template = null;
-        if (propertyInfo.Action == PropertyAction.Open)
+        if (propertyInfo.Action == PropertyAction.Edit)
         {
           if (UseEditor)
           {

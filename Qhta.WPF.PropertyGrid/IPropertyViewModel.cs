@@ -33,7 +33,7 @@ namespace Qhta.WPF.PropertyGrid
     bool IsLongText => false;
 
     /// <summary>Gets the action of the property's action button; the default is <see cref="PropertyAction.Reset"/>.</summary>
-    /// <remarks>The <see cref="PropertyAction.Open"/> action shows the value in a shortened form and edits it in a separate window.</remarks>
+    /// <remarks>The <see cref="PropertyAction.Edit"/> action shows the value in a shortened form and edits it in a separate window.</remarks>
     PropertyAction Action => PropertyAction.Reset;
 
     /// <summary>Gets whether the value can be null; nullable boolean values are edited with a three-state check box.</summary>
