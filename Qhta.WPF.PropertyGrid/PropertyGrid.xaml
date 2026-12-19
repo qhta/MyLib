@@ -156,7 +156,7 @@
                   <ControlTemplate TargetType="local:ActionButton">
                     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}">
-                      <TextBlock Text="&#x270E;" FontFamily="Segoe UI Symbol" FontSize="18" LineHeight="16" LineStackingStrategy="BlockLineHeight" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      <TextBlock Text="&#x2711;" FontFamily="Segoe UI Symbol" FontSize="18" LineHeight="16" LineStackingStrategy="BlockLineHeight" HorizontalAlignment="Center" VerticalAlignment="Center"
                                  Foreground="{TemplateBinding Foreground}" />
                     </Border>
                   </ControlTemplate>
