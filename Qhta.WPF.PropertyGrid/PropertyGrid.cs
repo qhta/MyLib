@@ -256,8 +256,7 @@ namespace Qhta.WPF.PropertyGrid
         });
       }
 
-      var viewModel = args.Row.DataContext as IPropertyViewModel;
-      if (viewModel != null)
+      if (args.Row.DataContext is IPropertyViewModel viewModel)
       {
         var name = viewModel.DisplayName;
         if (DisplayNameConverter != null)
