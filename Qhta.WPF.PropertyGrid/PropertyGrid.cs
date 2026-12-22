@@ -27,6 +27,11 @@ namespace Qhta.WPF.PropertyGrid
     public static readonly RoutedUICommand SortCommand = new RoutedUICommand(
       PropertyGridStrings.SortAlphabetically, nameof(SortCommand), typeof(PropertyGrid));
 
+    /// <summary>Identifies the command that toggles grouping of properties by category (<see cref="IsCategoryView"/>).</summary>
+    /// <remarks>Use a button with this command and set its CommandTarget to the grid.</remarks>
+    public static readonly RoutedUICommand CategoryViewCommand = new RoutedUICommand(
+      PropertyGridStrings.CategoryView, nameof(CategoryViewCommand), typeof(PropertyGrid));
+
     /// <summary>Identifies the <see cref="EnableDefaultValue"/> dependency property.</summary>
     public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
       nameof(EnableDefaultValue), typeof(bool), typeof(PropertyGrid),
@@ -60,9 +65,49 @@ namespace Qhta.WPF.PropertyGrid
 
     private static void OnIsSortableChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
     {
-      if (dependencyObject is PropertyGrid grid && grid.ItemsSource != null)
-        PropertiesCollectionViewModel.ApplySorting(grid.ItemsSource, (bool)args.NewValue);
+      if (dependencyObject is PropertyGrid grid)
+        grid.ApplyView();
     }
+
+    /// <summary>Identifies the <see cref="IsCategoryView"/> dependency property.</summary>
+    public static readonly DependencyProperty IsCategoryViewProperty = DependencyProperty.Register(
+      nameof(IsCategoryView), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(false, OnIsCategoryViewChanged));
+
+    /// <summary>Gets or sets whether properties are grouped into collapsible categories.</summary>
+    public bool IsCategoryView
+    {
+      get => (bool)GetValue(IsCategoryViewProperty);
+      set => SetValue(IsCategoryViewProperty, value);
+    }
+
+    private static void OnIsCategoryViewChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    {
+      if (dependencyObject is PropertyGrid grid)
+        grid.ApplyView();
+    }
+
+    private static readonly DependencyPropertyKey HasCategoriesPropertyKey = DependencyProperty.RegisterReadOnly(
+      nameof(HasCategories), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(false));
+
+    /// <summary>Identifies the <see cref="HasCategories"/> dependency property.</summary>
+    public static readonly DependencyProperty HasCategoriesProperty = HasCategoriesPropertyKey.DependencyProperty;
+
+    /// <summary>Gets whether any displayed property has a category.</summary>
+    public bool HasCategories => (bool)GetValue(HasCategoriesProperty);
+
+    private void ApplyView()
+    {
+      if (ItemsSource != null)
+        PropertiesCollectionViewModel.ApplyView(ItemsSource, IsSortable, IsCategoryView);
+    }
+
+    private void UpdateHasCategories()
+    {
+      var has = ItemsSource != null && ItemsSource.OfType<IPropertyViewModel>().Any(p => !string.IsNullOrWhiteSpace(p.Category));
+      SetValue(HasCategoriesPropertyKey, has);
+    }
+
+    private void OnItemsSourceCollectionChanged(object? sender, NotifyCollectionChangedEventArgs args) => UpdateHasCategories();
 
     /// <summary>Gets the column displaying property names.</summary>
     public DataGridTextColumn? NameColumn { get; private set; }
@@ -99,6 +144,13 @@ namespace Qhta.WPF.PropertyGrid
       SetColumns();
       CommandBindings.Add(new CommandBinding(ActionCommand, ExecuteAction));
       CommandBindings.Add(new CommandBinding(SortCommand, ExecuteSort));
+      CommandBindings.Add(new CommandBinding(CategoryViewCommand, ExecuteCategoryView));
+    }
+
+    private void ExecuteCategoryView(object sender, ExecutedRoutedEventArgs args)
+    {
+      IsCategoryView = !IsCategoryView;
+      args.Handled = true;
     }
 
     private void ExecuteSort(object sender, ExecutedRoutedEventArgs args)
@@ -168,6 +220,8 @@ namespace Qhta.WPF.PropertyGrid
     {
       base.OnApplyTemplate();
       SetBinding(ItemsSourceProperty, new Binding());
+      if (GroupStyle.Count == 0 && TryFindResource("PropertyGrid.CategoryGroupStyle") is Style groupStyle)
+        GroupStyle.Add(new GroupStyle { ContainerStyle = groupStyle });
       if (NameColumn != null)
         NameColumn.CellStyle = FindResource("PropertyGrid.NameCellStyle") as Style;
       if (ValueColumn != null)
@@ -185,8 +239,13 @@ namespace Qhta.WPF.PropertyGrid
     protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)
     {
       base.OnItemsSourceChanged(oldValue, newValue);
-      if (newValue != null && IsSortable)
-        PropertiesCollectionViewModel.ApplySorting(newValue, true);
+      if (oldValue is INotifyCollectionChanged oldCollection)
+        oldCollection.CollectionChanged -= OnItemsSourceCollectionChanged;
+      if (newValue is INotifyCollectionChanged newCollection)
+        newCollection.CollectionChanged += OnItemsSourceCollectionChanged;
+      UpdateHasCategories();
+      if (newValue != null && (IsSortable || IsCategoryView))
+        PropertiesCollectionViewModel.ApplyView(newValue, IsSortable, IsCategoryView);
     }
 
     private const double TreeIndent = 20;

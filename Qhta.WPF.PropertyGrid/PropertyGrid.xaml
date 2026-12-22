@@ -21,6 +21,36 @@
     <Setter Property="Padding" Value="3" />
   </Style>
 
+  <BooleanToVisibilityConverter x:Key="PropertyGrid.BooleanToVisibilityConverter" />
+
+  <!-- Set CommandTarget to the PropertyGrid; the button is visible only when some property has a category. -->
+  <Style x:Key="PropertyGrid.CategoryViewButton" TargetType="ToggleButton">
+    <Setter Property="Command" Value="{x:Static local:PropertyGrid.CategoryViewCommand}" />
+    <Setter Property="IsChecked" Value="{Binding CommandTarget.IsCategoryView, RelativeSource={RelativeSource Self}, Mode=OneWay}" />
+    <Setter Property="Visibility" Value="{Binding CommandTarget.HasCategories, RelativeSource={RelativeSource Self}, Mode=OneWay, Converter={StaticResource PropertyGrid.BooleanToVisibilityConverter}}" />
+    <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.CategoryView}" />
+    <Setter Property="Content" Value="&#x2630;" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="Padding" Value="3" />
+  </Style>
+
+  <!-- Group container used when IsCategoryView is on: a collapsible category node containing its properties. -->
+  <Style x:Key="PropertyGrid.CategoryGroupStyle" TargetType="GroupItem">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="GroupItem">
+          <Expander IsExpanded="True" Margin="0,2,0,2">
+            <Expander.Header>
+              <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+            </Expander.Header>
+            <ItemsPresenter Margin="20,0,0,0" />
+          </Expander>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <ControlTemplate x:Key="PropertyGrid.ValidationErrorTemplate">
     <DockPanel LastChildFill="True">
       <Border DockPanel.Dock="Bottom" Background="Firebrick" Padding="4,2">

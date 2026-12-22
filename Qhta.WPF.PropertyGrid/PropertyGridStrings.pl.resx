@@ -123,6 +123,12 @@
   <data name="SortAlphabetically" xml:space="preserve">
     <value>Sortuj alfabetycznie</value>
   </data>
+  <data name="CategoryView" xml:space="preserve">
+    <value>Grupuj według kategorii</value>
+  </data>
+  <data name="OtherCategory" xml:space="preserve">
+    <value>Inne</value>
+  </data>
   <data name="EditValue" xml:space="preserve">
     <value>Edytuj w osobnym oknie</value>
   </data>

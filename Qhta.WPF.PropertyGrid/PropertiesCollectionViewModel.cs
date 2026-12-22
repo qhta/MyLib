@@ -87,15 +87,37 @@ public class PropertiesCollectionViewModel: IPropertiesHostViewModel, INotifyPro
   public virtual void OnPropertyChanged([CallerMemberName] string? name = null) =>
       PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
-  internal static void ApplySorting(IEnumerable properties, bool sortable)
+  internal static void ApplySorting(IEnumerable properties, bool sortable) =>
+    ApplyView(properties, sortable, CollectionViewSource.GetDefaultView(properties).GroupDescriptions.Count > 0);
+
+  internal static void ApplyView(IEnumerable properties, bool sortable, bool groupByCategory)
   {
     var view = CollectionViewSource.GetDefaultView(properties);
     using (view.DeferRefresh())
     {
+      view.GroupDescriptions.Clear();
       view.SortDescriptions.Clear();
+      if (groupByCategory)
+      {
+        view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(IPropertyViewModel.Category), new CategoryGroupConverter()));
+        view.SortDescriptions.Add(new SortDescription(nameof(IPropertyViewModel.Category), ListSortDirection.Ascending));
+      }
       if (sortable)
         view.SortDescriptions.Add(new SortDescription(nameof(IPropertyViewModel.DisplayName), ListSortDirection.Ascending));
     }
+  }
+
+  /// <summary>Maps a property category to a group name; an empty category becomes the localized "other" name.</summary>
+  private sealed class CategoryGroupConverter : IValueConverter
+  {
+    public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture)
+    {
+      var category = (value as string)?.Trim();
+      return string.IsNullOrEmpty(category) ? PropertyGridStrings.OtherCategory : category!;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+      throw new NotSupportedException();
   }
 
 }

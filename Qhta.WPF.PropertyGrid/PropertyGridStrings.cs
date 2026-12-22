@@ -26,6 +26,12 @@ public static class PropertyGridStrings
   /// <summary>Gets the sort command and tooltip text.</summary>
   public static string SortAlphabetically => Get(nameof(SortAlphabetically));
 
+  /// <summary>Gets the category view command and tooltip text.</summary>
+  public static string CategoryView => Get(nameof(CategoryView));
+
+  /// <summary>Gets the name of the group containing properties without a category.</summary>
+  public static string OtherCategory => Get(nameof(OtherCategory));
+
   /// <summary>Gets the tooltip text of the action button that opens a separate editor window.</summary>
   public static string EditValue => Get(nameof(EditValue));
 
