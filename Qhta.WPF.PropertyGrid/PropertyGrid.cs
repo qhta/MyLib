@@ -22,6 +22,11 @@ namespace Qhta.WPF.PropertyGrid
     public static readonly RoutedUICommand ActionCommand = new RoutedUICommand(
       PropertyGridStrings.ResetToDefault, nameof(ActionCommand), typeof(PropertyGrid));
 
+    /// <summary>Identifies the command that toggles alphabetic sorting of properties (<see cref="IsSortable"/>).</summary>
+    /// <remarks>Use a button with this command and set its CommandTarget to the grid.</remarks>
+    public static readonly RoutedUICommand SortCommand = new RoutedUICommand(
+      PropertyGridStrings.SortAlphabetically, nameof(SortCommand), typeof(PropertyGrid));
+
     /// <summary>Identifies the <see cref="EnableDefaultValue"/> dependency property.</summary>
     public static readonly DependencyProperty EnableDefaultValueProperty = DependencyProperty.Register(
       nameof(EnableDefaultValue), typeof(bool), typeof(PropertyGrid),
@@ -93,6 +98,13 @@ namespace Qhta.WPF.PropertyGrid
     {
       SetColumns();
       CommandBindings.Add(new CommandBinding(ActionCommand, ExecuteAction));
+      CommandBindings.Add(new CommandBinding(SortCommand, ExecuteSort));
+    }
+
+    private void ExecuteSort(object sender, ExecutedRoutedEventArgs args)
+    {
+      IsSortable = !IsSortable;
+      args.Handled = true;
     }
 
     private void ExecuteAction(object sender, ExecutedRoutedEventArgs args)

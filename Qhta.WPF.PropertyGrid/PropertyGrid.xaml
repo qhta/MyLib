@@ -12,6 +12,15 @@
   <local:NumericEditorWidthConverter x:Key="PropertyGrid.NumericEditorWidthConverter" />
   <local:TextEditorWidthConverter x:Key="PropertyGrid.TextEditorWidthConverter" />
 
+  <!-- Set CommandTarget to the PropertyGrid; the button looks pressed while the grid is sorted. -->
+  <Style x:Key="PropertyGrid.SortButton" TargetType="ToggleButton">
+    <Setter Property="Command" Value="{x:Static local:PropertyGrid.SortCommand}" />
+    <Setter Property="IsChecked" Value="{Binding CommandTarget.IsSortable, RelativeSource={RelativeSource Self}, Mode=OneWay}" />
+    <Setter Property="ToolTip" Value="{x:Static local:PropertyGridStrings.SortAlphabetically}" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="Padding" Value="3" />
+  </Style>
+
   <ControlTemplate x:Key="PropertyGrid.ValidationErrorTemplate">
     <DockPanel LastChildFill="True">
       <Border DockPanel.Dock="Bottom" Background="Firebrick" Padding="4,2">

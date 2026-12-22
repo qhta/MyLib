@@ -6,6 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="ResetToDefault" xml:space="preserve"><value>Reset to default value</value></data>
   <data name="EditValue" xml:space="preserve"><value>Edit in a separate window</value></data>
+  <data name="SortAlphabetically" xml:space="preserve"><value>Sort alphabetically</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="IsDefault" xml:space="preserve"><value>It is default value</value></data>
   <data name="ReadOnlyTooltip" xml:space="preserve"><value>Property is read-only</value></data>

@@ -23,6 +23,9 @@ public static class PropertyGridStrings
   /// <summary>Gets the reset command and tooltip text.</summary>
   public static string ResetToDefault => Get(nameof(ResetToDefault));
 
+  /// <summary>Gets the sort command and tooltip text.</summary>
+  public static string SortAlphabetically => Get(nameof(SortAlphabetically));
+
   /// <summary>Gets the tooltip text of the action button that opens a separate editor window.</summary>
   public static string EditValue => Get(nameof(EditValue));
 

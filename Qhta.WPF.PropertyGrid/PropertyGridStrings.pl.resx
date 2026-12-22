@@ -120,6 +120,9 @@
   <data name="ResetToDefault" xml:space="preserve">
     <value>Przywróć wartość domyślną</value>
   </data>
+  <data name="SortAlphabetically" xml:space="preserve">
+    <value>Sortuj alfabetycznie</value>
+  </data>
   <data name="EditValue" xml:space="preserve">
     <value>Edytuj w osobnym oknie</value>
   </data>
