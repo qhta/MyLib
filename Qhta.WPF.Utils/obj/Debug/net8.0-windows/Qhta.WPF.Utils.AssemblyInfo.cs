@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("A package classes (converters) to use in WPF applications.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("4.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.0.0+58f2ea5345096a4e1c341e79b2fef0268b6d9895")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.0.0+c29330037cf11aaea15536a7877a0d52f1dfa5f2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qhta.WPF.Utils")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qhta.WPF.Utils")]
 [assembly: System.Reflection.AssemblyVersionAttribute("4.0.0.0")]
