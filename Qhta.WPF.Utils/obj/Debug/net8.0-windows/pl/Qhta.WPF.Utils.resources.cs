@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCopyrightAttribute(" ")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("A package classes (converters) to use in WPF applications.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("4.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.0.0+160ebcb6f10bb42e67ba6b7a4f05e501d8a0ab37")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.0.0+bd33ff718a5467d4fce7ffe740d367191589d037")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qhta.WPF.Utils")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qhta.WPF.Utils")]
 [assembly: System.Reflection.AssemblyVersionAttribute("4.0.0.0")]
