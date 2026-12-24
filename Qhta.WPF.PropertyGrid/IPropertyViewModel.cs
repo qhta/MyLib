@@ -11,6 +11,9 @@ namespace Qhta.WPF.PropertyGrid
     /// <summary>Gets the name displayed in the grid.</summary>
     string DisplayName { get; }
 
+    /// <summary>Gets a short description shown as a tooltip of the property name and value, or null for no tooltip.</summary>
+    string? Tooltip => null;
+
     /// <summary>Comma-separated category names; an empty string indicates no categories.</summary>
     string? Category { get; }
 

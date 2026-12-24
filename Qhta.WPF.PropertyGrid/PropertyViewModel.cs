@@ -32,6 +32,21 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   private string? displayName;
 
   /// <inheritdoc />
+  public virtual string? Tooltip
+  {
+    get => tooltip;
+    set
+    {
+      if (tooltip != value)
+      {
+        tooltip = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Tooltip)));
+      }
+    }
+  }
+  private string? tooltip;
+
+  /// <inheritdoc />
   public virtual string Category
   {
     get => category;
