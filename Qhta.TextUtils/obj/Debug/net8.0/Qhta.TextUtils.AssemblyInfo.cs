@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("A package of functions to supplement System.Text.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("4.3.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.3.1+d03746c7aa84c5dceb47d7976d6bd22420730d27")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("4.3.1+8295523a0e12ea23abd414580bd2c4ad8e7780ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qhta.TextUtils")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qhta.TextUtils")]
 [assembly: System.Reflection.AssemblyVersionAttribute("4.3.1.0")]
