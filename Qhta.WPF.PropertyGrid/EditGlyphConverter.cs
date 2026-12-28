@@ -20,17 +20,30 @@ public sealed class EditGlyphConverter : IValueConverter
     null => true,
     string text => text.Length == 0,
     ICollection collection => collection.Count == 0,
-    IEnumerable sequence => !sequence.GetEnumerator().MoveNext(),
+    IEnumerable sequence => IsEmptySequence(sequence),
     _ => false
   };
 
+  private static bool IsEmptySequence(IEnumerable sequence)
+  {
+    var enumerator = sequence.GetEnumerator();
+    try
+    {
+      return !enumerator.MoveNext();
+    }
+    finally
+    {
+      (enumerator as IDisposable)?.Dispose();
+    }
+  }
+
   /// <inheritdoc />
-  public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>
+  public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
     IsEmpty(value) ? WhiteNib : BlackNib;
 
   /// <summary>Reverse conversion is not supported.</summary>
   /// <inheritdoc />
   /// <exception cref="NotSupportedException">Always thrown.</exception>
-  public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+  public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
     throw new NotSupportedException();
 }
