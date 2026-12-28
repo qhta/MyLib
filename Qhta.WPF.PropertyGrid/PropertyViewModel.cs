@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -163,6 +164,66 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   /// <inheritdoc />
   public virtual string[]? Enums { get; protected set; }
 
+  /// <inheritdoc />
+  public virtual bool IsEditableSelection => false;
+
+  /// <inheritdoc />
+  public virtual IReadOnlyDictionary<string, string>? SelectionDisplayNames => null;
+
+  /// <summary>Gets the strings displayed in a selection list: the display names when available, otherwise <see cref="Enums"/>.</summary>
+  /// <remarks>A current value that is not one of the options is added to the list, so it is always shown in the combo box.</remarks>
+  public string[]? SelectionDisplays
+  {
+    get
+    {
+      if (Enums == null)
+        return null;
+      var displays = SelectionDisplayNames is { } names
+        ? Enums.Select(key => names.TryGetValue(key, out var display) ? display : key)
+          .OrderBy(display => display, StringComparer.CurrentCultureIgnoreCase).ToList()
+        : Enums.ToList();
+      var current = SelectionText;
+      if (!string.IsNullOrEmpty(current) && !displays.Contains(current, StringComparer.CurrentCultureIgnoreCase))
+        displays.Insert(0, current);
+      return displays.ToArray();
+    }
+  }
+
+  /// <summary>Gets or sets the displayed text of the selection; it is mapped to and from the value using <see cref="SelectionDisplayNames"/>.</summary>
+  public string? SelectionText
+  {
+    get
+    {
+      var text = Value as string;
+      if (text == null || SelectionDisplayNames is not { } names)
+        return text;
+      if (names.TryGetValue(text, out var display))
+        return display;
+      var key = names.Keys.FirstOrDefault(item => SameKey(item, text));
+      return key != null ? names[key] : text;
+    }
+    set
+    {
+      // A null comes from the combo box clearing its selection (e.g. when the list is reloaded), not from the user.
+      if (value == null && SelectionDisplayNames != null)
+        return;
+      if (value != null && SelectionDisplayNames is { } names)
+      {
+        var pair = names.FirstOrDefault(item => string.Equals(item.Value, value, StringComparison.CurrentCultureIgnoreCase));
+        if (pair.Key != null)
+          value = pair.Key;
+        else if (Enums?.FirstOrDefault(key => SameKey(key, value)) is { } matchedKey)
+          value = matchedKey;
+      }
+      Value = value;
+      NotifyPropertyChanged(nameof(SelectionText));
+    }
+  }
+
+  // Selection keys are compared ignoring case and treating '_' and '-' as the same character (e.g. "en_US" and "en-US").
+  private static bool SameKey(string key, string text) =>
+    string.Equals(key.Replace('_', '-'), text.Replace('_', '-'), StringComparison.OrdinalIgnoreCase);
+
   /// <summary>Occurs before a changed unit is committed, allowing the value to be converted.</summary>
   /// <remarks>Handlers can set <see cref="Value"/> and may reject the change by throwing an exception.</remarks>
   public event EventHandler<UnitChangeEventArgs>? OnUnitChange;
@@ -246,7 +307,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
                 : ValueType == typeof(Guid) && value is Guid guid
                   ? guid
                   : value == null ? null : Convert.ChangeType(value, ValueType, CultureInfo.CurrentCulture);
-        if (IsEnum && converted is string text && !Enums?.Contains(text) == true)
+        if (IsEnum && !IsEditableSelection && converted is string text && !Enums?.Contains(text) == true)
           throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.EnumError, string.Join(", ", Enums!)));
       }
       catch (Exception ex) when (ex is FormatException or OverflowException or InvalidCastException or ArgumentException)
@@ -260,6 +321,7 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
         var previous = this.value;
         this.value = converted;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Value)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectionText)));
         Log(string.Format(CultureInfo.CurrentCulture, PropertyGridStrings.ChangedLog, Name,
           previous ?? PropertyGridStrings.NullValue, converted ?? PropertyGridStrings.NullValue));
       }

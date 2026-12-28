@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Qhta.WPF.PropertyGrid
 {
@@ -56,6 +57,12 @@ namespace Qhta.WPF.PropertyGrid
 
     /// <summary>Gets the selectable option strings, or null when none are supplied.</summary>
     string[]? Enums { get; }
+
+    /// <summary>Gets whether the options in <see cref="Enums"/> are suggestions only, so that any other text can be entered.</summary>
+    bool IsEditableSelection => false;
+
+    /// <summary>Gets the display names of the options in <see cref="Enums"/> by their values, or null when the values are displayed as they are.</summary>
+    IReadOnlyDictionary<string, string>? SelectionDisplayNames => null;
 
     /// <summary>
     /// Gets the unit of measurement for the property, or null if none is specified.

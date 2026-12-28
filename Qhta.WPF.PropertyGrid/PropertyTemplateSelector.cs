@@ -139,7 +139,7 @@ namespace Qhta.WPF.PropertyGrid
             return template;
         }
         var valueType = Nullable.GetUnderlyingType(propertyInfo.ValueType) ?? propertyInfo.ValueType;
-        var typeName = propertyInfo.IsEnum ? "Enum" : valueType == typeof(DateTime) ? "Datetime" :
+        var typeName = propertyInfo.IsEnum ? (propertyInfo.IsEditableSelection || propertyInfo.SelectionDisplayNames != null ? "Selection" : "Enum") : valueType == typeof(DateTime) ? "Datetime" :
           valueType == typeof(uint) ? "Uint32" : valueType == typeof(ushort) ? "Uint16" :
           valueType.Name;
         template = (DataTemplate)host.TryFindResource($"DataTemplate.Property.{typeName}ValueTemplate");

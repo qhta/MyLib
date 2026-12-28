@@ -323,6 +323,18 @@
       VerticalAlignment="Center"/>
   </DataTemplate>
 
+  <DataTemplate x:Key="DataTemplate.Property.SelectionValueTemplate">
+    <ComboBox
+      Style="{StaticResource PropertyGrid.ValidationEditor}"
+      IsEditable="{Binding IsEditableSelection}"
+      ItemsSource="{Binding SelectionDisplays}"
+      SelectedItem="{Binding SelectionText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+      Text="{Binding SelectionText, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}"
+      Width="{Binding SelectionDisplays, Converter={StaticResource StringsWidthConverter}, ConverterParameter=30}"
+      HorizontalAlignment="Left"
+      VerticalAlignment="Center"/>
+  </DataTemplate>
+
   <DataTemplate x:Key="DataTemplate.Property.Int32ValueTemplate">
     <TextBox
       Style="{StaticResource PropertyGrid.NumericTextEditor}"
