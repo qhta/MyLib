@@ -166,6 +166,9 @@ namespace Qhta.WPF.PropertyGrid
       if (button.Action == PropertyAction.Edit)
       {
         new PropertyEditorWindow(property, this).ShowDialog();
+        // Collections are edited in place, so the glyph (empty or not) must be refreshed explicitly.
+        if (button.Template?.FindName("EditGlyph", button) is TextBlock glyph)
+          BindingOperations.GetBindingExpression(glyph, TextBlock.TextProperty)?.UpdateTarget();
         args.Handled = true;
         return;
       }

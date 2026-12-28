@@ -8,6 +8,7 @@
   <local:DetailsVisibilityConverter x:Key="PropertyGrid.DetailsVisibilityConverter" />
   <local:PropertyValueFormatConverter x:Key="PropertyGrid.PropertyValueFormatConverter" />
   <local:DefaultValueEqualsConverter x:Key="PropertyGrid.DefaultValueEqualsConverter" />
+  <local:EditGlyphConverter x:Key="PropertyGrid.EditGlyphConverter" />
   <local:UnitSelectionConverter x:Key="PropertyGrid.UnitSelectionConverter" />
   <local:NumericEditorWidthConverter x:Key="PropertyGrid.NumericEditorWidthConverter" />
   <local:TextEditorWidthConverter x:Key="PropertyGrid.TextEditorWidthConverter" />
@@ -220,7 +221,7 @@
                   <ControlTemplate TargetType="local:ActionButton">
                     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}">
-                      <TextBlock Text="&#x2711;" FontFamily="Segoe UI Symbol" FontSize="18" LineHeight="16" LineStackingStrategy="BlockLineHeight" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      <TextBlock x:Name="EditGlyph" Text="{Binding Value, Converter={StaticResource PropertyGrid.EditGlyphConverter}, Mode=OneWay}" FontFamily="Segoe UI Symbol" FontSize="18" LineHeight="16" LineStackingStrategy="BlockLineHeight" HorizontalAlignment="Center" VerticalAlignment="Center"
                                  Foreground="{TemplateBinding Foreground}" />
                     </Border>
                   </ControlTemplate>
