@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("A package of functions to supplement System.Reflections.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.6.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.6+283d2ceb3e4e21416bcc82d82dd603e7cef2519e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.6+d2af6de581bbbd67bbc15deb8af374c97a31afa9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qhta.TypeUtils")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qhta.TypeUtils")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.6.0.0")]

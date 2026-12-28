@@ -30,4 +30,3 @@ D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qht
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.PropertyGridStrings.pl.resources
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\Qhta.WPF.PropertyGrid.csproj.GenerateResource.cache
 D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\pl\Qhta.WPF.PropertyGrid.resources.dll
-D:\OneDrive\VS\Projects\MyLib\Qhta.WPF.PropertyGrid\obj\Debug\net9.0-windows\pl\Qhta.WPF.PropertyGrid.resources.cs
