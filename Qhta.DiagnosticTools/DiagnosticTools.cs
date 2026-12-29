@@ -17,7 +17,7 @@ public static class DiagnosticTools
   /// <param name="target">The object on which to invoke the method.</param>
   /// <param name="parameters">The parameters to pass to the method.</param>
   /// <returns>The result of the method invocation.</returns>
-  public static object? InvokeDiag(this MethodInfo methodInfo, object? target, object?[]? parameters = null)
+  public static object? Invoke(this MethodInfo methodInfo, object? target, object?[]? parameters = null)
   {
     #if NET8_0_OR_GREATER
       return methodInfo.Invoke(target, BindingFlags.DoNotWrapExceptions, null, parameters, null);
@@ -32,7 +32,7 @@ public static class DiagnosticTools
   /// <param name="constructorInfo">The constructor information to invoke.</param>
   /// <param name="parameters">The parameters to pass to the constructor.</param>
   /// <returns>The result of the constructor invocation.</returns>
-  public static object InvokeDiag(this ConstructorInfo constructorInfo, object?[]? parameters = null)
+  public static object Invoke(this ConstructorInfo constructorInfo, object?[]? parameters = null)
   {
     #if NET8_0_OR_GREATER
     return constructorInfo.Invoke(BindingFlags.DoNotWrapExceptions, null, parameters, null);
