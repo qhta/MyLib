@@ -21,7 +21,8 @@
         "runtime": {
           "lib/net8.0/Qhta.Collections.dll": {
             "assemblyVersion": "5.2.0.0",
-            "fileVersion": "5.2.0.0"
+            "fileVersion": "5.2.0.0",
+            "localPath": "Qhta.Collections.dll"
           }
         }
       },
@@ -29,7 +30,8 @@
         "runtime": {
           "lib/net8.0/Qhta.TextUtils.dll": {
             "assemblyVersion": "3.6.0.0",
-            "fileVersion": "3.6.0.0"
+            "fileVersion": "3.6.0.0",
+            "localPath": "Qhta.TextUtils.dll"
           }
         }
       }

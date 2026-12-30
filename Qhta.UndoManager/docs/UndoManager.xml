@@ -71,6 +71,30 @@
             <param name="args"></param>
             <exception cref="T:System.ArgumentException"></exception>
         </member>
+        <member name="T:Qhta.UndoManager.DelegateAction">
+            <summary>
+            An action defined by a pair of delegates: one reverting and one applying a change.
+            </summary>
+        </member>
+        <member name="M:Qhta.UndoManager.DelegateAction.#ctor(System.Action,System.Action)">
+            <summary>
+            Initializing constructor.
+            </summary>
+            <param name="undo">Delegate which reverts the change.</param>
+            <param name="redo">Delegate which applies the change again.</param>
+        </member>
+        <member name="M:Qhta.UndoManager.DelegateAction.Execute(System.Object)">
+            <summary>
+            Applies the change (redo).
+            </summary>
+            <param name="args">Ignored.</param>
+        </member>
+        <member name="M:Qhta.UndoManager.DelegateAction.Undo(System.Object)">
+            <summary>
+            Reverts the change.
+            </summary>
+            <param name="args">Ignored.</param>
+        </member>
         <member name="T:Qhta.UndoManager.IAction">
             <summary>
             Interface for actions that can be executed with arguments.
@@ -170,12 +194,54 @@
             Flag to indicate that the grouping is available.
             </summary>
         </member>
+        <member name="P:Qhta.UndoManager.UndoRedoManager.UndoCount">
+            <summary>
+            Number of entries in the undo stack.
+            </summary>
+        </member>
+        <member name="P:Qhta.UndoManager.UndoRedoManager.RedoCount">
+            <summary>
+            Number of entries in the redo stack.
+            </summary>
+        </member>
+        <member name="E:Qhta.UndoManager.UndoRedoManager.StateChanged">
+            <summary>
+            Occurs when the content of the undo or redo stack changes.
+            </summary>
+        </member>
         <member name="M:Qhta.UndoManager.UndoRedoManager.Record(Qhta.UndoManager.IAction,System.Object)">
             <summary>
             Records an action with its arguments for undo functionality.
+            Recording a new action invalidates the redo history.
             </summary>
             <param name="action"></param>
             <param name="args"></param>
+        </member>
+        <member name="M:Qhta.UndoManager.UndoRedoManager.Record(System.Action,System.Action)">
+            <summary>
+            Records an action defined by a pair of delegates.
+            </summary>
+            <param name="undo">Delegate which reverts the change.</param>
+            <param name="redo">Delegate which applies the change again.</param>
+        </member>
+        <member name="M:Qhta.UndoManager.UndoRedoManager.Clear">
+            <summary>
+            Removes all entries from the undo and redo stacks.
+            </summary>
+        </member>
+        <member name="M:Qhta.UndoManager.UndoRedoManager.RollbackTo(System.Int32)">
+            <summary>
+            Undoes the most recent entries so that the undo stack contains at most <paramref name="count"/> entries,
+            then discards the undone entries (they cannot be redone).
+            </summary>
+            <param name="count">Maximum number of entries to keep.</param>
+        </member>
+        <member name="M:Qhta.UndoManager.UndoRedoManager.TruncateTo(System.Int32)">
+            <summary>
+            Discards the most recent undo entries so that the undo stack contains at most <paramref name="count"/> entries.
+            The redo stack is cleared if anything was discarded.
+            </summary>
+            <param name="count">Maximum number of entries to keep.</param>
         </member>
         <member name="M:Qhta.UndoManager.UndoRedoManager.Undo">
             <summary>
@@ -194,12 +260,12 @@
         </member>
         <member name="M:Qhta.UndoManager.UndoRedoManager.StartGrouping">
             <summary>
-            Starts recording a group of actions.
+            Starts recording a group of actions. Calls can be nested; only the outermost group is registered.
             </summary>
         </member>
         <member name="M:Qhta.UndoManager.UndoRedoManager.StopGrouping">
             <summary>
-            Starts recording a group of actions.
+            Stops recording a group of actions. An empty group is not registered.
             </summary>
         </member>
     </members>

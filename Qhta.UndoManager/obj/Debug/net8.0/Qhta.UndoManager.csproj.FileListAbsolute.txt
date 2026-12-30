@@ -16,3 +16,4 @@ D:\OneDrive\VS\Projects\MyLib\bin\Debug\net8.0\Qhta.UndoManager.deps.json
 D:\OneDrive\VS\Projects\MyLib\bin\Debug\net8.0\Qhta.UndoManager.dll
 D:\OneDrive\VS\Projects\MyLib\bin\Debug\net8.0\Qhta.UndoManager.pdb
 D:\OneDrive\VS\Projects\MyLib\bin\Debug\net8.0\UndoManager.xml
+D:\OneDrive\VS\Projects\MyLib\Qhta.UndoManager\obj\Debug\net8.0\Qhta.Und.CAA7C003.Up2Date
