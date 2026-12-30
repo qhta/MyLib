@@ -38,6 +38,12 @@ public static class PropertyGridStrings
   /// <summary>Gets the text of the button closing the editor window.</summary>
   public static string Close => Get(nameof(Close));
 
+  /// <summary>Gets the text of the button accepting the changes made in the editor window.</summary>
+  public static string OK => Get(nameof(OK));
+
+  /// <summary>Gets the text of the button discarding the changes made in the editor window.</summary>
+  public static string Cancel => Get(nameof(Cancel));
+
   /// <summary>Gets the tooltip text for a value equal to its default.</summary>
   public static string IsDefault => Get(nameof(IsDefault));
 

@@ -10,6 +10,8 @@
   <data name="CategoryView" xml:space="preserve"><value>Group by category</value></data>
   <data name="OtherCategory" xml:space="preserve"><value>Other</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="IsDefault" xml:space="preserve"><value>It is default value</value></data>
   <data name="ReadOnlyTooltip" xml:space="preserve"><value>Property is read-only</value></data>
   <data name="ExpandOrCollapse" xml:space="preserve"><value>Expand or collapse</value></data>
