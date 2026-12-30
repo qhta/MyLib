@@ -170,6 +170,9 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
   /// <inheritdoc />
   public virtual IReadOnlyDictionary<string, string>? SelectionDisplayNames => null;
 
+  /// <summary>Gets the character that stands for an underscore in selection keys (e.g. '-' for "en_US" and "en-US"), or null if underscores are not replaced.</summary>
+  public virtual char? SelectionUnderscoreReplacement => null;
+
   /// <summary>Gets the strings displayed in a selection list: the display names when available, otherwise <see cref="Enums"/>.</summary>
   /// <remarks>A current value that is not one of the options is added to the list, so it is always shown in the combo box.</remarks>
   public string[]? SelectionDisplays
@@ -220,9 +223,16 @@ public class PropertyViewModel : IPropertyViewModel, INotifyPropertyChanged
     }
   }
 
-  // Selection keys are compared ignoring case and treating '_' and '-' as the same character (e.g. "en_US" and "en-US").
-  private static bool SameKey(string key, string text) =>
-    string.Equals(key.Replace('_', '-'), text.Replace('_', '-'), StringComparison.OrdinalIgnoreCase);
+  // Selection keys are compared ignoring case; when an underscore replacement is specified, '_' and that character are treated as the same.
+  private bool SameKey(string key, string text)
+  {
+    if (SelectionUnderscoreReplacement is { } replacement)
+    {
+      key = key.Replace('_', replacement);
+      text = text.Replace('_', replacement);
+    }
+    return string.Equals(key, text, StringComparison.OrdinalIgnoreCase);
+  }
 
   /// <summary>Occurs before a changed unit is committed, allowing the value to be converted.</summary>
   /// <remarks>Handlers can set <see cref="Value"/> and may reject the change by throwing an exception.</remarks>
